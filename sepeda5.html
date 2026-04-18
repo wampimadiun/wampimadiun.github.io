@@ -1,0 +1,2735 @@
+<!DOCTYPE html>
+<html lang="id">
+ 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balap Sepeda Kelas 5 - Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --p1-color: #e74c3c;
+            /* Merah */
+            --p1-bg: #fadbd8;
+            --p2-color: #3498db;
+            /* Biru */
+            --p2-bg: #d6eaf8;
+            --p3-color: #2ecc71;
+            /* Hijau */
+            --p3-bg: #d5f5e3;
+            --p4-color: #f1c40f;
+            /* Kuning */
+            --p4-bg: #fcf3cf;
+            --track-color: #839192;
+            /* Warna lintasan kembali ke netral */
+            --text-color: #2c3e50;
+        }
+ 
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            font-family: 'Lexend', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none;
+        }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background-color: #f0f3f4;
+        }
+
+        /* --- ANIMASI LATAR BELAKANG (Dashboard Style) --- */
+        .animated-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            /* LATAR BELAKARNG BERWARNA-WARNI TERANG UNTUK DASHBOARD */
+            background: linear-gradient(135deg, #FF6F61, #6B5B95, #88B04B, #F7CAC9, #92A8D1);
+            background-size: 400% 400%;
+            animation: gradient-shift 15s ease infinite;
+        }
+
+        @keyframes gradient-shift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            animation: float 15s infinite linear;
+            bottom: -150px;
+            opacity: 0.8;
+            filter: blur(5px);
+        }
+
+        .circle:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            left: 10%;
+            animation-duration: 12s;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .circle:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            left: 25%;
+            animation-duration: 16s;
+            background: rgba(255, 255, 255, 0.4);
+            animation-delay: 2s;
+        }
+
+        .circle:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            left: 40%;
+            animation-duration: 10s;
+            background: rgba(255, 255, 255, 0.3);
+            animation-delay: 4s;
+        }
+
+        .circle:nth-child(4) {
+            width: 100px;
+            height: 100px;
+            left: 60%;
+            animation-duration: 18s;
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .circle:nth-child(5) {
+            width: 70px;
+            height: 70px;
+            left: 75%;
+            animation-duration: 14s;
+            background: rgba(255, 255, 255, 0.3);
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.8;
+                border-radius: 50%;
+            }
+
+            50% {
+                transform: translateY(-50vh) rotate(180deg);
+                opacity: 0.5;
+                border-radius: 40% 60% 50% 50%;
+            }
+
+            100% {
+                transform: translateY(-120vh) rotate(360deg);
+                opacity: 0;
+                border-radius: 50%;
+            }
+        }
+
+        /* --- DASHBOARD / LOGIN SCREEN CONTAINER --- */
+        #main-dashboard,
+        #login-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            /* Pastikan latar belakang dashboard transparan agar animasi terlihat */
+            background: none;
+        }
+
+        #login-screen {
+            display: none;
+        }
+
+        .login-container {
+            background: rgba(255, 255, 255, 0.95);
+            /* Kotak utama semi-transparan putih */
+            padding: 30px 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-height: 95vh;
+            /* overflow-y: auto; */
+            text-align: center;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        /* DASHBOARD UTAMA (BALAP SEPEDA KELAS 5) */
+        .dashboard-header {
+            color: #1e3a50;
+            /* Warna gelap agar kontras */
+        }
+
+        .dashboard-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 5px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #34495e;
+        }
+
+        .dashboard-header .subtitle {
+            font-size: 1rem;
+            color: #5d6d7e;
+            font-weight: 500;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .dashboard-header i.fa-rocket {
+            color: #e67e22;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            transform: rotate(-10deg);
+        }
+
+        /* Style untuk tombol pilihan mode */
+        .mode-selection {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .mode-selection button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            width: 180px;
+            height: 150px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .mode-selection button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+            border-color: #3498db;
+        }
+
+        .mode-selection button i {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .mode-selection button .mode-text {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .mode-selection button .mode-tagline {
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+        /* Icon Colors */
+        #btn-2-player i {
+            color: #f1c40f;
+        }
+
+        #btn-4-player i {
+            color: #2ecc71;
+        }
+
+
+        /* REGISTRATION FORM STYLES */
+
+        h2 {
+            margin: 0 0 10px 0;
+            color: var(--text-color);
+            font-size: 1.5rem;
+        }
+
+        .topic-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #ccc;
+        }
+
+        .identity-section {
+            /* Latar Registrasi Cerah */
+            background: linear-gradient(145deg, #fff9c4 0%, #ffcc80 100%);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-align: left;
+        }
+
+        .school-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .players-grid-input {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .input-group label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+            color: #34495e;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            background-color: white;
+        }
+
+        .player-input-box {
+            padding: 8px;
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .p1-box {
+            background-color: var(--p1-bg);
+            border: 1px solid var(--p1-color);
+        }
+
+        .p2-box {
+            background-color: var(--p2-bg);
+            border: 1px solid var(--p2-color);
+        }
+
+        .p3-box {
+            background-color: var(--p3-bg);
+            border: 1px solid var(--p3-color);
+        }
+
+        .p4-box {
+            background-color: var(--p4-bg);
+            border: 1px solid var(--p4-color);
+        }
+
+        .player-input-box label {
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        #start-btn {
+            margin-top: 5px;
+            width: 100%;
+            padding: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            background-color: #27ae60;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            opacity: 0.5;
+            pointer-events: none;
+            transition: all 0.2s;
+            box-shadow: 0 3px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        #start-btn.active {
+            opacity: 1;
+            pointer-events: all;
+            transform: translateY(-2px);
+        }
+
+        .player-input-box.hidden {
+            display: none;
+        }
+
+        /* TOMBOL KEMBALI */
+        #back-to-menu {
+            margin-top: 10px;
+            background: #e0e0e0;
+            color: #333;
+            border: 1px solid #ccc;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            width: 100%;
+        }
+
+        #back-to-menu:hover {
+            background: #d4d4d4;
+        }
+
+        /* --- AREA GAME --- */
+        #game-screen {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            z-index: 10;
+        }
+
+        /* LINTASAN BALAP (65% LAYAR) */
+        .race-track-area {
+            height: 65%;
+            background-color: var(--track-color);
+            position: relative;
+            border-bottom: 5px solid #2c3e50;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            padding: 10px 0;
+            overflow: hidden;
+        }
+
+        .track-lane {
+            position: relative;
+            height: 20%;
+            width: 100%;
+            border-top: 1px dashed rgba(255, 255, 255, 0.8);
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.8);
+            display: flex;
+            align-items: center;
+        }
+
+        .track-lane.hidden {
+            display: none;
+        }
+
+        .finish-line {
+            position: absolute;
+            right: 5%;
+            top: 0;
+            bottom: 0;
+            width: 20px;
+            background-image: repeating-linear-gradient(45deg, #000, #000 10px, #fff 10px, #fff 20px);
+            z-index: 1;
+        }
+
+        .bike {
+            position: absolute;
+            left: 2%;
+            width: 65px;
+            height: 65px;
+            transition: left 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 2;
+        }
+
+        .bike svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.5));
+        }
+
+        /* QUIZ AREA (35% LAYAR - BERJAJAR 4 KOLOM) */
+        .quiz-area {
+            height: 35%;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            /* 4 Kolom Sejajar */
+            gap: 4px;
+            padding: 5px;
+            background-color: #ecf0f1;
+        }
+
+        .quiz-area.two-player {
+            grid-template-columns: 1fr 1fr;
+            /* 2 Kolom Sejajar untuk mode 2 pemain */
+        }
+
+        .player-zone {
+            padding: 4px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            position: relative;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            background: white;
+        }
+
+        .player-zone.hidden {
+            display: none;
+        }
+
+        /* Road lane visibility - CRITICAL for 2 vs 4 player mode */
+        .road-lane.hidden {
+            display: none !important;
+        }
+
+        .player-zone.finished {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        /* NEW: Style untuk pemain yang sudah selesai */
+
+        .zone-p1 {
+            background-color: var(--p1-bg);
+            border-color: var(--p1-color);
+        }
+
+        .zone-p2 {
+            background-color: var(--p2-bg);
+            border-color: var(--p2-color);
+        }
+
+        .zone-p3 {
+            background-color: var(--p3-bg);
+            border-color: var(--p3-color);
+        }
+
+        .zone-p4 {
+            background-color: var(--p4-bg);
+            border-color: var(--p4-color);
+        }
+
+        /* Header Pemain (Kecil agar hemat tempat) */
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 2px 4px;
+            border-radius: 3px;
+            margin-bottom: 2px;
+            font-size: 0.7rem;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .p-name {
+            text-transform: uppercase;
+            max-width: 50%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .p-stats {
+            font-size: 0.7rem;
+        }
+
+        /* Kotak Soal (Font Besar, Scrollable jika panjang) */
+        .question-box {
+            background: white;
+            padding: 5px;
+            border-radius: 4px;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-bottom: 4px;
+            box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.1);
+            font-size: 0.9rem;
+            /* Diperbesar agar jelas */
+            font-weight: 700;
+            line-height: 1.2;
+            overflow-y: auto;
+            color: #2c3e50;
+            min-height: 0;
+        }
+
+        /* Opsi Jawaban (Disusun Vertikal agar muat di kolom sempit) */
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .option-btn {
+            padding: 4px 2px;
+            border: 1px solid #bdc3c7;
+            border-radius: 4px;
+            background: white;
+            color: #333;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            line-height: 1.1;
+            transition: background 0.2s;
+            min-height: 30px;
+        }
+
+        .option-btn:active {
+            background-color: #ddd;
+        }
+
+        .correct-feedback {
+            background-color: #2ecc71 !important;
+            color: white !important;
+            border-color: #27ae60 !important;
+        }
+
+        .wrong-feedback {
+            background-color: #e74c3c !important;
+            color: white !important;
+            border-color: #c0392b !important;
+            animation: shake 0.3s;
+        }
+
+        @keyframes shake {
+            0% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-3px);
+            }
+
+            75% {
+                transform: translateX(3px);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        #result-screen {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 200;
+            color: white;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        #winner-text {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #f1c40f;
+        }
+
+        #loading-msg {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #bdc3c7;
+        }
+
+        /* Ultra-wide / 4K+ screens (2560px ke atas) */
+        @media (min-width: 2560px) {
+
+            /* Dashboard Screen */
+            #dashboard-screen .glass-panel {
+                padding: 60px;
+                max-width: 900px;
+            }
+
+            #dashboard-screen h1 {
+                font-size: 6rem;
+            }
+
+            #dashboard-screen p {
+                font-size: 2rem;
+            }
+
+            #dashboard-screen .mode-btn {
+                padding: 30px;
+                width: 250px;
+            }
+
+            #dashboard-screen .mode-btn i {
+                font-size: 7rem;
+            }
+
+            #dashboard-screen .mode-btn span {
+                font-size: 3rem;
+            }
+
+            #dashboard-screen .mode-btn span.text-sm {
+                font-size: 1.5rem;
+            }
+
+            #dashboard-screen button[onclick*=\'rumahkelas1.html\'] {
+                font-size: 1.5rem;
+                max-width: 300px;
+                padding: 15px;
+            }
+
+            #dashboard-screen .bottom-4 {
+                font-size: 1.2rem;
+            }
+
+            /* Registration Screen */
+            #registration-screen .glass-panel {
+                padding: 40px;
+                max-width: 1000px;
+            }
+
+            #registration-screen h1 {
+                font-size: 4rem;
+            }
+
+            #registration-screen label {
+                font-size: 1.5rem;
+            }
+
+            #registration-screen input,
+            #registration-screen select {
+                padding: 15px;
+                font-size: 1.8rem;
+            }
+
+            #registration-screen button.absolute {
+                font-size: 1.8rem;
+                top: 20px;
+                left: 20px;
+            }
+
+            #registration-screen h2 {
+                font-size: 1.8rem;
+            }
+
+            #registration-screen #start-btn {
+                font-size: 2rem;
+                padding: 15px 40px;
+            }
+
+            #registration-screen .bottom-2 p {
+                font-size: 1.2rem;
+            }
+
+            /* Game Interface */
+            #game-area {
+                height: 70%;
+            }
+
+            #control-area {
+                height: 30%;
+                padding: 10px;
+            }
+
+            .player-track {
+                height: 100px;
+            }
+
+            .player-bike img {
+                width: 120px;
+                height: 120px;
+            }
+
+            .player-label {
+                font-size: 18px;
+                padding: 4px 8px;
+                top: -15px;
+            }
+
+            .player-panel {
+                padding: 10px;
+            }
+
+            .player-panel .text-sm {
+                font-size: 1.2rem;
+            }
+
+            .question-box {
+                font-size: 1.8rem;
+                padding: 5px 10px;
+                margin-bottom: 10px;
+            }
+
+            .question-number,
+            .question-text {
+                font-size: 1.8rem;
+            }
+
+            .option-btn {
+                height: 60px;
+                font-size: 1.5rem;
+            }
+
+            /* Winner Screen */
+            #winner-screen>div {
+                padding: 80px;
+                max-width: 800px;
+            }
+
+            #winner-screen i {
+                font-size: 8rem;
+            }
+
+            #winner-screen h2 {
+                font-size: 4rem;
+            }
+
+            #winner-screen p {
+                font-size: 2.5rem;
+            }
+
+            #winner-screen p span {
+                font-size: 3rem;
+            }
+
+            #winner-screen button {
+                font-size: 2rem;
+                padding: 15px 50px;
+            }
+        }
+
+        /* Media Queries untuk Responsif */
+        /* Ponsel (max-width: 768px) */
+        @media (max-width: 768px) {
+
+            /* Dashboard Screen */
+            #main-dashboard .login-container {
+                padding: 20px;
+                max-width: 90%;
+            }
+
+            #main-dashboard h1 {
+                font-size: 2.5rem;
+            }
+
+            #main-dashboard .subtitle {
+                font-size: 0.9rem;
+                max-width: 90%;
+            }
+
+            #main-dashboard i.fa-biking {
+                font-size: 2.5rem;
+                margin-bottom: 8px;
+            }
+
+            .mode-selection {
+                /* Mengubah menjadi grid 2 kolom untuk ponsel */
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                /* Dua kolom sejajar */
+                gap: 10px;
+                /* Jarak antar tombol */
+                margin-top: 20px;
+            }
+
+            .mode-selection button {
+                width: auto;
+                /* Otomatis menyesuaikan lebar grid */
+                height: auto;
+                padding: 15px;
+            }
+
+            .mode-selection button i {
+                font-size: 2.5rem;
+                margin-bottom: 8px;
+            }
+
+            .mode-selection button .mode-text {
+                font-size: 1.2rem;
+            }
+
+            .mode-selection button .mode-tagline {
+                font-size: 0.75rem;
+            }
+
+            /* Tombol Kembali ke Beranda */
+            #back-to-home-dashboard {
+                font-size: 1rem;
+                max-width: 180px;
+                padding: 8px 15px;
+                margin-top: 15px;
+            }
+
+            /* Registration Screen */
+            #login-screen .login-container {
+                padding: 20px;
+                max-width: 90%;
+                gap: 15px;
+            }
+
+            #setup-title {
+                font-size: 2rem;
+                margin-bottom: 15px;
+            }
+
+            .topic-grid,
+            .school-row,
+            .players-grid-input {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .input-group label {
+                font-size: 0.8rem;
+                margin-bottom: 2px;
+            }
+
+            input,
+            select {
+                padding: 8px;
+                font-size: 0.9rem;
+            }
+
+            .player-input-box label {
+                font-size: 0.9rem;
+            }
+
+            #start-btn,
+            #back-to-menu {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+
+            /* Game Area */
+            #game-screen .race-track-area {
+                height: 50vh;
+                padding: 10px 0;
+            }
+
+            #game-screen .race-track-area.two-player .track-lane {
+                height: 45%;
+            }
+
+            .track-lane {
+                height: 25%;
+                border-width: 2px;
+            }
+
+            .lane-number {
+                font-size: 2.5rem;
+                left: 1%;
+            }
+
+            .start-line {
+                width: 5px;
+            }
+
+            .start-text {
+                left: 2%;
+                font-size: 1.5rem;
+            }
+
+            .finish-line {
+                right: 2%;
+                width: 15px;
+                background-image: repeating-linear-gradient(45deg, #000, #000 8px, #fff 8px, #fff 16px);
+                border-width: 2px;
+            }
+
+            .bike {
+                width: 70px;
+                height: 60px;
+                left: 2%;
+            }
+
+            .quiz-area {
+                height: 50vh;
+                grid-template-columns: 1fr;
+                gap: 5px;
+                padding: 5px;
+            }
+
+            .player-zone {
+                padding: 5px;
+                border-width: 1px;
+                border-radius: 8px;
+            }
+
+            .player-header {
+                padding: 3px 6px;
+                font-size: 0.7rem;
+                margin-bottom: 3px;
+            }
+
+            .p-name,
+            .p-stats {
+                font-size: 0.75rem;
+            }
+
+            .question-box {
+                padding: 5px;
+                font-size: 0.8rem;
+                min-height: 40px;
+                margin-bottom: 3px;
+            }
+
+            .options-grid {
+                gap: 2px;
+            }
+
+            .option-btn {
+                padding: 3px 2px;
+                font-size: 0.7rem;
+                min-height: 25px;
+            }
+
+            /* Result Screen */
+            #result-screen h1 {
+                font-size: 2.5rem;
+            }
+
+            #result-screen button {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Tablet (769px - 1024px) */
+        @media (min-width: 769px) and (max-width: 1024px) {
+
+            /* Dashboard Screen */
+            #main-dashboard .login-container {
+                padding: 30px;
+                max-width: 700px;
+            }
+
+            #main-dashboard h1 {
+                font-size: 3.5rem;
+            }
+
+            #main-dashboard .subtitle {
+                font-size: 1.1rem;
+                max-width: 500px;
+            }
+
+            #main-dashboard i.fa-biking {
+                font-size: 3.5rem;
+                margin-bottom: 10px;
+            }
+
+            .mode-selection {
+                gap: 20px;
+                margin-top: 25px;
+            }
+
+            .mode-selection button {
+                width: 200px;
+                height: 180px;
+                padding: 20px;
+            }
+
+            .mode-selection button i {
+                font-size: 3.5rem;
+                margin-bottom: 10px;
+            }
+
+            .mode-selection button .mode-text {
+                font-size: 1.5rem;
+            }
+
+            .mode-selection button .mode-tagline {
+                font-size: 0.9rem;
+            }
+
+            /* Tombol Kembali ke Beranda */
+            #back-to-home-dashboard {
+                font-size: 1.1rem;
+                max-width: 220px;
+                padding: 10px 20px;
+                margin-top: 20px;
+            }
+
+            /* Registration Screen */
+            #login-screen .login-container {
+                padding: 30px;
+                max-width: 800px;
+                gap: 20px;
+            }
+
+            #setup-title {
+                font-size: 2.5rem;
+                margin-bottom: 20px;
+            }
+
+            .topic-grid,
+            .school-row,
+            .players-grid-input {
+                gap: 15px;
+            }
+
+            .input-group label {
+                font-size: 0.9rem;
+                margin-bottom: 3px;
+            }
+
+            input,
+            select {
+                padding: 10px;
+                font-size: 1rem;
+            }
+
+            .player-input-box label {
+                font-size: 1rem;
+            }
+
+            #start-btn,
+            #back-to-menu {
+                padding: 12px 25px;
+                font-size: 1.2rem;
+            }
+
+            /* Game Area */
+            #game-screen .race-track-area {
+                height: 60vh;
+                padding: 15px 0;
+            }
+
+            #game-screen .race-track-area.two-player .track-lane {
+                height: 40%;
+            }
+
+            .track-lane {
+                height: 25%;
+                border-width: 3px;
+            }
+
+            .lane-number {
+                font-size: 3rem;
+                left: 1.5%;
+            }
+
+            .start-line {
+                width: 6px;
+            }
+
+            .start-text {
+                left: 2.5%;
+                font-size: 2rem;
+            }
+
+            .finish-line {
+                right: 3%;
+                width: 20px;
+                background-image: repeating-linear-gradient(45deg, #000, #000 10px, #fff 10px, #fff 20px);
+                border-width: 3px;
+            }
+
+            .bike {
+                width: 80px;
+                height: 70px;
+                left: 3%;
+            }
+
+            .quiz-area {
+                height: 40vh;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+                padding: 8px;
+            }
+
+            .player-zone {
+                padding: 8px;
+                border-width: 2px;
+                border-radius: 10px;
+            }
+
+            .player-header {
+                padding: 4px 8px;
+                font-size: 0.85rem;
+                margin-bottom: 4px;
+            }
+
+            .p-name,
+            .p-stats {
+                font-size: 0.9rem;
+            }
+
+            .question-box {
+                padding: 8px;
+                font-size: 1rem;
+                min-height: 50px;
+                margin-bottom: 4px;
+            }
+
+            .options-grid {
+                gap: 3px;
+            }
+
+            .option-btn {
+                padding: 5px 3px;
+                font-size: 0.9rem;
+                min-height: 35px;
+            }
+
+            /* Result Screen */
+            #result-screen h1 {
+                font-size: 3rem;
+            }
+
+            #result-screen button {
+                padding: 12px 25px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+    <style>
+        /* ============================================================
+           VALIDATION WARNINGS
+        ============================================================ */
+        .field-error input,
+        .field-error select {
+            border: 2px solid #e74c3c !important;
+            background: #fff5f5 !important;
+            animation: fieldShake 0.4s ease;
+        }
+        @keyframes fieldShake {
+            0%,100%{transform:translateX(0)}
+            20%{transform:translateX(-5px)}
+            40%{transform:translateX(5px)}
+            60%{transform:translateX(-3px)}
+            80%{transform:translateX(3px)}
+        }
+        .field-error label {
+            color: #e74c3c !important;
+        }
+        .validation-toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-80px);
+            background: linear-gradient(135deg,#e74c3c,#c0392b);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            z-index: 9999;
+            box-shadow: 0 8px 24px rgba(231,76,60,0.4);
+            transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .validation-toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+        .field-hint {
+            font-size: 0.7rem;
+            color: #e74c3c;
+            margin-top: 2px;
+            display: none;
+            font-weight: 600;
+        }
+        .field-error .field-hint {
+            display: block;
+        }
+
+        /* ============================================================
+           RACE TRACK — SCROLLING SIDE SCENE
+        ============================================================ */
+        .race-track-area {
+            height: 65%;
+            position: relative;
+            border-bottom: 5px solid #1a1a2e;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            padding: 0;
+            overflow: hidden;
+            background: #87ceeb; /* fallback */
+        }
+
+        /* SKY */
+        .track-sky {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, #0f0c29 0%, #302b63 40%, #24243e 100%);
+            z-index: 0;
+        }
+
+        /* SUN / MOON */
+        .track-sun {
+            position: absolute;
+            top: 6%;
+            right: 12%;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #ffd700 50%, rgba(255,215,0,0) 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 30px 12px rgba(255,215,0,0.35);
+            z-index: 1;
+        }
+
+        /* STARS */
+        .track-stars {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+        .star-dot {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+        @keyframes twinkle {
+            0%,100%{opacity:1;transform:scale(1)}
+            50%{opacity:0.3;transform:scale(0.6)}
+        }
+
+        /* BUILDINGS (far) */
+        .buildings-far {
+            position: absolute;
+            bottom: 28%;
+            left: 0;
+            width: 400%;
+            height: 35%;
+            z-index: 2;
+            display: flex;
+            align-items: flex-end;
+            animation: scrollLeft 24s linear infinite;
+        }
+        .buildings-near {
+            position: absolute;
+            bottom: 26%;
+            left: 0;
+            width: 400%;
+            height: 40%;
+            z-index: 3;
+            display: flex;
+            align-items: flex-end;
+            animation: scrollLeft 14s linear infinite;
+        }
+        @keyframes scrollLeft {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+
+        /* GROUND STRIP */
+        .track-ground {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 28%;
+            background: linear-gradient(180deg, #3d4a2b 0%, #2d3a1e 100%);
+            z-index: 4;
+        }
+
+        /* ROAD */
+        .track-road {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: transparent;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        /* LANE LINES */
+        .lane-line {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: rgba(255,255,255,0.15);
+            z-index: 5;
+        }
+
+        /* ROAD MARKINGS ANIMATED */
+        .road-surface {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            z-index: 5;
+        }
+        .road-marks-row {
+            position: absolute;
+            left: 0;
+            width: 300%;
+            height: 4px;
+            display: flex;
+            gap: 0;
+            animation: scrollLeft 5s linear infinite;
+        }
+        .road-dash {
+            width: 80px;
+            height: 4px;
+            background: rgba(255,255,255,0.6);
+            margin-right: 60px;
+            flex-shrink: 0;
+            border-radius: 2px;
+        }
+
+        /* ============================================================
+           TWO-ZONE LAYOUT — scenery top, road bottom
+        ============================================================ */
+
+        /* race-track-area is now a flex column */
+        .race-track-area {
+            height: 65% !important;
+            position: relative;
+            display: flex !important;
+            flex-direction: column !important;
+            padding: 0 !important;
+            overflow: hidden;
+            border-bottom: 4px solid #111 !important;
+            background: #0f0c29 !important;
+        }
+
+        /* TOP ZONE: Scenic city background (38%) */
+        .scenery-zone {
+            width: 100%;
+            height: 38%;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, #0f0c29 0%, #302b63 60%, #1a2040 100%);
+            border-bottom: 3px solid rgba(255,255,255,0.12);
+            flex-shrink: 0;
+        }
+        .scenery-zone .track-stars { position: absolute; inset: 0; z-index: 1; }
+        .scenery-zone .track-sun   { position: absolute; top: 8%; right: 10%; width: 44px; height: 44px; z-index: 2; }
+        .scenery-zone .buildings-far {
+            position: absolute; bottom: 0; left: 0;
+            width: 600%; height: 80%; z-index: 3;
+            animation: scrollLeft 42s linear infinite;
+        }
+        .scenery-zone .buildings-near {
+            position: absolute; bottom: 0; left: 0;
+            width: 600%; height: 90%; z-index: 4;
+            animation: scrollLeft 22s linear infinite;
+        }
+        .scenery-zone .trees-row {
+            position: absolute; bottom: 0; left: 0;
+            width: 600%; height: 45%; z-index: 5;
+            animation: scrollLeft 14s linear infinite;
+        }
+
+        /* BOTTOM ZONE: Road with lanes */
+        .road-zone {
+            width: 100%;
+            flex: 1;
+            position: relative;
+            background: #1c1c1e;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Per-player lane strip */
+        .road-lane {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        .lane-p1 { background: #252530; }
+        .lane-p2 { background: #1e1e2a; }
+        .lane-p3 { background: #252530; }
+        .lane-p4 { background: #1e1e2a; }
+
+        /* Colored top border = lane divider */
+        .lane-divider-top {
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            border-top: 3px solid;
+        }
+
+        /* Numbered left strip */
+        .lane-num {
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            font-weight: 900;
+            color: rgba(255,255,255,0.9);
+            writing-mode: vertical-rl;
+            z-index: 5;
+        }
+
+        /* Name tag next to lane number */
+        .road-lane .lane-name-tag {
+            position: absolute;
+            left: 32px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.55);
+            font-size: 0.56rem;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 20px;
+            z-index: 15;
+            white-space: nowrap;
+        }
+
+        /* Dashed center line per lane */
+        .lane-dashes {
+            position: absolute;
+            left: 0; right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 2px;
+            display: flex;
+            gap: 0;
+            overflow: hidden;
+            animation: scrollLeft 7s linear infinite;
+        }
+        .road-dash {
+            width: 55px;
+            height: 2px;
+            background: rgba(255,255,255,0.2);
+            margin-right: 45px;
+            flex-shrink: 0;
+            border-radius: 1px;
+        }
+
+        /* Finish line inside road-zone */
+        .road-zone .finish-line {
+            position: absolute;
+            right: 5%; top: 0; bottom: 0;
+            width: 20px;
+            background-image: repeating-linear-gradient(45deg,#000,#000 7px,#fff 7px,#fff 14px);
+            z-index: 20;
+            box-shadow: 0 0 10px rgba(255,255,255,0.6);
+        }
+
+        /* START label */
+        .start-label {
+            position: absolute;
+            left: 30px; top: 50%;
+            transform: translateY(-50%) rotate(-90deg);
+            font-size: 0.45rem;
+            font-weight: 900;
+            color: rgba(255,255,255,0.15);
+            letter-spacing: 2px;
+            z-index: 5;
+            white-space: nowrap;
+        }
+
+        /* BIKE inside each lane — positioned relative to lane via absolute */
+        .bike {
+            position: absolute;
+            left: 2%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: clamp(34px, 4.5vw, 54px);
+            height: clamp(34px, 4.5vw, 54px);
+            transition: left 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 18;
+            filter: drop-shadow(0 3px 6px rgba(0,0,0,0.8));
+        }
+
+        /* old trees-row (keep for compat) */
+        .trees-row {
+            position: absolute;
+            bottom: 27%;
+            left: 0;
+            width: 400%;
+            height: 15%;
+            z-index: 6;
+            display: flex;
+            align-items: flex-end;
+            animation: scrollLeft 8s linear infinite;
+        }
+
+        /* TRACK LANE OVERRIDE — transparent on new track */
+        .race-track-area .track-lane {
+            position: absolute;
+            left: 0; right: 0;
+            border-top: none;
+            border-bottom: none;
+            display: flex;
+            align-items: center;
+            z-index: 10;
+            background: transparent;
+        }
+
+        /* PLAYER NAME TAG on track */
+        .lane-name-tag {
+            position: absolute;
+            left: 2%;
+            background: rgba(0,0,0,0.55);
+            color: white;
+            font-size: 0.62rem;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 20px;
+            z-index: 15;
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+        }
+
+        /* FINISH LINE override */
+        .finish-line {
+            position: absolute;
+            right: 5%;
+            top: 0;
+            bottom: 0;
+            width: 24px;
+            background-image: repeating-linear-gradient(45deg,#000,#000 8px,#fff 8px,#fff 16px);
+            z-index: 20;
+            box-shadow: 0 0 12px rgba(255,255,255,0.5);
+        }
+
+        @keyframes bikeVibrate {
+            0%, 100% { transform: translateY(-50%) translateX(0); }
+            25% { transform: translateY(-51%) translateX(0.5px); }
+            75% { transform: translateY(-49%) translateX(-0.5px); }
+        }
+
+        .bike {
+            position: absolute;
+            left: 2%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: clamp(55px,7vw,85px);
+            height: clamp(55px,7vw,85px);
+            transition: left 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 18;
+            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.7));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: bikeVibrate 0.1s infinite linear;
+        }
+        .bike img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            mix-blend-mode: screen; /* Menghilangkan latar hitam */
+        }
+
+        /* QUIZ AREA PREMIUM */
+        .quiz-area {
+            height: 35%;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 4px;
+            padding: 5px;
+            background: linear-gradient(135deg,#1a1a2e,#16213e);
+        }
+
+        .player-zone {
+            padding: 5px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(6px);
+        }
+
+        .zone-p1 { border-color: var(--p1-color); background: rgba(231,76,60,0.12); }
+        .zone-p2 { border-color: var(--p2-color); background: rgba(52,152,219,0.12); }
+        .zone-p3 { border-color: var(--p3-color); background: rgba(46,204,113,0.12); }
+        .zone-p4 { border-color: var(--p4-color); background: rgba(241,196,15,0.12); }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0,0,0,0.3);
+            padding: 3px 6px;
+            border-radius: 6px;
+            margin-bottom: 3px;
+            font-size: 0.68rem;
+            color: #fff;
+            font-weight: 800;
+        }
+
+        .question-box {
+            background: rgba(255,255,255,0.1);
+            padding: 5px;
+            border-radius: 6px;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-bottom: 4px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            line-height: 1.25;
+            overflow-y: auto;
+            color: #fff;
+            min-height: 0;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .option-btn {
+            padding: 4px 4px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 6px;
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            line-height: 1.1;
+            transition: background 0.15s, transform 0.1s;
+            min-height: 28px;
+        }
+        .option-btn:active { transform: scale(0.96); }
+        .option-btn:hover { background: rgba(255,255,255,0.18); }
+
+        .correct-feedback {
+            background: linear-gradient(135deg,#10b981,#059669) !important;
+            border-color: #10b981 !important;
+            color: white !important;
+        }
+        .wrong-feedback {
+            background: linear-gradient(135deg,#ef4444,#dc2626) !important;
+            border-color: #ef4444 !important;
+            color: white !important;
+            animation: shake 0.3s;
+        }
+
+        /* RESULT SCREEN */
+        #result-screen {
+            display: none;
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,20,0.96);
+            z-index: 200;
+            color: white;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            backdrop-filter: blur(12px);
+        }
+        #winner-text {
+            font-size: clamp(1.8rem,4vw,3rem);
+            margin-bottom: 20px;
+            color: #fcd34d;
+            text-shadow: 0 0 30px rgba(252,211,77,0.6);
+        }
+    </style>
+<script src="loading-overlay.js"></script>
+</head>
+
+<body>
+    <!-- Latar Belakang Animasi -->
+    <div class="animated-background">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+
+    <!-- DASHBOARD UTAMA (Pilihan Mode) -->
+    <div id="main-dashboard">
+        <div class="login-container">
+            <div class="dashboard-header">
+                <i class="fas fa-rocket fa-3x"></i>
+                <h1 class="text-2xl md:text-3xl">Balap Sepeda Kelas 5</h1>
+                <p class="subtitle">"Selamat Datang Para Juara! Siapkan dirimu untuk petualangan seru mengasah otak.
+                    Belajar itu menyenangkan!"</p>
+            </div>
+
+            <p style="font-size: 1.1rem; color: #666; margin-bottom: 10px;">
+                Silakan pilih mode permainan yang ingin Anda mainkan:
+            </p>
+            <div class="mode-selection">
+                <button id="btn-2-player" onclick="showPlayerSetup(2)">
+                    <i class="fas fa-user-friends"></i>
+                    <span class="mode-text">2 PEMAIN</span>
+                    <span class="mode-tagline">Duel Santai</span>
+                </button>
+                <button id="btn-4-player" onclick="showPlayerSetup(4)">
+                    <i class="fas fa-users"></i>
+                    <span class="mode-text">4 PEMAIN</span>
+                    <span class="mode-tagline">Balapan Ramai</span>
+                </button>
+            </div>
+            <button class="btn-secondary" onclick="goBackFromSepeda()"
+                style="margin-top: 20px; width: 100%; max-width: 200px; padding: 10px; border-radius: 20px; border: 1px solid #ccc; background-color: #f0f0f0; cursor: pointer; display: block; margin-left: auto; margin-right: auto;">Kembali
+                ke Beranda</button>
+        </div>
+    </div>
+
+    <!-- HALAMAN REGISTRASI (Akan ditampilkan setelah mode dipilih) -->
+    <div id="login-screen">
+        <div class="login-container">
+            <h2 id="setup-title">Registrasi Pemain</h2>
+
+            <div class="topic-grid">
+                <div class="input-group">
+                    <label>Mata Pelajaran</label>
+                    <select id="shared-mapel" onchange="updateBabOptions()">
+                        <option value="">-- Pilih Mapel --</option>
+                        <option value="IPAS">IPAS (Ilmu Pengetahuan Alam & Sosial)</option>
+                        <option value="PPKN">Pendidikan Pancasila (PPKN)</option>
+                        <option value="Bahasa">Bahasa Indonesia</option>
+                        <option value="Umum">Pengetahuan Umum</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Bab / Materi</label>
+                    <select id="shared-bab" onchange="checkInputs()">
+                        <option value="">-- Pilih Bab Dahulu --</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="identity-section">
+                <div class="school-row">
+                    <div class="input-group">
+                        <label>Asal Sekolah</label>
+                        <input type="text" id="shared-school" placeholder="Nama Sekolah" onkeyup="checkInputs()">
+                    </div>
+                    <div class="input-group">
+                        <label>Kota / Kab</label>
+                        <input type="text" id="shared-city" placeholder="Nama Kota" onkeyup="checkInputs()">
+                    </div>
+                </div>
+
+                <!-- Grid Input Pemain - Konten akan diatur oleh JS -->
+                <div class="players-grid-input" id="player-inputs">
+                    <div class="player-input-box p1-box">
+                        <label style="color: var(--p1-color);">Pemain 1 (Merah)</label>
+                        <input type="text" id="p1-name" placeholder="Nama..." onkeyup="checkInputs()">
+                    </div>
+                    <div class="player-input-box p2-box">
+                        <label style="color: var(--p2-color);">Pemain 2 (Biru)</label>
+                        <input type="text" id="p2-name" placeholder="Nama..." onkeyup="checkInputs()">
+                    </div>
+                    <!-- P3 dan P4 awalnya disembunyikan/dikelola JS -->
+                    <div class="player-input-box p3-box hidden">
+                        <label style="color: var(--p3-color);">Pemain 3 (Hijau)</label>
+                        <input type="text" id="p3-name" placeholder="Nama..." onkeyup="checkInputs()">
+                    </div>
+                    <div class="player-input-box p4-box hidden">
+                        <label style="color: var(--p4-color);">Pemain 4 (Kuning)</label>
+                        <input type="text" id="p4-name" placeholder="Nama..." onkeyup="checkInputs()">
+                    </div>
+                </div>
+            </div>
+
+            <button id="start-btn" onclick="validateAndStart()">🚴 MULAI BALAPAN!</button>
+            <button id="back-to-menu" onclick="returnToDashboard()">Kembali ke Menu Utama</button>
+        </div>
+    </div>
+
+    <!-- Validation Toast -->
+    <div class="validation-toast" id="validation-toast">
+        <span>⚠️</span><span id="toast-msg">Harap isi semua field!</span>
+    </div>
+
+    <!-- AREA PERMAINAN -->
+    <div id="game-screen">
+        <div class="race-track-area" id="race-track-area">
+
+            <!-- == ZONE ATAS: LATAR KOTA (38% tinggi) == -->
+            <div class="scenery-zone">
+                <!-- SKY gradient di CSS -->
+                <div class="track-stars" id="track-stars"></div>
+                <div class="track-sun"></div>
+                <svg class="buildings-far" id="bldg-far" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3000 200" preserveAspectRatio="none"></svg>
+                <svg class="buildings-near" id="bldg-near" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3000 250" preserveAspectRatio="none"></svg>
+                <svg class="trees-row" id="trees-row" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3000 70" preserveAspectRatio="none"></svg>
+            </div>
+
+            <!-- == ZONE BAWAH: LINTASAN BALAP (62% tinggi) == -->
+            <div class="road-zone" id="road-zone">
+                <!-- Garis finish -->
+                <div class="finish-line"></div>
+                <!-- Label START -->
+                <div class="start-label">START</div>
+
+                <!-- Lane P1 -->
+                <div class="road-lane lane-p1" id="road-lane-p1">
+                    <div class="lane-divider-top" style="border-color:var(--p1-color);"></div>
+                    <div class="lane-num" style="background:var(--p1-color);">1</div>
+                    <div class="lane-name-tag" id="tag-p1" style="color:var(--p1-color);">🚴 P1</div>
+                    <div class="lane-dashes" id="dashes-p1"></div>
+                    <div class="bike" id="bike-p1">
+                        <img src="https://images2.imgbox.com/84/1c/jtFzVeOy_o.png" alt="P1 icon">
+                    </div>
+                </div>
+
+                <!-- Lane P2 -->
+                <div class="road-lane lane-p2" id="road-lane-p2">
+                    <div class="lane-divider-top" style="border-color:var(--p2-color);"></div>
+                    <div class="lane-num" style="background:var(--p2-color);">2</div>
+                    <div class="lane-name-tag" id="tag-p2" style="color:var(--p2-color);">🚴 P2</div>
+                    <div class="lane-dashes" id="dashes-p2"></div>
+                    <div class="bike" id="bike-p2">
+                        <img src="https://images2.imgbox.com/cd/72/rR8QjRbY_o.png" alt="P2 icon">
+                    </div>
+                </div>
+
+                <!-- Lane P3 (hidden default) -->
+                <div class="road-lane lane-p3 hidden" id="road-lane-p3">
+                    <div class="lane-divider-top" style="border-color:var(--p3-color);"></div>
+                    <div class="lane-num" style="background:var(--p3-color);">3</div>
+                    <div class="lane-name-tag" id="tag-p3" style="color:var(--p3-color);">🚴 P3</div>
+                    <div class="lane-dashes" id="dashes-p3"></div>
+                    <div class="bike" id="bike-p3">
+                        <img src="https://images2.imgbox.com/52/95/L5o3cmN3_o.png" alt="P3 icon">
+                    </div>
+                </div>
+
+                <!-- Lane P4 (hidden default) -->
+                <div class="road-lane lane-p4 hidden" id="road-lane-p4">
+                    <div class="lane-divider-top" style="border-color:var(--p4-color);"></div>
+                    <div class="lane-num" style="background:var(--p4-color);">4</div>
+                    <div class="lane-name-tag" id="tag-p4" style="color:var(--p4-color);">🚴 P4</div>
+                    <div class="lane-dashes" id="dashes-p4"></div>
+                    <div class="bike" id="bike-p4">
+                        <img src="https://images2.imgbox.com/ae/bc/ZhQx0KVP_o.png" alt="P4 icon">
+                    </div>
+                </div>
+            </div><!-- end road-zone -->
+        </div><!-- end race-track-area -->
+
+        <!-- QUIZ AREA (35% LAYAR - BERJAJAR 4 KOLOM) -->
+        <div class="quiz-area" id="quiz-area-container">
+            <!-- P1 -->
+            <div class="player-zone zone-p1" id="zone-p1">
+                <div class="player-header">
+                    <div id="disp-p1-name" class="p-name">P1</div>
+                    <div class="p-stats"><span id="score-p1">0</span> | <span id="q-count-p1">1/20</span></div>
+                </div>
+                <div class="question-box" id="q-box-p1">Memuat...</div>
+                <div class="options-grid" id="opts-p1"></div>
+            </div>
+            <!-- P2 -->
+            <div class="player-zone zone-p2" id="zone-p2">
+                <div class="player-header">
+                    <div id="disp-p2-name" class="p-name">P2</div>
+                    <div class="p-stats"><span id="score-p2">0</span> | <span id="q-count-p2">1/20</span></div>
+                </div>
+                <div class="question-box" id="q-box-p2">Memuat...</div>
+                <div class="options-grid" id="opts-p2"></div>
+            </div>
+            <!-- P3 -->
+            <div class="player-zone zone-p3 hidden" id="zone-p3">
+                <div class="player-header">
+                    <div id="disp-p3-name" class="p-name">P3</div>
+                    <div class="p-stats"><span id="score-p3">0</span> | <span id="q-count-p3">1/20</span></div>
+                </div>
+                <div class="question-box" id="q-box-p3">Memuat...</div>
+                <div class="options-grid" id="opts-p3"></div>
+            </div>
+            <!-- P4 -->
+            <div class="player-zone zone-p4 hidden" id="zone-p4">
+                <div class="player-header">
+                    <div id="disp-p4-name" class="p-name">P4</div>
+                    <div class="p-stats"><span id="score-p4">0</span> | <span id="q-count-p4">1/20</span></div>
+                </div>
+                <div class="question-box" id="q-box-p4">Memuat...</div>
+                <div class="options-grid" id="opts-p4"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HASIL -->
+    <div id="result-screen">
+        <h1 id="winner-text">PEMENANG: BUDI!</h1>
+        <p>Data dikirim...</p>
+        <div id="loading-msg">Tunggu...</div>
+        <button onclick="location.reload()"
+            style="margin-top:20px; padding:10px 20px; font-size:16px; cursor:pointer;">Main Lagi</button>
+    </div>
+
+    <script>
+        // PASTIKAN MENGGANTI URL INI DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA
+        // URL WEB APP ANDA DARI DEPLOYMENT APPSCRIPT TERAKHIR:
+        var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzGckFJUpYeIev1tNureiMdEkfW0F40rF2nNoqwTa4y5onR8EyPifU8d0Kz_f5sFJNT/exec";
+
+        var TOTAL_STEPS = 20; // Jumlah total pertanyaan yang harus dijawab semua pemain
+        var playerCount = 4;
+        var isSetupComplete = false;
+
+        var players = {
+            p1: { id: 'p1', name: '', score: 0, qIndex: 0, qList: [], isFrozen: false, isFinished: false },
+            p2: { id: 'p2', name: '', score: 0, qIndex: 0, qList: [], isFrozen: false, isFinished: false },
+            p3: { id: 'p3', name: '', score: 0, qIndex: 0, qList: [], isFrozen: false, isFinished: false },
+            p4: { id: 'p4', name: '', score: 0, qIndex: 0, qList: [], isFrozen: false, isFinished: false }
+        };
+        var startTime;
+        var gameActive = false;
+
+        function getActivePlayers() {
+            const activePlayers = ['p1', 'p2'];
+            if (playerCount === 4) activePlayers.push('p3', 'p4');
+            return activePlayers;
+        }
+
+        // FUNGSI NAVIGASI SEDERHANA TANPA AUDIO
+        function showPlayerSetup(mode) {
+            playerCount = mode;
+            const isFourPlayer = mode === 4;
+
+            // Atur tampilan input pemain
+            document.querySelectorAll('.player-input-box').forEach(box => box.classList.add('hidden'));
+            document.querySelectorAll('.p1-box, .p2-box').forEach(box => box.classList.remove('hidden'));
+            if (isFourPlayer) {
+                document.querySelectorAll('.p3-box, .p4-box').forEach(box => box.classList.remove('hidden'));
+                document.getElementById('setup-title').innerText = "Registrasi 4 Pemain";
+                document.getElementById('player-inputs').style.gridTemplateColumns = '1fr 1fr';
+            } else {
+                document.querySelectorAll('.p3-box, .p4-box').forEach(box => box.classList.add('hidden'));
+                document.getElementById('setup-title').innerText = "Registrasi 2 Pemain";
+                document.getElementById('player-inputs').style.gridTemplateColumns = '1fr 1fr';
+                document.getElementById('p3-name').value = '';
+                document.getElementById('p4-name').value = '';
+            }
+
+            // Pindah dari dashboard ke layar login/registrasi
+            document.getElementById('main-dashboard').style.display = 'none';
+            document.getElementById('login-screen').style.display = 'flex';
+            checkInputs();
+        }
+
+        function returnToDashboard() {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('main-dashboard').style.display = 'flex';
+        }
+
+        function updateBabOptions() {
+            const mapelSelect = document.getElementById('shared-mapel');
+            const babSelect = document.getElementById('shared-bab');
+            const selectedMapel = mapelSelect.value;
+            babSelect.innerHTML = '<option value="">-- Pilih Bab Dahulu --</option>';
+
+            const questionsMap = allQuestions;
+
+            // --- DATA BAB BARU DARI PDF ---
+            const babData = {
+                "IPAS": {
+                    "Bab 1": "Bab 1: Di Mana Indonesia Berada? (Geografi/Peta)",
+                    "Bab 2": "Bab 2: Majulah Daerahku (Kegiatan Ekonomi)",
+                    "Bab 3": "Bab 3: Harmoni dalam Ekosistem",
+                    "Bab 4": "Bab 4: Air Sumber Kehidupan (Siklus Air)",
+                    "Bab 5": "Bab 5: Daerahku yang Bersejarah (Sejarah Daerah)",
+                    "Bab 6": "Bab 6: Perubahan pada Diriku (Pubertas)",
+                    "Bab 7": "Bab 7: Bermain dengan Cahaya (Sifat Cahaya)",
+                    "Bab 8": "Bab 8: Ramai karena Bunyi (Sifat Bunyi)",
+                },
+                "PPKN": {
+                    "Bab 1": "Bab 1: Pancasila dalam Kehidupanku (Sejarah & Keteladanan)",
+                    "Bab 2": "Bab 2: Norma dalam Kehidupanku (Hak, Kewajiban, & Musyawarah)",
+                    "Bab 3": "Bab 3: Keragaman Budaya Indonesiaku (Suku, Bahasa, Tarian, Musik)",
+                    "Bab 4": "Bab 4: Aku dan Lingkungan Sekitarku (Karakteristik Wilayah & Gotong Royong)",
+                },
+                "Bahasa": {
+                    "Bab 1": "Bab 1: Aku yang Unik (Kata Sifat/Kalimat Majemuk Setara)",
+                    "Bab 2": "Bab 2: Buku Jendela Dunia (Fiksi/Nonfiksi/Majas/Kalimat Langsung)",
+                    "Bab 3": "Bab 3: Ekspresi Diri melalui Hobi (Teks Prosedur/Imbuhan me-, -kan, -lah)",
+                    "Bab 4": "Bab 4: Belajar Berwirausaha (Ide Pokok/Wawancara/Idiom)",
+                    "Bab 5": "Bab 5: Menjadi Warga Dunia (Fakta/Opini/Singkatan/Akronim/Surel)",
+                    "Bab 6": "Bab 6: Cinta Indonesia (Huruf Kapital/Bilangan/Pengumuman/Memindai)",
+                    "Bab 7": "Bab 7: Sayangi Bumi (Sebab Akibat/Ringkasan/Teks Eksposisi)",
+                    "Bab 8": "Bab 8: Bergerak Bersama (Perundungan/Pidato Persuasif/Awalan ter-)",
+                },
+            };
+            // --- END DATA BAB BARU DARI PDF ---
+
+            const selectedModule = questionsMap[selectedMapel];
+            const selectedBabData = babData[selectedMapel];
+
+            if (selectedModule || selectedBabData) {
+                const keys = Object.keys(selectedModule || selectedBabData);
+                keys.forEach((key) => {
+                    const text = selectedBabData ? selectedBabData[key] : key;
+                    babSelect.add(new Option(text, key));
+                });
+            }
+            checkInputs();
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('validation-toast');
+            document.getElementById('toast-msg').innerText = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        function setFieldError(el, hasError) {
+            const wrap = el.closest('.input-group') || el.closest('.player-input-box');
+            if (!wrap) return;
+            if (hasError) {
+                wrap.classList.add('field-error');
+            } else {
+                wrap.classList.remove('field-error');
+            }
+        }
+
+        function checkInputs() {
+            const school = document.getElementById('shared-school').value.trim();
+            const city = document.getElementById('shared-city').value.trim();
+            const mapel = document.getElementById('shared-mapel').value;
+            const bab = document.getElementById('shared-bab').value;
+            const p1 = document.getElementById('p1-name').value.trim();
+            const p2 = document.getElementById('p2-name').value.trim();
+            const p3 = playerCount === 4 ? document.getElementById('p3-name').value.trim() : 'FILLED';
+            const p4 = playerCount === 4 ? document.getElementById('p4-name').value.trim() : 'FILLED';
+
+            const btn = document.getElementById('start-btn');
+            const inputsFilled = school && city && mapel && bab && p1 && p2;
+            const allRequiredFilled = inputsFilled && (playerCount === 2 || (p3 && p4));
+
+            if (allRequiredFilled) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        }
+
+        function validateAndStart() {
+            const school = document.getElementById('shared-school');
+            const city = document.getElementById('shared-city');
+            const mapel = document.getElementById('shared-mapel');
+            const bab = document.getElementById('shared-bab');
+            const p1 = document.getElementById('p1-name');
+            const p2 = document.getElementById('p2-name');
+            const p3 = document.getElementById('p3-name');
+            const p4 = document.getElementById('p4-name');
+
+            let errors = [];
+
+            setFieldError(school, !school.value.trim());
+            if (!school.value.trim()) errors.push('Asal Sekolah');
+
+            setFieldError(city, !city.value.trim());
+            if (!city.value.trim()) errors.push('Kota');
+
+            setFieldError(mapel, !mapel.value);
+            if (!mapel.value) errors.push('Mata Pelajaran');
+
+            setFieldError(bab, !bab.value);
+            if (!bab.value) errors.push('Bab / Materi');
+
+            setFieldError(p1, !p1.value.trim());
+            if (!p1.value.trim()) errors.push('Nama Pemain 1');
+
+            setFieldError(p2, !p2.value.trim());
+            if (!p2.value.trim()) errors.push('Nama Pemain 2');
+
+            if (playerCount === 4) {
+                setFieldError(p3, !p3.value.trim());
+                if (!p3.value.trim()) errors.push('Nama Pemain 3');
+
+                setFieldError(p4, !p4.value.trim());
+                if (!p4.value.trim()) errors.push('Nama Pemain 4');
+            }
+
+            if (errors.length > 0) {
+                showToast('⚠️ Harap isi: ' + errors.join(', '));
+                // scroll to first error
+                const firstErr = document.querySelector('.field-error input, .field-error select');
+                if (firstErr) firstErr.focus();
+                return;
+            }
+
+            startGame();
+        }
+
+        function shuffleArray(array) {
+            let newArr = JSON.parse(JSON.stringify(array));
+            for (let i = newArr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArr[i], newArr[j]] = [newArr[j], newArr[i]];
+            }
+            return newArr;
+        }
+
+        function startGame() {
+            const school = document.getElementById('shared-school').value;
+            const city = document.getElementById('shared-city').value;
+            if (!school || !city) return;
+
+            players.p1.name = document.getElementById('p1-name').value;
+            players.p2.name = document.getElementById('p2-name').value;
+            players.p3.name = document.getElementById('p3-name').value;
+            players.p4.name = document.getElementById('p4-name').value;
+
+            const activePlayers = getActivePlayers();
+
+            activePlayers.forEach(pid => {
+                const pName = players[pid].name;
+                document.getElementById(`disp-${pid}-name`).innerText = pName;
+                document.getElementById(`score-${pid}`).innerText = "0";
+                document.getElementById(`q-count-${pid}`).innerText = "1/" + TOTAL_STEPS;
+                document.getElementById(`bike-${pid}`).style.left = '2%';
+                document.getElementById(`zone-${pid}`).classList.remove('finished');
+                // Update lane name tags
+                const tag = document.getElementById(`tag-${pid}`);
+                if (tag) tag.innerText = '🚴 ' + pName;
+                players[pid].score = 0;
+                players[pid].qIndex = 0;
+                players[pid].isFrozen = false;
+                players[pid].isFinished = false;
+            });
+
+            // === ATUR TAMPILAN JALUR SESUAI JUMLAH PEMAIN ===
+            const is2Player = playerCount === 2;
+
+            // Road lanes — sembunyikan semua dulu, lalu tampilkan sesuai pemain aktif
+            ['p1','p2','p3','p4'].forEach(pid => {
+                const lane = document.getElementById(`road-lane-${pid}`);
+                if (lane) lane.classList.add('hidden');
+            });
+            getActivePlayers().forEach(pid => {
+                const lane = document.getElementById(`road-lane-${pid}`);
+                if (lane) lane.classList.remove('hidden');
+            });
+
+            // Quiz area — kolom sesuai pemain
+            const quizArea = document.getElementById('quiz-area-container');
+            quizArea.classList.toggle('two-player', is2Player);
+
+            // Sembunyikan zona quiz P3 & P4 jika 2 pemain
+            document.getElementById('zone-p3').classList.toggle('hidden', is2Player);
+            document.getElementById('zone-p4').classList.toggle('hidden', is2Player);
+
+            // Ambil dan acak soal
+            const mapel = document.getElementById('shared-mapel').value;
+            const bab = document.getElementById('shared-bab').value;
+
+            let questions = allQuestions.Umum;
+            if (mapel === 'Umum') {
+                questions = allQuestions.Umum;
+            } else if (allQuestions[mapel] && allQuestions[mapel][bab]) {
+                questions = allQuestions[mapel][bab];
+            }
+
+            while (questions.length < TOTAL_STEPS) questions = questions.concat(questions);
+            if (questions.length > TOTAL_STEPS) questions = questions.slice(0, TOTAL_STEPS);
+
+            activePlayers.forEach(pid => {
+                players[pid].qList = shuffleArray(questions);
+                renderQuestion(pid);
+            });
+
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('game-screen').style.display = 'flex';
+            buildTrackScenery();
+            startTime = new Date();
+            gameActive = true;
+        }
+
+        function buildTrackScenery() {
+            // STARS
+            const starContainer = document.getElementById('track-stars');
+            starContainer.innerHTML = '';
+            for (let i = 0; i < 40; i++) {
+                const s = document.createElement('div');
+                s.className = 'star-dot';
+                const sz = 1 + Math.random() * 2.5;
+                s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random()*85}%;left:${Math.random()*100}%;animation-delay:${Math.random()*2}s;animation-duration:${1.5+Math.random()*2}s;`;
+                starContainer.appendChild(s);
+            }
+
+            // BUILDINGS FAR
+            const bldgFar = document.getElementById('bldg-far');
+            let farHTML = '';
+            const farColors = ['#1a1a3e','#162032','#1c1c40','#141428','#202048'];
+            let fx = 0;
+            for (let i = 0; i < 80; i++) {
+                const w = 30 + Math.random() * 50;
+                const h = 60 + Math.random() * 130;
+                const c = farColors[Math.floor(Math.random() * farColors.length)];
+                farHTML += `<rect x="${fx}" y="${200-h}" width="${w-2}" height="${h}" fill="${c}" rx="2"/>`;
+                for (let wr = 200-h+6; wr < 190; wr += 16) {
+                    for (let wc = fx+4; wc < fx+w-8; wc += 12) {
+                        const lit = Math.random() > 0.4;
+                        farHTML += `<rect x="${wc}" y="${wr}" width="6" height="8" fill="${lit ? '#ffe066' : '#0a0a20'}" rx="1" opacity="0.8"/>`;
+                    }
+                }
+                fx += w + 2;
+            }
+            bldgFar.innerHTML = farHTML;
+
+            // BUILDINGS NEAR
+            const bldgNear = document.getElementById('bldg-near');
+            let nearHTML = '';
+            const nearColors = ['#0d1117','#0f1923','#111827','#0a0f1a'];
+            let nx = 0;
+            for (let i = 0; i < 60; i++) {
+                const w = 50 + Math.random() * 80;
+                const h = 100 + Math.random() * 140;
+                const c = nearColors[Math.floor(Math.random() * nearColors.length)];
+                nearHTML += `<rect x="${nx}" y="${250-h}" width="${w-3}" height="${h}" fill="${c}" rx="3"/>`;
+                for (let wr = 250-h+8; wr < 240; wr += 18) {
+                    for (let wc = nx+5; wc < nx+w-10; wc += 14) {
+                        const lit = Math.random() > 0.35;
+                        nearHTML += `<rect x="${wc}" y="${wr}" width="8" height="10" fill="${lit ? '#ffd700' : '#080812'}" rx="1" opacity="0.9"/>`;
+                    }
+                }
+                nx += w + 4;
+            }
+            bldgNear.innerHTML = nearHTML;
+
+            // TREES
+            const treesEl = document.getElementById('trees-row');
+            let treeHTML = '';
+            let tx = 0;
+            for (let i = 0; i < 100; i++) {
+                const th = 35 + Math.random() * 30; // height 35-65
+                const tw = 18 + Math.random() * 14; // width 18-32
+                const cx = tx + tw/2;
+                
+                // Trunk: from mid-height down to ground (y=70)
+                treeHTML += `<rect x="${cx - 2.5}" y="${70 - th*0.45}" width="5" height="${th*0.45}" fill="#3d2b1f"/>`;
+                // Leaves: sitting on top
+                treeHTML += `<ellipse cx="${cx}" cy="${70 - th*0.65}" rx="${tw/2}" ry="${th*0.35}" fill="#1a5c2a"/>`;
+                
+                tx += tw + 10 + Math.random() * 20;
+            }
+            treesEl.innerHTML = treeHTML;
+
+            // LANE DASHES per player lane
+            const activePlayers = getActivePlayers();
+            activePlayers.forEach(pid => {
+                const dashContainer = document.getElementById(`dashes-${pid}`);
+                if (!dashContainer) return;
+                dashContainer.innerHTML = '';
+                for (let d = 0; d < 25; d++) {
+                    const dash = document.createElement('div');
+                    dash.className = 'road-dash';
+                    dashContainer.appendChild(dash);
+                }
+            });
+        }
+
+        function renderQuestion(pid) {
+            const p = players[pid];
+            // Tidak perlu cek p.qIndex >= p.qList.length karena sudah dicek di handleAnswer
+            const qData = p.qList[p.qIndex];
+
+            document.getElementById(`q-box-${pid}`).innerText = qData.q;
+            document.getElementById(`q-count-${pid}`).innerText = `${p.qIndex + 1}/${TOTAL_STEPS}`;
+
+            const container = document.getElementById(`opts-${pid}`);
+            container.innerHTML = '';
+
+            let choices = qData.a.map((val, idx) => ({ text: val, idx: idx }));
+            choices = shuffleArray(choices);
+
+            choices.forEach(c => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = c.text;
+                // Pastikan tombol tidak dapat diklik jika pemain sudah selesai
+                if (!p.isFinished) {
+                    btn.onclick = () => handleAnswer(pid, c.idx, btn);
+                }
+                container.appendChild(btn);
+            });
+        }
+
+        // NEW: Fungsi untuk memeriksa apakah semua pemain sudah selesai
+        function checkGameEnd() {
+            const activePlayers = getActivePlayers();
+            // Cek apakah SEMUA pemain aktif sudah menyelesaikan total pertanyaan
+            const allFinished = activePlayers.every(pid => players[pid].isFinished);
+
+            if (allFinished) {
+                // Cari Pemenang berdasarkan skor tertinggi
+                let winnerId = null;
+                let maxScore = -1;
+
+                activePlayers.forEach(pid => {
+                    if (players[pid].score > maxScore) {
+                        maxScore = players[pid].score;
+                        winnerId = pid;
+                    }
+                    // Tie-breaker: Jika skor sama, pemenang adalah yang mencapai skor itu lebih dulu
+                    // (Logika ini dipertahankan karena tidak ada instruksi tie-breaker lain)
+                });
+
+                endGame(winnerId);
+            }
+        }
+
+
+        function handleAnswer(pid, idx, btn) {
+            if (!gameActive) return;
+            const p = players[pid];
+            if (p.isFrozen || p.isFinished) return;
+
+            const correct = p.qList[p.qIndex].correct;
+            let isCorrect = (idx === correct);
+            let feedbackDuration = isCorrect ? 300 : 800;
+
+            if (isCorrect) {
+                btn.classList.add('correct-feedback');
+                p.score++;
+                document.getElementById(`score-${pid}`).innerText = p.score;
+            } else {
+                btn.classList.add('wrong-feedback');
+                // Sepeda diam (tidak bergerak), hanya feedback visual
+            }
+
+            p.isFrozen = true;
+
+            // Tunggu feedback visual
+            setTimeout(() => {
+                // Lanjutkan ke pertanyaan berikutnya (qIndex naik terlepas dari jawaban)
+                p.qIndex++;
+
+                const isFinalQuestion = p.qIndex >= TOTAL_STEPS;
+
+                if (isFinalQuestion) {
+                    p.isFinished = true;
+                    // Hapus tombol dan tampilkan pesan selesai
+                    document.getElementById(`q-box-${pid}`).innerText = `Selesai! Skor: ${p.score}. Menunggu pemain lain.`;
+                    document.getElementById(`opts-${pid}`).innerHTML = '';
+                    document.getElementById(`zone-${pid}`).classList.add('finished'); // Tanda visual selesai
+                    document.getElementById(`q-count-${pid}`).innerText = `${TOTAL_STEPS}/${TOTAL_STEPS}`;
+
+                    // Cek apakah game sudah berakhir (semua pemain sudah selesai)
+                    checkGameEnd();
+                } else {
+                    renderQuestion(pid);
+                }
+
+                // Pindahkan sepeda HANYA JIKA jawaban benar
+                if (isCorrect) {
+                    updateBike(pid);
+                }
+
+                p.isFrozen = false;
+            }, feedbackDuration);
+        }
+
+        function updateBike(pid) {
+            // Bike moves from 2% to 90% across the lane
+            const progress = (players[pid].score / TOTAL_STEPS) * 88;
+            document.getElementById(`bike-${pid}`).style.left = (2 + progress) + '%';
+        }
+
+        function endGame(wid) {
+            gameActive = false;
+            const duration = ((new Date() - startTime) / 1000).toFixed(1);
+
+            // Tampilkan pemenang
+            document.getElementById('winner-text').innerText = `PEMENANG: ${players[wid].name}!`;
+            document.getElementById('result-screen').style.display = 'flex';
+
+            const playersToSend = getActivePlayers();
+
+            // Kirim data semua pemain
+            playersToSend.forEach(pid => {
+                const total_benar = players[pid].score;
+                // Total soal yang dijawab (selalu 20 sesuai aturan)
+                const total_salah = TOTAL_STEPS - total_benar;
+                const status = pid === wid ? 'Menang' : 'Kalah';
+                // SCRIPT_URL sudah diperbarui dengan URL Web App Anda
+                // Kirim data yang diringkas: nama, sekolah, kota, benar, salah, status
+                const formData = new FormData();
+                formData.append('timestamp', new Date().toISOString());
+                formData.append('nama', players[pid].name);
+                formData.append('sekolah', document.getElementById('shared-school').value);
+                formData.append('kota', document.getElementById('shared-city').value);
+                // Data yang dihapus dari skema baru (mapel, bab, jenis_permainan, level, waktu) tetap dikirim
+                // namun Apps Script Anda yang sudah diringkas akan mengabaikannya.
+                formData.append('mapel', document.getElementById('shared-mapel').value);
+                formData.append('bab', document.getElementById('shared-bab').value);
+                formData.append('total_benar', total_benar);
+                formData.append('total_salah', total_salah);
+                formData.append('jenis_permainan', `Balap Sepeda ${playerCount} Pemain`);
+                formData.append('level', 'SD Kelas 5');
+                formData.append('status', status);
+                formData.append('waktu', duration);
+
+                fetch(SCRIPT_URL, { method: 'POST', body: formData, mode: 'no-cors' })
+                    .catch(err => console.error("Error sending data", err));
+            });
+        }
+
+        // --- DATA SOAL DIKONSOLIDASI MENJADI SATU OBJEK INDUK (DIPERTAHANKAN) ---
+        var allQuestions = {
+            // Data Soal dari faafaf.txt
+            IPAS: {
+                "Bab 1": [
+                    { q: "Secara geografis, Indonesia diapit oleh dua benua, yaitu...", a: ["Asia & Australia", "Asia & Eropa", "Afrika & Amerika", "Australia & Amerika"], correct: 0 },
+                    { q: "Samudra yang berada di sebelah barat dan selatan Indonesia adalah...", a: ["Samudra Hindia", "Samudra Pasifik", "Samudra Atlantik", "Samudra Arktik"], correct: 0 },
+                    { q: "Indonesia disebut negara maritim karena...", a: ["Memiliki laut yang luas", "Memiliki banyak gunung", "Memiliki hutan lebat", "Sebagian besar daratan"], correct: 0 },
+                    { q: "Garis khayal yang membagi bumi menjadi belahan utara dan selatan disebut...", a: ["Khatulistiwa", "Bujur", "Meridian", "Tanggal Internasional"], correct: 0 },
+                    { q: "Negara yang berbatasan darat langsung dengan Indonesia di Pulau Kalimantan adalah...", a: ["Malaysia", "Singapura", "Thailand", "Brunei"], correct: 0 },
+                    { q: "Iklim di Indonesia adalah...", a: ["Tropis", "Subtropis", "Sedang", "Dingin"], correct: 0 },
+                    { q: "Indonesia disebut negara agraris karena mayoritas penduduk bekerja sebagai...", a: ["Petani", "Nelayan", "Pedagang", "Pegawai"], correct: 0 },
+                    { q: "Salah satu dampak positif letak geografis Indonesia adalah...", a: ["Kaya flora & fauna", "Sering gempa", "Banyak badai", "Musim dingin panjang"], correct: 0 },
+                    { q: "Alat untuk menunjukkan arah mata angin pada peta adalah...", a: ["Kompas", "Skala", "Legenda", "Judul"], correct: 0 },
+                    { q: "Gambaran permukaan bumi pada bidang datar disebut...", a: ["Peta", "Globe", "Atlas", "Maket"], correct: 0 },
+                    { q: "Provinsi paling barat di Indonesia adalah...", a: ["Aceh", "Papua", "Bali", "Jakarta"], correct: 0 },
+                    { q: "Pulau terbesar di Indonesia adalah...", a: ["Papua", "Kalimantan", "Sumatra", "Jawa"], correct: 0 },
+                    { q: "Batas wilayah Indonesia di sebelah utara adalah...", a: ["Malaysia & Laut Cina Selatan", "Australia", "Samudra Hindia", "Papua Nugini"], correct: 0 },
+                    { q: "Indonesia memiliki ... musim.", a: ["2", "4", "3", "1"], correct: 0 },
+                    { q: "Angin muson barat biasanya menyebabkan musim...", a: ["Hujan", "Kemarau", "Semi", "Gugur"], correct: 0 },
+                    { q: "Selat yang memisahkan Pulau Jawa dan Sumatra adalah...", a: ["Selat Sunda", "Selat Bali", "Selat Madura", "Selat Makassar"], correct: 0 },
+                    { q: "Simbol segitiga merah pada peta melambangkan...", a: ["Gunung berapi aktif", "Gunung mati", "Ibukota", "Pelabuhan"], correct: 0 },
+                    { q: "Warna biru pada peta menggambarkan...", a: ["Perairan", "Dataran rendah", "Pegunungan", "Jalan raya"], correct: 0 },
+                    { q: "Zona Ekonomi Eksklusif (ZEE) Indonesia adalah sejauh ... mil dari garis pantai.", a: ["200", "12", "100", "50"], correct: 0 },
+                    { q: "Hutan bakau banyak terdapat di daerah...", a: ["Pantai", "Pegunungan", "Dataran tinggi", "Perkotaan"], correct: 0 }
+                ],
+                "Bab 2": [
+                    { q: "Kegiatan menghasilkan barang atau jasa disebut...", a: ["Produksi", "Distribusi", "Konsumsi", "Retribusi"], correct: 0 },
+                    { q: "Orang yang menggunakan barang atau jasa disebut...", a: ["Konsumen", "Produsen", "Distributor", "Agen"], correct: 0 },
+                    { q: "Penyaluran barang dari produsen ke konsumen disebut...", a: ["Distribusi", "Produksi", "Konsumsi", "Impor"], correct: 0 },
+                    { q: "Kebutuhan yang harus dipenuhi untuk kelangsungan hidup disebut...", a: ["Primer", "Sekunder", "Tersier", "Tambahan"], correct: 0 },
+                    { q: "Contoh kebutuhan primer adalah...", a: ["Makanan", "Mobil mewah", "Liburan", "Perhiasan"], correct: 0 },
+                    { q: "Kegiatan tukar menukar barang tanpa uang disebut...", a: ["Barter", "Jual beli", "Sewa", "Gadai"], correct: 0 },
+                    { q: "Tujuan utama kegiatan ekonomi adalah...", a: ["Memenuhi kebutuhan", "Mencari hiburan", "Menghabiskan waktu", "Menambah teman"], correct: 0 },
+                    { q: "Beras, jagung, dan sayuran adalah hasil produksi bidang...", a: ["Pertanian", "Perikanan", "Peternakan", "Jasa"], correct: 0 },
+                    { q: "Guru, dokter, dan tukang cukur adalah contoh kegiatan ekonomi bidang...", a: ["Jasa", "Industri", "Pertanian", "Perdagangan"], correct: 0 },
+                    { q: "Tempat bertemunya penjual dan pembeli disebut...", a: ["Pasar", "Sekolah", "Kantor", "Rumah Sakit"], correct: 0 },
+                    { q: "Orang yang menyalurkan barang disebut...", a: ["Distributor", "Produsen", "Konsumen", "Kolektor"], correct: 0 },
+                    { q: "Kebutuhan akan barang mewah disebut kebutuhan...", a: ["Tersier", "Primer", "Sekunder", "Pokok"], correct: 0 },
+                    { q: "Contoh usaha ekstraktif (mengambil langsung dari alam) adalah...", a: ["Pertambangan", "Pertanian", "Perdagangan", "Perbankan"], correct: 0 },
+                    { q: "Modal utama dalam kegiatan ekonomi selain uang adalah...", a: ["Tenaga kerja", "Gedung", "Mobil", "Pakaian"], correct: 0 },
+                    { q: "Warung makan termasuk jenis usaha...", a: ["Perdagangan", "Jasa", "Ekstraktif", "Agraris"], correct: 0 },
+                    { q: "Kegiatan mengurangi nilai guna suatu barang disebut...", a: ["Konsumsi", "Produksi", "Distribusi", "Investasi"], correct: 0 },
+                    { q: "Perusahaan yang dimiliki oleh negara disebut...", a: ["BUMN", "BUMS", "Koperasi", "Firma"], correct: 0 },
+                    { q: "Koperasi berasaskan...", a: ["Kekeluargaan", "Keuntungan", "Persaingan", "Perseorangan"], correct: 0 },
+                    { q: "Salah satu cara menghargai usaha ekonomi orang lain adalah...", a: ["Membayar sesuai harga", "Menawar murah sekali", "Mencela barang", "Iri hati"], correct: 0 },
+                    { q: "Produk unggulan daerah pesisir biasanya berupa...", a: ["Ikan asin", "Teh", "Susu sapi", "Sayuran"], correct: 0 }
+                ],
+                "Bab 3": [
+                    { q: "Hubungan timbal balik antara makhluk hidup dan lingkungannya disebut...", a: ["Ekosistem", "Komunitas", "Populasi", "Habitat"], correct: 0 },
+                    { q: "Komponen ekosistem yang terdiri dari makhluk hidup disebut...", a: ["Biotik", "Abiotik", "Fisik", "Kimia"], correct: 0 },
+                    { q: "Contoh komponen abiotik adalah...", a: ["Air, Tanah, Cahaya", "Tumbuhan, Hewan", "Jamur, Bakteri", "Manusia, Hewan"], correct: 0 },
+                    { q: "Peristiwa makan dan dimakan dengan urutan tertentu disebut...", a: ["Rantai makanan", "Jaring makanan", "Simbiosis", "Metamorfosis"], correct: 0 },
+                    { q: "Dalam rantai makanan, tumbuhan hijau berperan sebagai...", a: ["Produsen", "Konsumen I", "Konsumen II", "Pengurai"], correct: 0 },
+                    { q: "Hewan pemakan tumbuhan disebut...", a: ["Herbivora", "Karnivora", "Omnivora", "Insektivora"], correct: 0 },
+                    { q: "Makhluk hidup yang menguraikan sisa makhluk hidup yang mati disebut...", a: ["Dekomposer", "Produsen", "Predator", "Konsumen"], correct: 0 },
+                    { q: "Kumpulan beberapa rantai makanan yang saling berhubungan disebut...", a: ["Jaring-jaring makanan", "Ekosistem", "Komunitas", "Populasi"], correct: 0 },
+                    { q: "Hubungan dua makhluk hidup yang saling menguntungkan disebut...", a: ["Mutualisme", "Komensalisme", "Parasitisme", "Amensalisme"], correct: 0 },
+                    { q: "Contoh simbiosis parasitisme adalah...", a: ["Nyamuk dan manusia", "Lebah dan bunga", "Ikan remora dan hiu", "Kerbau dan jalak"], correct: 0 },
+                    { q: "Sumber energi utama dalam ekosistem adalah...", a: ["Matahari", "Air", "Tanah", "Angin"], correct: 0 },
+                    { q: "Hewan yang memakan hewan lain (daging) disebut...", a: ["Karnivora", "Herbivora", "Omnivora", "Frugivora"], correct: 0 },
+                    { q: "Jika populasi tikus di sawah punah, maka populasi ular akan...", a: ["Berkurang", "Bertambah", "Tetap", "Meledak"], correct: 0 },
+                    { q: "Konsumen tingkat I biasanya diduduki oleh hewan...", a: ["Herbivora", "Karnivora", "Pengurai", "Predator"], correct: 0 },
+                    { q: "Bakteri dan jamur dalam ekosistem berperan sebagai...", a: ["Pengurai", "Produsen", "Konsumen", "Pemangsa"], correct: 0 },
+                    { q: "Keseimbangan ekosistem dapat terganggu oleh...", a: ["Penebangan liar", "Reboisasi", "Tebang pilih", "Cagar alam"], correct: 0 },
+                    { q: "Tempat tinggal makhluk hidup disebut...", a: ["Habitat", "Ekosistem", "Niche", "Bioma"], correct: 0 },
+                    { q: "Tumbuhan memproduksi makanan melalui proses...", a: ["Fotosintesis", "Respirasi", "Adaptasi", "Evolusi"], correct: 0 },
+                    { q: "Simbiosis antara lebah dan bunga adalah contoh...", a: ["Mutualisme", "Komensalisme", "Parasitisme", "Kompetisi"], correct: 0 },
+                    { q: "Padi -> Tikus -> Ular -> Elang. Ular berperan sebagai...", a: ["Konsumen II", "Konsumen I", "Produsen", "Konsumen III"], correct: 0 }
+                ],
+                "Bab 4": [
+                    { q: "Perputaran air di bumi yang terjadi terus menerus disebut...", a: ["Siklus air", "Siklus hidup", "Siklus udara", "Siklus tanah"], correct: 0 },
+                    { q: "Proses penguapan air laut oleh panas matahari disebut...", a: ["Evaporasi", "Kondensasi", "Presipitasi", "Infiltrasi"], correct: 0 },
+                    { q: "Perubahan uap air menjadi titik-titik air (awan) disebut...", a: ["Kondensasi", "Evaporasi", "Transpirasi", "Presipitasi"], correct: 0 },
+                    { q: "Jatuhnya titik-titik air ke permukaan bumi disebut...", a: ["Presipitasi", "Kondensasi", "Evaporasi", "Transpirasi"], correct: 0 },
+                    { q: "Penyerapan air ke dalam tanah disebut...", a: ["Infiltrasi", "Presipitasi", "Kondensasi", "Evaporasi"], correct: 0 },
+                    { q: "Penguapan yang terjadi pada tumbuhan disebut...", a: ["Transpirasi", "Respirasi", "Evaporasi", "Kondensasi"], correct: 0 },
+                    { q: "Air tanah adalah air yang...", a: ["Meresap ke dalam tanah", "Mengalir di sungai", "Ada di laut", "Ada di awan"], correct: 0 },
+                    { q: "Salah satu cara menghemat air adalah...", a: ["Menutup kran jika tidak dipakai", "Mandi berjam-jam", "Mencuci motor tiap hari", "Membiarkan kran bocor"], correct: 0 },
+                    { q: "Hutan gundul dapat menyebabkan...", a: ["Banjir", "Air tanah banyak", "Udara sejuk", "Tanah subur"], correct: 0 },
+                    { q: "Air di bumi tidak pernah habis karena adanya...", a: ["Siklus air", "Hujan buatan", "Bendungan", "Sumur"], correct: 0 },
+                    { q: "Awan terbentuk dari...", a: ["Uap air", "Asap pabrik", "Debu", "Gas beracun"], correct: 0 },
+                    { q: "Air yang aman untuk diminum harus...", a: ["Dimasak hingga mendidih", "Berwarna", "Berbau", "Berasa"], correct: 0 },
+                    { q: "Fungsi utama hutan dalam siklus air adalah...", a: ["Menyimpan cadangan air", "Menghasilkan kayu", "Tempat wisata", "Tempat berburu"], correct: 0 },
+                    { q: "Betonisasi jalan (aspal/semen) dapat menghambat proses...", a: ["Infiltrasi", "Evaporasi", "Kondensasi", "Transpirasi"], correct: 0 },
+                    { q: "Air laut rasanya asin, sedangkan air hujan rasanya...", a: ["Tawar", "Asin", "Manis", "Pahit"], correct: 0 },
+                    { q: "Bencana kekeringan biasanya terjadi pada musim...", a: ["Kemarau", "Hujan", "Pancaroba", "Salju"], correct: 0 },
+                    { q: "Wadah penampungan air buatan manusia yang besar disebut...", a: ["Waduk", "Danau", "Laut", "Sungai"], correct: 0 },
+                    { q: "Pencemaran air dapat disebabkan oleh...", a: ["Limbah pabrik", "Ikan", "Tanaman air", "Batu karang"], correct: 0 },
+                    { q: "Air yang ada di sungai akhirnya akan bermuara ke...", a: ["Laut", "Gunung", "Danau", "Sumur"], correct: 0 },
+                    { q: "Manfaat air bagi tumbuhan adalah untuk...", a: ["Fotosintesis", "Bernapas", "Bergerak", "Tidur"], correct: 0 }
+                ],
+                "Bab 5": [
+                    { q: "Cerita tentang asal-usul suatu daerah disebut...", a: ["Legenda/Sejarah", "Dongeng", "Fabel", "Mitos"], correct: 0 },
+                    { q: "Bukti tertulis peninggalan sejarah disebut...", a: ["Prasasti", "Candi", "Arca", "Fosil"], correct: 0 },
+                    { q: "Kerajaan Hindu tertua di Indonesia adalah...", a: ["Kutai", "Majapahit", "Sriwijaya", "Tarumanegara"], correct: 0 },
+                    { q: "Kerajaan Buddha yang terkenal sebagai pusat pendidikan adalah...", a: ["Sriwijaya", "Singasari", "Kediri", "Kutai"], correct: 0 },
+                    { q: "Candi Borobudur adalah peninggalan agama...", a: ["Buddha", "Hindu", "Islam", "Kristen"], correct: 0 },
+                    { q: "Candi Prambanan adalah peninggalan agama...", a: ["Hindu", "Buddha", "Islam", "Konghucu"], correct: 0 },
+                    { q: "Raja terkenal dari Majapahit yang memiliki Patih Gajah Mada adalah...", a: ["Hayam Wuruk", "Mulawarman", "Purnawarman", "Balaputradewa"], correct: 0 },
+                    { q: "Sumpah yang diucapkan Gajah Mada untuk menyatukan Nusantara adalah...", a: ["Sumpah Palapa", "Sumpah Pemuda", "Sumpah Serapah", "Sumpah Jabatan"], correct: 0 },
+                    { q: "Masjid Raya Baiturrahman adalah peninggalan sejarah di kota...", a: ["Banda Aceh", "Medan", "Padang", "Jakarta"], correct: 0 },
+                    { q: "Peninggalan sejarah berupa patung disebut...", a: ["Arca", "Prasasti", "Relief", "Menhir"], correct: 0 },
+                    { q: "Sultan Hasanuddin dijuluki sebagai...", a: ["Ayam Jantan dari Timur", "Macan Kemayoran", "Singa Padang Pasir", "Elang Bondol"], correct: 0 },
+                    { q: "Pahlawan wanita dari Jepara yang menulis 'Habis Gelap Terbitlah Terang' adalah...", a: ["R.A. Kartini", "Cut Nyak Dien", "Dewi Sartika", "Fatmawati"], correct: 0 },
+                    { q: "Kerajaan Islam pertama di Indonesia adalah...", a: ["Samudra Pasai", "Demak", "Aceh", "Gowa Tallo"], correct: 0 },
+                    { q: "Tokoh proklamator kemerdekaan Indonesia adalah...", a: ["Soekarno-Hatta", "Diponegoro", "Imam Bonjol", "Pattimura"], correct: 0 },
+                    { q: "Sikap yang baik terhadap peninggalan sejarah adalah...", a: ["Merawat dan melestarikan", "Mencoret-coret", "Merusak", "Menjualnya"], correct: 0 },
+                    { q: "Museum Fatahillah terletak di kota...", a: ["Jakarta", "Bandung", "Surabaya", "Yogyakarta"], correct: 0 },
+                    { q: "Tradisi lompat batu berasal dari daerah...", a: ["Nias", "Bali", "Madura", "Papua"], correct: 0 },
+                    { q: "Rumah adat Papua disebut...", a: ["Honai", "Gadang", "Joglo", "Tongkonan"], correct: 0 },
+                    { q: "Alat musik Sasando berasal dari...", a: ["Nusa Tenggara Timur", "Jawa Barat", "Sumatra Utara", "Papua"], correct: 0 },
+                    { q: "Bhinneka Tunggal Ika artinya...", a: ["Berbeda-beda tetapi satu jua", "Bersatu kita teguh", "Maju terus pantang mundur", "Merdeka atau mati"], correct: 0 }
+                ],
+                "Bab 6": [
+                    { q: "Masa peralihan dari anak-anak menuju dewasa disebut...", a: ["Pubertas", "Balita", "Lansia", "Dewasa"], correct: 0 },
+                    { q: "Perubahan fisik pada laki-laki saat pubertas antara lain...", a: ["Tumbuh jakun", "Pinggul membesar", "Suara melengking", "Kulit halus"], correct: 0 },
+                    { q: "Perubahan fisik pada perempuan saat pubertas antara lain...", a: ["Pinggul membesar", "Tumbuh jakun", "Suara berat", "Dada bidang"], correct: 0 },
+                    { q: "Tanda utama kematangan organ reproduksi perempuan adalah...", a: ["Menstruasi", "Mimpi basah", "Suara berat", "Tumbuh kumis"], correct: 0 },
+                    { q: "Tanda utama kematangan organ reproduksi laki-laki adalah...", a: ["Mimpi basah", "Menstruasi", "Pinggul membesar", "Kulit halus"], correct: 0 },
+                    { q: "Jerawat sering muncul saat pubertas karena aktifnya kelenjar...", a: ["Minyak", "Ludah", "Air mata", "Getah bening"], correct: 0 },
+                    { q: "Cara menjaga kebersihan organ reproduksi adalah...", a: ["Mengganti celana dalam rutin", "Memakai celana ketat", "Jarang mandi", "Bertukar handuk"], correct: 0 },
+                    { q: "Hormon yang mempengaruhi perubahan pada laki-laki adalah...", a: ["Testosteron", "Estrogen", "Progesteron", "Insulin"], correct: 0 },
+                    { q: "Hormon yang mempengaruhi perubahan pada perempuan adalah...", a: ["Estrogen", "Testosteron", "Adrenalin", "Tiroksin"], correct: 0 },
+                    { q: "Saat menstruasi, perempuan sebaiknya...", a: ["Sering mengganti pembalut", "Tidak mandi", "Makan pedas", "Tidur terus"], correct: 0 },
+                    { q: "Masa pubertas biasanya dimulai pada usia...", a: ["10-15 tahun", "0-5 tahun", "20-30 tahun", "40-50 tahun"], correct: 0 },
+                    { q: "Selain fisik, pubertas juga memengaruhi perubahan...", a: ["Emosi/Psikis", "Warna mata", "Bentuk telinga", "Panjang jari"], correct: 0 },
+                    { q: "Bau badan saat pubertas disebabkan oleh...", a: ["Keringat bercampur bakteri", "Makanan mahal", "Parfum", "Sabun mandi"], correct: 0 },
+                    { q: "Sikap yang baik menghadapi masa pubertas adalah...", a: ["Mencari informasi yang benar", "Menutup diri", "Malu berlebihan", "Marah-marah"], correct: 0 },
+                    { q: "Makanan yang baik dikonsumsi saat masa pertumbuhan adalah...", a: ["Sayur dan buah", "Mie instan", "Gorengan", "Permen"], correct: 0 },
+                    { q: "Jakun pada laki-laki terletak di...", a: ["Leher", "Dada", "Punggung", "Perut"], correct: 0 },
+                    { q: "Suara laki-laki saat pubertas biasanya berubah menjadi...", a: ["Lebih berat/besar", "Lebih melengking", "Hilang", "Kecil"], correct: 0 },
+                    { q: "Menjaga pergaulan dengan lawan jenis harus didasari...", a: ["Agama dan norma", "Kebebasan", "Kekerasan", "Paksaan"], correct: 0 },
+                    { q: "Jika mengalami masalah saat pubertas, sebaiknya bercerita kepada...", a: ["Orang tua/Guru", "Orang asing", "Orang jahat", "Diri sendiri"], correct: 0 },
+                    { q: "Tujuan utama makhluk hidup berkembang biak adalah...", a: ["Melestarikan jenisnya", "Menjadi kaya", "Menjadi kuat", "Menguasai bumi"], correct: 0 }
+                ],
+                "Bab 7": [
+                    { q: "Cahaya merambat secara...", a: ["Lurus", "Berbelok-belok", "Melingkar", "Zig-zag"], correct: 0 },
+                    { q: "Benda yang dapat ditembus cahaya disebut benda...", a: ["Bening/Transparan", "Gelap", "Keruh", "Padat"], correct: 0 },
+                    { q: "Contoh benda bening adalah...", a: ["Kaca jendela", "Tembok", "Kayu", "Besi"], correct: 0 },
+                    { q: "Cahaya yang mengenai permukaan rata dan mengkilap akan...", a: ["Dipantulkan", "Diserap", "Dibiaskan", "Dihilangkan"], correct: 0 },
+                    { q: "Pensil yang dimasukkan ke dalam gelas berisi air terlihat patah karena...", a: ["Pembiasan cahaya", "Pemantulan cahaya", "Penguraian cahaya", "Perambatan cahaya"], correct: 0 },
+                    { q: "Cahaya matahari yang putih sebenarnya terdiri dari...", a: ["Berbagai warna (Mejikuhibiniu)", "Satu warna", "Warna hitam", "Tidak berwarna"], correct: 0 },
+                    { q: "Peristiwa penguraian cahaya putih menjadi pelangi disebut...", a: ["Dispersi", "Refleksi", "Refraksi", "Absorpsi"], correct: 0 },
+                    { q: "Bayangan terbentuk karena cahaya...", a: ["Terhalang benda gelap", "Menembus benda", "Dipantulkan", "Dibiaskan"], correct: 0 },
+                    { q: "Cermin yang biasa kita pakai untuk berkaca adalah cermin...", a: ["Datar", "Cembung", "Cekung", "Lensa"], correct: 0 },
+                    { q: "Kaca spion kendaraan menggunakan cermin...", a: ["Cembung", "Datar", "Cekung", "Silinder"], correct: 0 },
+                    { q: "Bagian mata yang berfungsi mengatur jumlah cahaya yang masuk adalah...", a: ["Pupil", "Kornea", "Retina", "Lensa"], correct: 0 },
+                    { q: "Alat optik untuk melihat benda yang sangat kecil (mikro) adalah...", a: ["Mikroskop", "Teleskop", "Periskop", "Kamera"], correct: 0 },
+                    { q: "Alat optik pada kapal selam untuk melihat ke permukaan laut adalah...", a: ["Periskop", "Mikroskop", "Lup", "Kacamata"], correct: 0 },
+                    { q: "Sumber cahaya terbesar di bumi adalah...", a: ["Matahari", "Bulan", "Lampu", "Api"], correct: 0 },
+                    { q: "Pelangi biasanya muncul setelah...", a: ["Hujan", "Panas terik", "Malam hari", "Gempa"], correct: 0 },
+                    { q: "Sifat bayangan pada cermin datar adalah...", a: ["Tegak, maya, sama besar", "Terbalik, nyata", "Diperbesar", "Diperkecil"], correct: 0 },
+                    { q: "Cermin cekung bagian dalam sendok bersifat...", a: ["Mengumpulkan cahaya", "Menyebarkan cahaya", "Meneruskan cahaya", "Menyerap cahaya"], correct: 0 },
+                    { q: "Lup (kaca pembesar) menggunakan lensa...", a: ["Cembung", "Cekung", "Datar", "Ganda"], correct: 0 },
+                    { q: "Cahaya matahari sampai ke bumi menunjukkan cahaya dapat merambat di...", a: ["Ruang hampa", "Air", "Tanah", "Kaca"], correct: 0 },
+                    { q: "Warna-warna pelangi terdiri dari...", a: ["7 warna", "5 warna", "3 warna", "10 warna"], correct: 0 }
+                ],
+                "Bab 8": [
+                    { q: "Bunyi dihasilkan oleh benda yang...", a: ["Bergetar", "Diam", "Bercahaya", "Panas"], correct: 0 },
+                    { q: "Bunyi merambat paling cepat melalui medium...", a: ["Padat", "Cair", "Gas", "Hampa udara"], correct: 0 },
+                    { q: "Bunyi tidak dapat merambat di...", a: ["Ruang hampa", "Air", "Tanah", "Besi"], correct: 0 },
+                    { q: "Tinggi rendahnya bunyi disebut...", a: ["Nada", "Tempo", "Volume", "Irama"], correct: 0 },
+                    { q: "Keras lemahnya bunyi disebut...", a: ["Amplitudo/Volume", "Nada", "Frekuensi", "Irama"], correct: 0 },
+                    { q: "Banyaknya getaran per detik disebut...", a: ["Frekuensi", "Amplitudo", "Nada", "Resonansi"], correct: 0 },
+                    { q: "Bunyi yang frekuensinya teratur disebut...", a: ["Nada", "Desah", "Suara", "Gema"], correct: 0 },
+                    { q: "Bunyi yang frekuensinya tidak teratur disebut...", a: ["Desah", "Nada", "Melodi", "Harmoni"], correct: 0 },
+                    { q: "Pantulan bunyi yang terdengar jelas setelah bunyi asli selesai disebut...", a: ["Gema", "Gaung", "Resonansi", "Frekuensi"], correct: 0 },
+                    { q: "Pantulan bunyi yang bercampur dengan bunyi asli disebut...", a: ["Gaung", "Gema", "Nada", "Desah"], correct: 0 },
+                    { q: "Gema sering terjadi di...", a: ["Tebing/Pegunungan", "Ruangan berbusa", "Hutan lebat", "Pantai"], correct: 0 },
+                    { q: "Alat musik gitar menghasilkan bunyi dengan cara...", a: ["Dipetik", "Dipukul", "Ditiup", "Digesek"], correct: 0 },
+                    { q: "Alat musik biola menghasilkan bunyi dengan cara...", a: ["Digesek", "Dipetik", "Dipukul", "Ditiup"], correct: 0 },
+                    { q: "Telinga kita dapat mendengar bunyi karena adanya getaran yang diterima...", a: ["Gendang telinga", "Saraf mata", "Kulit", "Hidung"], correct: 0 },
+                    { q: "Batas frekuensi bunyi yang dapat didengar manusia adalah...", a: ["20 - 20.000 Hz", "0 - 100 Hz", "1000 - 5000 Hz", "Semua frekuensi"], correct: 0 },
+                    { q: "Bunyi dengan frekuensi di bawah 20 Hz disebut...", a: ["Infrasonik", "Audiosonik", "Ultrasonik", "Supersonik"], correct: 0 },
+                    { q: "Bunyi dengan frekuensi di atas 20.000 Hz disebut...", a: ["Ultrasonik", "Infrasonik", "Audiosonik", "Hipersonik"], correct: 0 },
+                    { q: "Kelelawar menggunakan bunyi ultrasonik untuk...", a: ["Mencari makan dan arah", "Berkomunikasi", "Menarik pasangan", "Mengusir musuh"], correct: 0 },
+                    { q: "Bahan yang dapat menyerap bunyi digunakan di...", a: ["Studio rekaman", "Lapangan terbuka", "Sungai", "Jalan raya"], correct: 0 },
+                    { q: "Suara keras yang terus menerus dapat menyebabkan...", a: ["Gangguan pendengaran", "Penglihatan tajam", "Tidur lebih nyenyak", "Imunitas meningkat"], correct: 0 }
+                ]
+            },
+
+            "Umum": [
+                { q: "Ibukota Indonesia adalah...", a: ["Jakarta/IKN", "Bandung", "Surabaya", "Medan"], correct: 0 },
+                { q: "Presiden pertama Indonesia...", a: ["Soekarno", "Hatta", "Soeharto", "Habibie"], correct: 0 },
+                { q: "Lambang negara Indonesia...", a: ["Garuda Pancasila", "Bendera Merah Putih", "UUD 1945", "Bintang"], correct: 0 },
+                { q: "Semboyan bangsa Indonesia adalah...", a: ["Bhinneka Tunggal Ika", "Bersatu Kita Teguh", "Merdeka atau Mati", "Garuda Pancasila"], correct: 0 },
+                { q: "Alat pernapasan manusia adalah...", a: ["Paru-paru", "Insang", "Kulit", "Trakea"], correct: 0 },
+                { q: "Hasil dari 9 x 8 adalah...", a: ["72", "64", "81", "56"], correct: 0 },
+                { q: "Provinsi yang terletak di pulau Bali adalah...", a: ["Bali", "Jawa Timur", "Lombok", "Sunda"], correct: 0 },
+                { q: "Air mendidih pada suhu... derajat Celcius.", a: ["100", "0", "50", "200"], correct: 0 },
+                { q: "Kerajaan Majapahit dipimpin oleh raja...", a: ["Hayam Wuruk", "Sultan Agung", "Airlangga", "Diponegoro"], correct: 0 },
+                { q: "Hewan pemakan segala (tumbuhan dan daging) disebut...", a: ["Omnivora", "Herbivora", "Karnivora", "Insektivora"], correct: 0 },
+                { q: "Planet yang paling dekat dengan matahari adalah...", a: ["Merkurius", "Bumi", "Mars", "Venus"], correct: 0 },
+                { q: "Alat untuk mengukur suhu adalah...", a: ["Termometer", "Barometer", "Anemometer", "Dinamometer"], correct: 0 }
+            ]
+        };
+
+        var players = {
+            p1: { id: 'p1', name: '', score: 0, qIndex: 0, qList: [], isFrozen: false, isFinished: false },
+            p2: { id: 'p2', name: '', score: 0, qIndex: 0, qList: [], isFrozen: false, isFinished: false },
+            p3: { id: 'p3', name: '', score: 0, qIndex: 0, qList: [], isFrozen: false, isFinished: false },
+            p4: { id: 'p4', name: '', score: 0, qIndex: 0, qList: [], isFrozen: false, isFinished: false }
+        };
+        var startTime;
+        var gameActive = false;
+
+        // Memanggil updateBabOptions saat halaman dimuat untuk mengisi opsi bab/materi
+        window.onload = function () {
+            updateBabOptions();
+        };
+        
+        function goBackFromSepeda() {
+            const returnPage = sessionStorage.getItem('returnPage');
+            if (returnPage) {
+                sessionStorage.removeItem('returnPage');
+                window.location.href = returnPage;
+            } else {
+                window.location.href = 'rumahkelas5.html';
+            }
+        }
+
+    </script>
+</body>
+
+</html>

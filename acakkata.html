@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balapan Tebak Kata - Ultimate Racing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --p1-color: #ff2e63;
+            --p2-color: #08d9d6;
+            --p3-color: #21e6c1;
+            --p4-color: #f9ed69;
+            
+            --primary-dark: #0a0a0f;
+            --secondary-dark: #151520;
+            --card-dark: #1a1a2e;
+            --accent-cyan: #00fff5;
+            --accent-magenta: #ff00ff;
+            --accent-gold: #ffd700;
+            
+            --track-bg: #0d0d12;
+            --track-line: #2a2a3a;
+            --finish-checkered: #1a1a1a;
+            
+            --glow-cyan: 0 0 20px rgba(0, 255, 245, 0.5);
+            --glow-magenta: 0 0 20px rgba(255, 0, 255, 0.5);
+            --glow-gold: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--primary-dark);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            font-family: 'Rajdhani', sans-serif;
+            color: #ffffff;
+        }
+
+        .hidden { display: none !important; }
+
+        /* ==================== BACKGROUND EFFECTS ==================== */
+        .bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+                radial-gradient(2px 2px at 130px 80px, rgba(255,255,255,0.6), transparent),
+                radial-gradient(1px 1px at 160px 120px, #fff, transparent);
+            background-size: 200px 200px;
+            animation: twinkle 4s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .nebula {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 80%, rgba(255, 0, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(0, 255, 245, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(255, 215, 0, 0.05) 0%, transparent 70%);
+            animation: nebulaPulse 8s ease-in-out infinite;
+        }
+
+        @keyframes nebulaPulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .grid-lines {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 245, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 245, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            transform: perspective(500px) rotateX(60deg);
+            transform-origin: center bottom;
+        }
+
+        /* ==================== SCREENS ==================== */
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ==================== WELCOME SCREEN ==================== */
+        .welcome-content {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.95) 0%, rgba(15, 15, 25, 0.98) 100%);
+            border-radius: 30px;
+            padding: 50px 60px;
+            box-shadow: 
+                0 0 60px rgba(0, 255, 245, 0.2),
+                0 0 100px rgba(255, 0, 255, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            text-align: center;
+            z-index: 20;
+            max-width: 700px;
+            border: 1px solid rgba(0, 255, 245, 0.3);
+            animation: cardFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .welcome-content::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--accent-cyan), var(--accent-magenta), var(--accent-gold), var(--accent-cyan));
+            background-size: 400% 400%;
+            border-radius: 32px;
+            z-index: -1;
+            animation: borderGlow 3s linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes borderGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .welcome-content h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta), var(--accent-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            letter-spacing: 3px;
+        }
+
+        .welcome-content h1 span {
+            font-size: 4rem;
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8));
+            animation: iconPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(5deg); }
+        }
+
+        .welcome-content p {
+            font-size: 1.3rem;
+            color: #a0a0b0;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .mode-selection {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .mode-card {
+            background: linear-gradient(135deg, rgba(30, 30, 50, 0.9) 0%, rgba(20, 20, 35, 0.95) 100%);
+            color: #ffffff;
+            padding: 35px 40px;
+            border-radius: 25px;
+            width: 250px;
+            cursor: pointer;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        button.mode-card {
+            background: linear-gradient(135deg, rgba(30, 30, 50, 0.9) 0%, rgba(20, 20, 35, 0.95) 100%);
+            font-family: inherit;
+            outline: none;
+        }
+        
+        button.mode-card:focus {
+            outline: none;
+        }
+
+        .mode-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .mode-card:hover::before {
+            left: 100%;
+        }
+
+        .mode-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .mode-card.two-players {
+            border-color: rgba(255, 166, 2, 0.5);
+        }
+
+        .mode-card.two-players:hover {
+            border-color: #ffa602;
+            box-shadow: 0 25px 50px rgba(255, 166, 2, 0.3);
+        }
+
+        .mode-card.four-players {
+            border-color: rgba(46, 213, 115, 0.5);
+        }
+
+        .mode-card.four-players:hover {
+            border-color: #2ed573;
+            box-shadow: 0 25px 50px rgba(46, 213, 115, 0.3);
+        }
+
+        .mode-card h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+
+        .mode-card.two-players h2 { color: #ffa602; }
+        .mode-card.four-players h2 { color: #2ed573; }
+
+        .mode-card .description {
+            font-size: 1.1rem;
+            color: #808090;
+        }
+
+        .mode-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.3));
+        }
+
+        /* ==================== LOGIN CARD ==================== */
+        .login-card {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.98) 0%, rgba(15, 15, 25, 0.99) 100%);
+            padding: 40px 50px;
+            border-radius: 25px;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.5),
+                0 0 40px rgba(0, 255, 245, 0.1);
+            width: 90%;
+            max-width: 900px;
+            text-align: center;
+            z-index: 20;
+            max-height: 95vh;
+            overflow-y: auto;
+            border: 1px solid rgba(0, 255, 245, 0.2);
+        }
+
+        .login-card h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--accent-cyan);
+            margin-bottom: 25px;
+            font-size: 2rem;
+            text-shadow: var(--glow-cyan);
+            letter-spacing: 3px;
+        }
+
+        .rules-box {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(255, 166, 2, 0.05) 100%);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 15px;
+            padding: 20px 25px;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .rules-box h3 {
+            color: var(--accent-gold);
+            margin-bottom: 12px;
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+        }
+
+        .rules-box ul {
+            padding-left: 25px;
+            color: #d0d0e0;
+            font-size: 1.1rem;
+        }
+
+        .rules-box li {
+            margin-bottom: 8px;
+        }
+
+        /* Input Styles */
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #a0a0b0;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid rgba(0, 255, 245, 0.2);
+            border-radius: 12px;
+            font-size: 1.1rem;
+            background: rgba(10, 10, 20, 0.8);
+            color: #ffffff;
+            transition: all 0.3s;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            border-color: var(--accent-cyan);
+            outline: none;
+            box-shadow: 0 0 20px rgba(0, 255, 245, 0.3);
+        }
+
+        .input-group input::placeholder {
+            color: #606070;
+        }
+
+        .btn-start {
+            background: linear-gradient(135deg, var(--accent-cyan) 0%, #00c4c4 100%);
+            color: #0a0a0f;
+            border: none;
+            padding: 16px 40px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 800;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 3px;
+            box-shadow: 0 5px 30px rgba(0, 255, 245, 0.4);
+            margin-top: 20px;
+            text-transform: uppercase;
+        }
+
+        .btn-start:disabled {
+            background: #3a3a4a;
+            color: #606070;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .btn-start:not(:disabled):hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(0, 255, 245, 0.6);
+        }
+
+        .btn-back {
+            background: transparent;
+            color: #808090;
+            border: 2px solid #3a3a4a;
+            margin-top: 15px;
+            cursor: pointer;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .btn-back:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        /* ==================== GAME UI ==================== */
+        #race-track-area {
+            height: 65vh;
+            background: 
+                linear-gradient(180deg, #0a0a15 0%, #1a1a2e 50%, #0d0d18 100%);
+            position: relative;
+            border-bottom: 4px solid var(--accent-cyan);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            padding: 5px 0;
+            box-shadow: 
+                0 0 60px rgba(0, 255, 245, 0.3),
+                0 0 100px rgba(255, 0, 255, 0.1),
+                inset 0 0 150px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        /* Animated grid on track */
+        #race-track-area::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 40px,
+                    rgba(0, 255, 245, 0.03) 40px,
+                    rgba(0, 255, 245, 0.03) 41px
+                ),
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 80px,
+                    rgba(255, 0, 255, 0.02) 80px,
+                    rgba(255, 0, 255, 0.02) 81px
+                );
+            animation: gridMove 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(40px); }
+        }
+
+        /* Glowing edge lines */
+        #race-track-area::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                var(--accent-cyan) 20%, 
+                var(--accent-magenta) 50%, 
+                var(--accent-cyan) 80%, 
+                transparent 100%);
+            animation: edgeGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes edgeGlow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .lane {
+            position: relative;
+            height: 25%;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(90deg, 
+                rgba(0, 255, 245, 0.03) 0%, 
+                rgba(255, 0, 255, 0.02) 30%,
+                rgba(255, 215, 0, 0.02) 70%,
+                rgba(0, 255, 245, 0.03) 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+        }
+
+        /* Animated road moving effect */
+        .lane::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 4px;
+            transform: translateY(-50%);
+            background: repeating-linear-gradient(90deg, 
+                rgba(255, 255, 255, 0.15) 0px, 
+                rgba(255, 255, 255, 0.15) 40px, 
+                transparent 40px, 
+                transparent 80px);
+            animation: roadMove 1s linear infinite;
+        }
+
+        @keyframes roadMove {
+            0% { transform: translateY(-50%) translateX(0); }
+            100% { transform: translateY(-50%) translateX(-80px); }
+        }
+
+        /* Elderly crossing animation */
+        .elderly-crossing {
+            position: absolute;
+            right: 15%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 50px;
+            z-index: 3;
+            animation: elderlyWalk 2s ease-in-out infinite;
+        }
+
+        .elderly-crossing img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+        }
+
+        @keyframes elderlyWalk {
+            0%, 100% { transform: translateY(-50%) translateX(0); }
+            25% { transform: translateY(-52%) translateX(-10px); }
+            50% { transform: translateY(-50%) translateX(-20px); }
+            75% { transform: translateY(-52%) translateX(-10px); }
+        }
+
+        /* Road side decorations */
+        .road-side {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 30px;
+            background: linear-gradient(90deg, 
+                rgba(30, 30, 40, 1) 0%, 
+                rgba(30, 30, 40, 0.5) 100%);
+            z-index: 1;
+        }
+
+        .road-side::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            bottom: 10%;
+            left: 5px;
+            width: 3px;
+            background: repeating-linear-gradient(180deg, 
+                var(--accent-cyan) 0px, 
+                var(--accent-cyan) 20px, 
+                transparent 20px, 
+                transparent 40px);
+            animation: poleMove 0.5s linear infinite;
+        }
+
+        @keyframes poleMove {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-40px); }
+        }
+
+        .lane:last-child { border-bottom: none; }
+
+        .finish-line {
+            position: absolute;
+            right: 5%;
+            top: 0;
+            bottom: 0;
+            width: 30px;
+            background-image: 
+                repeating-linear-gradient(45deg, #000 0, #000 8px, #fff 8px, #fff 16px),
+                repeating-linear-gradient(-45deg, #000 0, #000 8px, #fff 8px, #fff 16px);
+            z-index: 1;
+            box-shadow: 
+                0 0 30px rgba(255, 255, 255, 0.5),
+                0 0 60px rgba(255, 215, 0, 0.3);
+            animation: finishPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes finishPulse {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        .finish-label {
+            position: absolute;
+            right: 1%;
+            color: var(--accent-gold);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            writing-mode: vertical-rl;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-shadow: 
+                0 0 10px var(--accent-gold),
+                0 0 20px rgba(255, 215, 0, 0.5);
+            letter-spacing: 4px;
+            animation: finishLabelPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes finishLabelPulse {
+            0%, 100% { opacity: 0.8; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        .car {
+            position: absolute;
+            left: 2%;
+            width: 90px;
+            height: 65px;
+            transition: left 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2;
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.5));
+        }
+
+        .car img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+        }
+
+        .car svg { width: 100%; height: 100%; }
+
+        .car.moving {
+            animation: carVibrate 0.1s infinite;
+        }
+
+        @keyframes carVibrate {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-2px); }
+        }
+
+        /* Car glow effect */
+        .car::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 10%;
+            right: 10%;
+            height: 10px;
+            background: radial-gradient(ellipse, 
+                rgba(255, 255, 255, 0.3) 0%, 
+                transparent 70%);
+            filter: blur(5px);
+        }
+
+        /* Speed lines effect */
+        .lane.active::before {
+            animation: speedLines 0.5s linear infinite;
+        }
+
+        @keyframes speedLines {
+            0% { transform: translateX(-100%); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateX(100%); opacity: 0; }
+        }
+
+        #game-area {
+            flex: 1;
+            display: flex;
+            height: 35vh;
+            background: linear-gradient(180deg, #151520 0%, #0a0a0f 100%);
+        }
+
+        .player-zone {
+            flex: 1;
+            padding: 5px 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-evenly;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 10;
+            position: relative;
+            min-height: 0;
+        }
+
+        .player-zone:last-child {
+            border-right: none;
+        }
+
+        .player-zone h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .p1-header { color: var(--p1-color); text-shadow: 0 0 15px var(--p1-color); }
+        .p2-header { color: var(--p2-color); text-shadow: 0 0 15px var(--p2-color); }
+        .p3-header { color: var(--p3-color); text-shadow: 0 0 15px var(--p3-color); }
+        .p4-header { color: var(--p4-color); text-shadow: 0 0 15px var(--p4-color); }
+
+        .info-panel {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            font-weight: 600;
+            font-size: 0.75rem;
+        }
+
+        .lives span {
+            animation: heartBeat 1s ease-in-out infinite;
+            display: inline-block;
+            font-size: 0.7rem;
+        }
+
+        .lives span:nth-child(2) { animation-delay: 0.2s; }
+        .lives span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .word-container {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 4px;
+            border-radius: 6px;
+            width: 100%;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .scrambled-word {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            font-weight: 700;
+            color: #ffffff;
+            text-transform: lowercase;
+            word-break: break-all;
+            min-height: 1rem;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .answer-box {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            min-height: 20px;
+            border-bottom: 2px solid var(--accent-cyan);
+            width: 95%;
+            text-align: center;
+            letter-spacing: 2px;
+            color: var(--accent-gold);
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-shadow: var(--glow-gold);
+            transition: all 0.3s;
+            text-transform: lowercase;
+        }
+
+        .keyboard {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 1px;
+            width: 100%;
+            z-index: 20;
+            position: relative;
+        }
+
+        .answer-box.correct {
+            border-color: #2ed573;
+            box-shadow: 0 0 20px rgba(46, 213, 115, 0.5);
+        }
+
+        .answer-box.wrong {
+            border-color: #ff2e63;
+            box-shadow: 0 0 20px rgba(255, 46, 99, 0.5);
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .key-btn {
+            background: linear-gradient(135deg, rgba(40, 40, 60, 0.9) 0%, rgba(30, 30, 45, 0.95) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            padding: 4px 0;
+            font-weight: 700;
+            font-size: 0.7rem;
+            cursor: pointer;
+            touch-action: manipulation;
+            user-select: none;
+            color: #d0d0e0;
+            transition: all 0.15s;
+            font-family: 'Rajdhani', sans-serif;
+            pointer-events: auto !important;
+        }
+
+        .key-btn:active {
+            transform: scale(0.9);
+            background: linear-gradient(135deg, rgba(0, 255, 245, 0.3) 0%, rgba(0, 200, 200, 0.3) 100%);
+            box-shadow: 0 0 15px rgba(0, 255, 245, 0.4);
+        }
+
+        .key-btn:hover {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 10px rgba(0, 255, 245, 0.3);
+        }
+
+        .key-action {
+            background: linear-gradient(135deg, rgba(255, 46, 99, 0.3) 0%, rgba(200, 30, 80, 0.3) 100%);
+            color: #ff2e63;
+            border-color: rgba(255, 46, 99, 0.3);
+        }
+
+        .key-space {
+            background: linear-gradient(135deg, rgba(0, 255, 245, 0.2) 0%, rgba(0, 200, 200, 0.2) 100%);
+            color: var(--accent-cyan);
+            font-size: 0.7rem;
+        }
+
+        .key-submit {
+            grid-column: span 2;
+            background: linear-gradient(135deg, #2ed573 0%, #20bf6b 100%);
+            color: #0a0a0f;
+            font-weight: 800;
+            font-size: 0.85rem;
+            border: none;
+        }
+
+        .key-submit:active {
+            background: linear-gradient(135deg, #20bf6b 0%, #1a9f58 100%);
+        }
+
+        /* ==================== GAME OVER MODAL ==================== */
+        #game-over-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 5, 10, 0.95);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            backdrop-filter: blur(10px);
+        }
+
+        #game-over-modal::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(255, 0, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(0, 255, 245, 0.1) 0%, transparent 50%);
+        }
+
+        #game-over-modal h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-cyan), var(--accent-magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            animation: winnerGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes winnerGlow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        #game-over-modal p {
+            font-size: 1.5rem;
+            color: #a0a0b0;
+            margin-bottom: 30px;
+        }
+
+        .winner-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            text-shadow: var(--glow-gold);
+            margin-bottom: 30px;
+            animation: winnerPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes winnerPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .restart-btn {
+            margin-top: 20px;
+            padding: 15px 50px;
+            background: linear-gradient(135deg, var(--accent-cyan) 0%, #00c4c4 100%);
+            color: #0a0a0f;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 30px rgba(0, 255, 245, 0.4);
+        }
+
+        .restart-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 50px rgba(0, 255, 245, 0.6);
+        }
+
+        /* ==================== TIMER DISPLAY ==================== */
+        .timer-display {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            text-shadow: 
+                0 0 10px var(--accent-cyan),
+                0 0 20px rgba(0, 255, 245, 0.5),
+                0 0 30px rgba(0, 255, 245, 0.3);
+            z-index: 50;
+            background: linear-gradient(135deg, rgba(10, 10, 30, 0.9) 0%, rgba(20, 20, 40, 0.9) 100%);
+            padding: 10px 30px;
+            border-radius: 30px;
+            border: 2px solid rgba(0, 255, 245, 0.5);
+            box-shadow: 
+                0 0 20px rgba(0, 255, 245, 0.3),
+                inset 0 0 20px rgba(0, 255, 245, 0.1);
+            animation: timerPulse 1s ease-in-out infinite;
+            letter-spacing: 2px;
+        }
+
+        @keyframes timerPulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 245, 0.3), inset 0 0 20px rgba(0, 255, 245, 0.1); }
+            50% { box-shadow: 0 0 30px rgba(0, 255, 245, 0.5), inset 0 0 30px rgba(0, 255, 245, 0.2); }
+        }
+
+        .timer-display.urgent {
+            color: #ff2e63;
+            border-color: rgba(255, 46, 99, 0.5);
+            text-shadow: 
+                0 0 10px #ff2e63,
+                0 0 20px rgba(255, 46, 99, 0.5),
+                0 0 30px rgba(255, 46, 99, 0.3);
+            box-shadow: 
+                0 0 20px rgba(255, 46, 99, 0.3),
+                inset 0 0 20px rgba(255, 46, 99, 0.1);
+            animation: urgentPulse 0.5s ease-in-out infinite;
+        }
+
+        @keyframes urgentPulse {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.05); }
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            .welcome-content {
+                padding: 30px 25px;
+                margin: 15px;
+            }
+
+            .welcome-content h1 { font-size: 2rem; }
+            .welcome-content h1 span { font-size: 2.5rem; }
+
+            .mode-selection {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .mode-card {
+                width: 100%;
+                max-width: 280px;
+            }
+
+            .login-card {
+                padding: 25px 20px;
+            }
+
+            .input-grid { grid-template-columns: 1fr; }
+
+            .scrambled-word { font-size: 0.9rem; }
+
+            .key-btn {
+                padding: 3px 0;
+                font-size: 0.6rem;
+            }
+
+            .car { width: 60px; height: 45px; }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .welcome-content { padding: 35px; }
+
+            .mode-card { width: 200px; padding: 25px; }
+
+            .car { width: 75px; height: 55px; }
+        }
+
+        @media (min-width: 1920px) {
+            .welcome-content {
+                padding: 60px 80px;
+                max-width: 900px;
+            }
+
+            .welcome-content h1 { font-size: 4rem; }
+
+            .mode-card {
+                width: 300px;
+                padding: 45px;
+            }
+
+            .car { width: 110px; height: 80px; }
+
+            .scrambled-word { font-size: 1.3rem; }
+
+            .key-btn { font-size: 0.9rem; padding: 8px 0; }
+        }
+
+        /* ==================== BACK BUTTON ==================== */
+        .back-to-home-btn {
+            margin-top: 25px;
+            width: 100%;
+            max-width: 220px;
+            padding: 12px;
+            border-radius: 25px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: rgba(30, 30, 50, 0.8);
+            cursor: pointer;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 600;
+            color: #a0a0b0;
+            transition: all 0.3s;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+        }
+
+        .back-to-home-btn:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            background: rgba(0, 255, 245, 0.1);
+            transform: translateY(-3px);
+        }
+    </style>
+<script src="loading-overlay.js"></script>
+</head>
+
+<body>
+    <!-- BACKGROUND -->
+    <div class="bg-container">
+        <div class="stars"></div>
+        <div class="nebula"></div>
+        <div class="grid-lines"></div>
+    </div>
+
+    <!-- SCREEN 0: WELCOME -->
+    <div id="welcome-screen" class="screen">
+        <div class="welcome-content">
+            <h1><span>🏎️</span> BALAP KATA</h1>
+            <p>"Selamat Datang, Pembalap! Gaspol dan kalahkan lawan dengan kecepatan menebak kata yang tepat!"</p>
+
+            <div class="mode-selection">
+                <div class="mode-card two-players" id="btn-2player" style="cursor:pointer;">
+                    <span class="mode-icon">👥</span>
+                    <h2>2 PEMAIN</h2>
+                    <span class="description">Duel Seru</span>
+                </div>
+                <div class="mode-card four-players" id="btn-4player" style="cursor:pointer;">
+                    <span class="mode-icon">👥👥</span>
+                    <h2>4 PEMAIN</h2>
+                    <span class="description">Balapan Sengit</span>
+                </div>
+            </div>
+            <button onclick="exitToHome()" class="back-to-home-btn">🏠 Kembali ke Beranda</button>
+            <p style="font-size: 0.9rem; color: #606070; margin-top: 2rem;">🎮 Ultimate Word Racing - SD Interaktif</p>
+        </div>
+    </div>
+
+    <!-- SCREEN 1: LOGIN -->
+    <div id="login-screen" class="screen hidden">
+        <div class="login-card">
+            <h1>🏁 SETUP PEMBAalap</h1>
+
+            <div class="rules-box">
+                <h3>📋 PERATURAN BALAPAN</h3>
+                <ul>
+                    <li>⏱️ Durasi: <b>10 Menit</b></li>
+                    <li>✅ Benar: <b>Maju +10 detik</b></li>
+                    <li>❌ Salah 3x: <b>Mundur 5 detik</b></li>
+                    <li>🏆 Siapa yang paling banyak menjawab benar?</li>
+                </ul>
+            </div>
+
+            <div class="input-grid">
+                <div class="input-group">
+                    <label>🏫 Asal Sekolah</label>
+                    <input type="text" id="school-name" placeholder="Ketik nama sekolah..." oninput="checkForm()">
+                </div>
+
+                <div class="input-group">
+                    <label>🎯 Level Kesulitan</label>
+                    <select id="game-level">
+                        <option value="Mudah">Mudah - Kata Sederhana</option>
+                        <option value="Sedang">Sedang - 2 Kata</option>
+                        <option value="Sulit">Sulit - 3 Kata</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-grid">
+                <div class="input-group">
+                    <label style="color: var(--p1-color);">🔴 Pemain 1</label>
+                    <input type="text" id="p1-name" placeholder="Nama pembalap..." oninput="checkForm()">
+                </div>
+                <div class="input-group">
+                    <label style="color: var(--p2-color);">🔵 Pemain 2</label>
+                    <input type="text" id="p2-name" placeholder="Nama pembalap..." oninput="checkForm()">
+                </div>
+                <div class="input-group" id="input-group-p3">
+                    <label style="color: var(--p3-color);">🟢 Pemain 3</label>
+                    <input type="text" id="p3-name" placeholder="Nama pembalap..." oninput="checkForm()">
+                </div>
+                <div class="input-group" id="input-group-p4">
+                    <label style="color: var(--p4-color);">🟡 Pemain 4</label>
+                    <input type="text" id="p4-name" placeholder="Nama pembalap..." oninput="checkForm()">
+                </div>
+            </div>
+
+            <button id="btn-start" class="btn-start" disabled onclick="startGame()">🚀 MULAI BALAPAN!</button>
+            <button class="btn-back" onclick="goBackToWelcome()">← Kembali ke Menu</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: GAMEPLAY -->
+    <div id="race-track-area" class="hidden">
+        <div class="timer-display" id="timer-display">⏱️ 10:00</div>
+        
+        
+        <div class="lane" id="lane-p1">
+            <div class="road-side"></div>
+            <div class="car" id="car-p1">
+                <img src="https://iili.io/fBvBwFI.png" alt="Red Car" style="width: 100%; height: 100%;">
+            </div>
+            <div class="finish-line"></div>
+        </div>
+        
+        <div class="lane" id="lane-p2">
+            <div class="road-side"></div>
+            <div class="car" id="car-p2">
+                <img src="https://iili.io/fBvB8wG.png" alt="Blue Car" style="width: 100%; height: 100%;">
+            </div>
+            <div class="finish-line"></div>
+        </div>
+        
+        <div class="lane" id="lane-p3">
+            <div class="road-side"></div>
+            <div class="car" id="car-p3">
+                <img src="https://iili.io/fBvBk9n.png" alt="Green Car" style="width: 100%; height: 100%;">
+            </div>
+            <div class="finish-line"></div>
+        </div>
+        
+        <div class="lane" id="lane-p4">
+            <div class="road-side"></div>
+            <div class="car" id="car-p4">
+                <img src="https://iili.io/fBvBO8X.png" alt="Orange Car" style="width: 100%; height: 100%;">
+            </div>
+            <div class="finish-line"></div>
+        </div>
+        <div class="finish-label">🏁 FINISH</div>
+    </div>
+
+    <!-- GAME AREA -->
+    <div id="game-area" class="hidden">
+        <div class="player-zone" id="zone-p1">
+            <h3 class="p1-header" id="disp-p1-name">P1</h3>
+            <div class="info-panel">
+                <span class="lives" id="p1-lives">❤️❤️❤️</span>
+                <span style="color: var(--accent-gold);">⭐ <span id="p1-score">0</span></span>
+            </div>
+            <div class="word-container">
+                <div class="scrambled-word" id="p1-scramble">...</div>
+            </div>
+            <div class="answer-box" id="p1-input"></div>
+            <div class="keyboard" id="p1-keyboard"></div>
+        </div>
+
+        <div class="player-zone" id="zone-p2">
+            <h3 class="p2-header" id="disp-p2-name">P2</h3>
+            <div class="info-panel">
+                <span class="lives" id="p2-lives">❤️❤️❤️</span>
+                <span style="color: var(--accent-gold);">⭐ <span id="p2-score">0</span></span>
+            </div>
+            <div class="word-container">
+                <div class="scrambled-word" id="p2-scramble">...</div>
+            </div>
+            <div class="answer-box" id="p2-input"></div>
+            <div class="keyboard" id="p2-keyboard"></div>
+        </div>
+
+        <div class="player-zone" id="zone-p3">
+            <h3 class="p3-header" id="disp-p3-name">P3</h3>
+            <div class="info-panel">
+                <span class="lives" id="p3-lives">❤️❤️❤️</span>
+                <span style="color: var(--accent-gold);">⭐ <span id="p3-score">0</span></span>
+            </div>
+            <div class="word-container">
+                <div class="scrambled-word" id="p3-scramble">...</div>
+            </div>
+            <div class="answer-box" id="p3-input"></div>
+            <div class="keyboard" id="p3-keyboard"></div>
+        </div>
+
+        <div class="player-zone" id="zone-p4">
+            <h3 class="p4-header" id="disp-p4-name">P4</h3>
+            <div class="info-panel">
+                <span class="lives" id="p4-lives">❤️❤️❤️</span>
+                <span style="color: var(--accent-gold);">⭐ <span id="p4-score">0</span></span>
+            </div>
+            <div class="word-container">
+                <div class="scrambled-word" id="p4-scramble">...</div>
+            </div>
+            <div class="answer-box" id="p4-input"></div>
+            <div class="keyboard" id="p4-keyboard"></div>
+        </div>
+    </div>
+
+    <!-- GAME OVER -->
+    <div id="game-over-modal">
+        <h2>🏆 PEMENANG!</h2>
+        <div class="winner-name" id="winner-name">...</div>
+        <p id="winner-stats">Skor: 0</p>
+        <button class="restart-btn" onclick="location.reload()">🔄 MAIN LAGI</button>
+    </div>
+
+    <script>
+        const TOTAL_TIME_SECONDS = 600;
+        const PENALTY_TIME = 5;
+        const BOOST_TIME = 10;
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzcjjZw_LZ_amRIQzyu0eqeppAcwm7h7-oZIyg1-OwWAzuHg0A1FV8tzLwYe7odw2p8/exec';
+
+        // Add click event listeners for mode cards
+        document.getElementById('btn-2player').addEventListener('click', function() {
+            selectMode(2);
+        });
+        
+        document.getElementById('btn-4player').addEventListener('click', function() {
+            selectMode(4);
+        });
+
+        const wordsEasy = [
+            "BUKU", "MEJA", "GURU", "ILMU", "ALAM", "KELAS", "SISWA", "PENA", "PETA", "BOLA",
+            "PAGI", "SORE", "MAKAN", "MINUM", "SEHAT", "RUMAH", "AYAH", "IBU", "TAS", "TOPI",
+            "DASI", "KAPUR", "PINTU", "KASUR", "SAPU", "EMBER", "PIRING", "SENDOK", "GELAS", "OBAT"
+        ];
+
+        const wordsMedium = [
+            "BUKU TULIS", "MEJA GURU", "TAS BARU", "SEPATU HITAM", "JAM DINDING",
+            "PAPAN TULIS", "RUANG KELAS", "BAJU PUTIH", "CELANA MERAH", "TOPI SAYA",
+            "MAKAN PAGI", "MINUM SUSU", "MAIN BOLA", "NAIK SEPEDA", "CUCI TANGAN",
+            "GIGI BERSIH", "RAMBUT HITAM", "MATA SAYA", "DUA KAKI", "IBU JARI",
+            "KOTA BESAR", "DESA KECIL", "BUNGA MAWAR", "POHON BESAR", "LANGIT BIRU"
+        ];
+
+        const wordsHard = [
+            "IBU GURU BAIK", "SAYA SUKA BACA", "PERGI KE SEKOLAH", "MAKAN NASI GORENG", "MAIN BOLA KAKI",
+            "RAJIN PANGKAL PANDAI", "BERSIH ITU SEHAT", "BUANG SAMPAH BENAR", "CINTA TANAH AIR", "GARUDA PANCASILA",
+            "SAYA ANAK INDONESIA", "BENDERA MERAH PUTIH", "MATAHARI BERSINAR TERANG", "BULAN DI MALAM", "BINTANG KECIL DILANGIT"
+        ];
+
+        function cleanWord(word) { return word.toLowerCase(); }
+
+        let gameActive = false;
+        let selectedLevel = 'Mudah';
+        let currentWordList = [];
+        let schoolName = '';
+        let gameStartTime = 0;
+        let timerInterval;
+        let remainingTime = TOTAL_TIME_SECONDS;
+        let activePlayerIds = ['p1', 'p2', 'p3', 'p4'];
+        let selectedPlayerCount = 4;
+
+        const players = {
+            p1: { name: '', timeUsed: 0, currentWord: '', currentScramble: '', input: '', lives: 3, score: 0, wordQueue: [] },
+            p2: { name: '', timeUsed: 0, currentWord: '', currentScramble: '', input: '', lives: 3, score: 0, wordQueue: [] },
+            p3: { name: '', timeUsed: 0, currentWord: '', currentScramble: '', input: '', lives: 3, score: 0, wordQueue: [] },
+            p4: { name: '', timeUsed: 0, currentWord: '', currentScramble: '', input: '', lives: 3, score: 0, wordQueue: [] }
+        };
+
+        window.selectMode = function(count) {
+            selectedPlayerCount = count;
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+            updatePlayerInputs();
+            
+            document.querySelector('.login-card').style.animation = 'none';
+            setTimeout(() => {
+                document.querySelector('.login-card').style.animation = 'cardFloat 3s ease-in-out infinite';
+            }, 10);
+        };
+        
+        function selectMode(count) {
+            window.selectMode(count);
+        }
+        
+        window.goBackToWelcome = function() {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('welcome-screen').classList.remove('hidden');
+        };
+        
+        function goBackToWelcome() {
+            window.goBackToWelcome();
+        }
+        
+        window.exitToHome = function() {
+            const returnPage = sessionStorage.getItem('returnPage');
+            if (returnPage) {
+                sessionStorage.removeItem('returnPage');
+                window.location.href = returnPage;
+            } else {
+                window.location.href = 'rumahkelas1.html';
+            }
+        };
+        
+        function exitToHome() {
+            window.exitToHome();
+        }
+        
+        function updatePlayerInputs() {
+            const p3Group = document.getElementById('input-group-p3');
+            const p4Group = document.getElementById('input-group-p4');
+
+            if (selectedPlayerCount == 2) {
+                p3Group.style.display = 'none';
+                p4Group.style.display = 'none';
+                activePlayerIds = ['p1', 'p2'];
+            } else {
+                p3Group.style.display = 'block';
+                p4Group.style.display = 'block';
+                activePlayerIds = ['p1', 'p2', 'p3', 'p4'];
+            }
+
+            if (selectedPlayerCount == 2) {
+                document.getElementById('p3-name').value = '';
+                document.getElementById('p4-name').value = '';
+            }
+            checkForm();
+        }
+
+        function checkForm() {
+            const sc = document.getElementById('school-name').value;
+            let allFilled = !!sc;
+
+            activePlayerIds.forEach(pid => {
+                const val = document.getElementById(pid + '-name').value;
+                if (!val) allFilled = false;
+            });
+
+            document.getElementById('btn-start').disabled = !allFilled;
+        }
+
+        function shuffleArray(array) {
+            let currentIndex = array.length, randomIndex;
+            while (currentIndex != 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+            }
+            return array;
+        }
+
+        function shuffleWord(word) {
+            const arr = word.split('');
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            if (arr.join('') === word && word.length > 1) return shuffleWord(word);
+            return arr.join('');
+        }
+
+        function setupKeyboard(pid) {
+            const keyboardDiv = document.getElementById(pid + '-keyboard');
+            keyboardDiv.innerHTML = '';
+            
+            const keys = 'abcdefghijklmnopqrstuvwxyz'.split('');
+            keys.forEach(char => {
+                const btn = document.createElement('button');
+                btn.className = 'key-btn';
+                btn.innerText = char;
+                btn.onclick = () => handleInput(pid, char);
+                keyboardDiv.appendChild(btn);
+            });
+
+            const spaceBtn = document.createElement('button');
+            spaceBtn.className = 'key-btn key-space';
+            spaceBtn.innerText = 'SPC';
+            spaceBtn.onclick = () => handleInput(pid, ' ');
+            keyboardDiv.appendChild(spaceBtn);
+
+            const delBtn = document.createElement('button');
+            delBtn.className = 'key-btn key-action';
+            delBtn.innerText = '⌫';
+            delBtn.onclick = () => handleBackspace(pid);
+            keyboardDiv.appendChild(delBtn);
+
+            const checkBtn = document.createElement('button');
+            checkBtn.className = 'key-btn key-submit';
+            checkBtn.innerText = '✓';
+            checkBtn.onclick = () => checkAnswer(pid);
+            keyboardDiv.appendChild(checkBtn);
+        }
+
+        function startGame() {
+            schoolName = document.getElementById('school-name').value;
+            selectedLevel = document.getElementById('game-level').value;
+
+            ['p1', 'p2', 'p3', 'p4'].forEach(pid => {
+                const lane = document.getElementById('lane-' + pid);
+                const zone = document.getElementById('zone-' + pid);
+
+                if (activePlayerIds.includes(pid)) {
+                    lane.classList.remove('hidden');
+                    zone.classList.remove('hidden');
+                    lane.style.height = (selectedPlayerCount == 2) ? '50%' : '25%';
+
+                    players[pid].name = document.getElementById(pid + '-name').value;
+                    document.getElementById('disp-' + pid + '-name').innerText = players[pid].name;
+                } else {
+                    lane.classList.add('hidden');
+                    zone.classList.add('hidden');
+                }
+            });
+
+            let rawList = [];
+            if (selectedLevel === 'Mudah') rawList = wordsEasy;
+            else if (selectedLevel === 'Sedang') rawList = wordsMedium;
+            else rawList = wordsHard;
+
+            currentWordList = rawList.map(w => cleanWord(w));
+
+            activePlayerIds.forEach(pid => {
+                players[pid].wordQueue = shuffleArray([...currentWordList]);
+                setupKeyboard(pid);
+                nextWord(pid);
+            });
+
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('race-track-area').classList.remove('hidden');
+            document.getElementById('game-area').classList.remove('hidden');
+
+            gameActive = true;
+            gameStartTime = Date.now();
+            remainingTime = TOTAL_TIME_SECONDS;
+            
+            // Start timer display
+            updateTimerDisplay();
+            timerInterval = setInterval(gameLoop, 100);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(remainingTime / 60);
+            const seconds = remainingTime % 60;
+            const display = document.getElementById('timer-display');
+            display.innerText = `⏱️ ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (remainingTime <= 60) {
+                display.classList.add('urgent');
+            }
+        }
+
+        function nextWord(pid) {
+            const data = players[pid];
+            if (data.wordQueue.length === 0) data.wordQueue = shuffleArray([...currentWordList]);
+
+            data.currentWord = data.wordQueue.pop();
+            data.currentScramble = shuffleWord(data.currentWord);
+            data.input = '';
+            data.lives = 3;
+            updateUI(pid);
+        }
+
+        function updateUI(pid) {
+            const data = players[pid];
+            document.getElementById(pid + '-scramble').innerText = data.currentScramble;
+            document.getElementById(pid + '-input').innerText = data.input;
+            document.getElementById(pid + '-input').className = 'answer-box';
+
+            let hearts = "";
+            for (let i = 0; i < data.lives; i++) hearts += "❤️";
+            document.getElementById(pid + '-lives').innerHTML = hearts;
+            document.getElementById(pid + '-score').innerText = data.score;
+        }
+
+        function handleInput(pid, char) {
+            if (!gameActive) return;
+            const data = players[pid];
+            if (data.input.length < data.currentWord.length) {
+                data.input += char;
+                document.getElementById(pid + '-input').innerText = data.input;
+            }
+        }
+
+        function handleBackspace(pid) {
+            if (!gameActive) return;
+            const data = players[pid];
+            data.input = data.input.slice(0, -1);
+            document.getElementById(pid + '-input').innerText = data.input;
+        }
+
+        function checkAnswer(pid) {
+            if (!gameActive) return;
+            const data = players[pid];
+            const inputBox = document.getElementById(pid + '-input');
+            const car = document.getElementById('car-' + pid);
+
+            if (data.input === data.currentWord) {
+                inputBox.classList.add('correct');
+                setTimeout(() => inputBox.classList.remove('correct'), 500);
+                
+                car.classList.add('moving');
+                setTimeout(() => car.classList.remove('moving'), 300);
+                
+                data.timeUsed += BOOST_TIME;
+                data.score++;
+                nextWord(pid);
+            } else {
+                data.lives--;
+                inputBox.classList.add('wrong');
+                setTimeout(() => inputBox.classList.remove('wrong'), 500);
+                
+                if (data.lives <= 0) {
+                    data.timeUsed += PENALTY_TIME;
+                    nextWord(pid);
+                }
+            }
+            
+            updateUI(pid);
+            moveCar(pid);
+        }
+
+        function moveCar(pid) {
+            const data = players[pid];
+            const car = document.getElementById('car-' + pid);
+            const maxMove = 88;
+            const progress = (data.score / 10) * maxMove;
+            car.style.left = (2 + progress) + '%';
+        }
+
+        function gameLoop() {
+            if (!gameActive) return;
+            
+            if (remainingTime > 0) {
+                remainingTime--;
+                updateTimerDisplay();
+            } else {
+                endGame();
+            }
+        }
+
+        function endGame() {
+            gameActive = false;
+            clearInterval(timerInterval);
+
+            // Find winner
+            let maxScore = -1;
+            let winnerId = '';
+            
+            activePlayerIds.forEach(pid => {
+                if (players[pid].score > maxScore) {
+                    maxScore = players[pid].score;
+                    winnerId = pid;
+                }
+            });
+
+            const modal = document.getElementById('game-over-modal');
+            document.getElementById('winner-name').innerText = players[winnerId].name;
+            document.getElementById('winner-stats').innerText = `Skor: ${maxScore} poin`;
+            modal.style.display = 'flex';
+
+            // Send data
+            sendGameData(winnerId, maxScore);
+        }
+
+        function sendGameData(winnerId, winnerScore) {
+            const gameData = {
+                school: schoolName,
+                level: selectedLevel,
+                winner: players[winnerId].name,
+                score: winnerScore,
+                players: activePlayerIds.map(pid => ({
+                    name: players[pid].name,
+                    score: players[pid].score
+                }))
+            };
+
+            fetch(APPS_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(gameData)
+            }).catch(err => console.log('Data sent (mode: no-cors)'));
+        }
+    </script>
+</body>
+</html>

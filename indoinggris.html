@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="id">
+ 
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Game Balap Bebek Edukasi 🦆</title>
+     <!-- Font Awesome untuk Ikon -->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+     <!-- Google Fonts: Lexend -->
+     <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+     <style>
+         :root {
+             --primary-color: #FFC107;
+             --secondary-color: #4fc3f7;
+             --accent-color: #ff5722;
+             --text-color: #333;
+             --river-color: #039be5;
+             --river-light: #4fc3f7;
+         }
+ 
+         * {
+             box-sizing: border-box;
+             font-family: 'Lexend', sans-serif;
+             user-select: none;
+         }
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: linear-gradient(135deg, #81d4fa, #ce93d8);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-color);
+        }
+
+        /* --- Background --- */
+        .bg-circles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .bg-circles li {
+            position: absolute;
+            display: block;
+            list-style: none;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            animation: animate 25s linear infinite;
+            bottom: -150px;
+            border-radius: 50%;
+        }
+
+        .bg-circles li:nth-child(1) {
+            left: 25%;
+            width: 80px;
+            height: 80px;
+            animation-delay: 0s;
+        }
+
+        .bg-circles li:nth-child(2) {
+            left: 10%;
+            width: 20px;
+            height: 20px;
+            animation-delay: 2s;
+            animation-duration: 12s;
+        }
+
+        .bg-circles li:nth-child(3) {
+            left: 70%;
+            width: 20px;
+            height: 20px;
+            animation-delay: 4s;
+        }
+
+        .bg-circles li:nth-child(4) {
+            left: 40%;
+            width: 60px;
+            height: 60px;
+            animation-delay: 0s;
+            animation-duration: 18s;
+        }
+
+        @keyframes animate {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+                border-radius: 0;
+            }
+
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+                border-radius: 50%;
+            }
+        }
+
+        /* --- Screens --- */
+        .screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 98%;
+            max-width: 1800px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 10px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 0.6s;
+            z-index: 10;
+            height: 98vh;
+        }
+
+        /* --- Style Umum untuk Menu (Main Menu, Welcome, Login, Level) --- */
+        .screen-intro {
+            background: linear-gradient(135deg, #fff9c4, #b3e5fc) !important;
+            border: 4px solid #ff9800;
+            box-shadow: 0 15px 40px rgba(255, 152, 0, 0.4) !important;
+            padding: 40px !important;
+            height: auto !important;
+            max-width: 900px;
+            border-radius: 30px;
+            text-align: center;
+        }
+
+        /* Khusus Login agar beda dikit */
+        #screen-login {
+            background: linear-gradient(135deg, #ffccbc, #fff9c4) !important;
+            border-color: #ff5722;
+        }
+
+        /* Khusus Level */
+        #screen-level {
+            background: linear-gradient(135deg, #c8e6c9, #e1bee7) !important;
+            border-color: #4caf50;
+        }
+
+        h1 {
+            color: #d81b60;
+            text-shadow: 3px 3px 0px #fff;
+            font-size: 3rem;
+            margin: 0;
+            line-height: 1.1;
+        }
+
+        h2 {
+            color: #004d40;
+            background: transparent;
+            padding: 0;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+            display: block;
+            font-size: 1.5rem;
+            margin: 0 0 10px 0;
+            font-weight: 700;
+        }
+
+        h3 {
+            color: #e65100;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 5px 0;
+            text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5);
+        }
+
+        .text-group {
+            margin-bottom: 30px;
+        }
+
+        .active {
+            display: flex;
+        }
+
+        /* --- Cards --- */
+        .card-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .mode-card {
+            background: white;
+            width: 220px;
+            height: 260px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            border: 4px solid transparent;
+            padding: 10px;
+        }
+
+        .mode-card:hover {
+            transform: scale(1.05);
+            border-color: var(--primary-color);
+            background: #fffde7;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .mode-card i {
+            font-size: 60px;
+            color: #78909c;
+            margin-bottom: 15px;
+        }
+
+        .mode-card:hover i {
+            color: var(--accent-color);
+        }
+
+        /* Styling Judul Kartu agar Rapi & Sama Rata */
+        .mode-card h3 {
+            font-weight: 800;
+            margin: 10px 0;
+            font-size: 1.1rem;
+            color: #333;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.4;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .mode-card p {
+            font-weight: 600;
+            color: #666;
+            font-size: 0.85rem;
+            margin-top: 0;
+        }
+
+        /* Flag Icons for Menu */
+        .flag-icon {
+            font-size: 4rem;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Responsiveness for .card-container */
+        @media (max-width: 768px) {
+            .card-container {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+                /* Adjust gap for smaller screens */
+            }
+
+            .mode-card {
+                width: auto;
+                /* Allow cards to take full width of grid column */
+                height: auto;
+                /* Adjust height dynamically */
+                padding: 15px;
+                /* Adjust padding */
+            }
+
+            .mode-card h3 {
+                font-size: 0.9rem;
+                min-height: 40px;
+            }
+
+            .mode-card p {
+                font-size: 0.75rem;
+            }
+
+            .mode-card i,
+            .flag-icon {
+                font-size: 3rem;
+                margin-bottom: 10px;
+            }
+        }
+
+        /* --- Forms --- */
+        .form-scroll-container {
+            width: 100%;
+            max-height: 50vh;
+            overflow-y: auto;
+            padding: 5px;
+        }
+
+        .players-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .player-input-group {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 0;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex: 1 0 calc(50% - 10px);
+            min-width: 300px;
+            box-sizing: border-box;
+        }
+
+        .player-input-group label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            line-height: 1.2;
+            flex: 0 0 150px;
+            text-align: left;
+        }
+
+        input {
+            padding: 8px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            flex: 1;
+            width: 100%;
+            font-size: 0.95rem;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        button.btn-primary {
+            background: linear-gradient(to bottom, #ffeb3b, #fbc02d);
+            border: none;
+            padding: 10px 35px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #d84315;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #f57f17;
+            margin-top: 15px;
+        }
+
+        button.btn-primary:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        .rules-container {
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px dashed #ff9800;
+            padding: 10px 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            width: 100%;
+            max-width: 600px;
+            text-align: left;
+        }
+
+        .rules-container h3 {
+            margin: 0 0 8px 0;
+            color: #e65100;
+            text-align: center;
+            font-size: 1rem;
+            border-bottom: 1px solid #ffe082;
+            padding-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .rules-container ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .rules-container li {
+            font-size: 0.85rem;
+            color: #5d4037;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+        }
+
+        .rules-container i {
+            color: #ff9800;
+            width: 18px;
+            text-align: center;
+        }
+
+        /* Responsiveness for form elements */
+        @media (max-width: 768px) {
+            .players-grid {
+                flex-direction: column;
+                /* Stack players on small screens */
+                gap: 8px;
+            }
+
+            .player-input-group {
+                flex: 1 0 100%;
+                /* Take full width */
+                min-width: unset;
+                /* Remove min-width constraint */
+                gap: 5px;
+                padding: 8px 10px;
+            }
+
+            .player-input-group label {
+                font-size: 0.75rem;
+                flex: unset;
+                /* Remove flex constraint */
+                text-align: left;
+            }
+
+            input {
+                font-size: 0.85rem;
+                padding: 6px;
+            }
+
+            .rules-container ul {
+                grid-template-columns: 1fr;
+            }
+
+            .rules-container li {
+                font-size: 0.8rem;
+            }
+        }
+
+        /* --- Level Selection --- */
+        .level-container {
+            display: flex;
+            gap: 15px;
+        }
+
+        .level-btn {
+            padding: 20px;
+            width: 180px;
+            border-radius: 15px;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-weight: 700;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .lvl-easy {
+            background: linear-gradient(#66bb6a, #43a047);
+        }
+
+        .lvl-medium {
+            background: linear-gradient(#42a5f5, #1e88e5);
+        }
+
+        .lvl-hard {
+            background: linear-gradient(#ab47bc, #8e24aa);
+        }
+
+        /* Responsiveness for Level Selection */
+        @media (max-width: 768px) {
+            .level-container {
+                flex-direction: column;
+                /* Stack buttons vertically */
+                gap: 10px;
+                width: 100%;
+            }
+
+            .level-btn {
+                width: 100%;
+                /* Make buttons take full width */
+                padding: 15px;
+                font-size: 1rem;
+            }
+        }
+
+        /* --- Game Area (IMMERSIVE & LUAS) --- */
+        #screen-game {
+            width: 100%;
+            height: 100vh;
+            max-width: 100%;
+            border-radius: 0;
+            padding: 0 !important;
+            justify-content: flex-start;
+            overflow: hidden;
+            /* BACKGROUND SUNGAI & POSISI RELATIF UNTUK BATU */
+            background: linear-gradient(180deg, var(--river-light) 0%, var(--river-color) 100%) !important;
+            box-shadow: none !important;
+            position: relative;
+        }
+
+        /* Animasi Arus Sungai (Pindah ke Screen Game agar full layar) */
+        #screen-game::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.2), transparent 60%),
+                repeating-linear-gradient(90deg, transparent 0, transparent 50px, rgba(255, 255, 255, 0.1) 50px, rgba(255, 255, 255, 0.1) 100px);
+            background-size: 200px 100%, 200px 100%;
+            animation: flowRiver 8s linear infinite;
+            /* Diperlambat sedikit */
+            z-index: 0;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        @keyframes flowRiver {
+            0% {
+                background-position: 0 0;
+            }
+
+            100% {
+                background-position: -200px 0;
+            }
+        }
+
+        /* --- BATU (ROCKS) --- */
+        .rock {
+            position: absolute;
+            background: #6d4c41;
+            /* Warna Cokelat Batu Tua */
+            border-radius: 60% 40% 70% 30% / 50% 30% 70% 50%;
+            /* Bentuk tidak beraturan */
+            box-shadow: inset 3px 3px 6px rgba(255, 255, 255, 0.1), 3px 3px 5px rgba(0, 0, 0, 0.3);
+            z-index: 1;
+            /* Di bawah bebek, di atas air */
+            pointer-events: none;
+            opacity: 0.9;
+            left: -150px;
+            /* Start dari kiri luar layar */
+            animation-name: floatRock;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        .rock::after {
+            /* Highlight basah */
+            content: '';
+            position: absolute;
+            top: 15%;
+            left: 20%;
+            width: 25%;
+            height: 15%;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+        }
+
+        .rock-small {
+            width: 35px;
+            height: 25px;
+        }
+
+        .rock-large {
+            width: 60px;
+            height: 40px;
+        }
+
+        @keyframes floatRock {
+            0% {
+                left: -150px;
+                transform: rotate(0deg);
+            }
+
+            100% {
+                left: 110vw;
+                transform: rotate(360deg);
+            }
+        }
+
+        .header-panel {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: transparent;
+            padding: 10px 25px;
+            border-radius: 0;
+            margin-bottom: 0;
+            height: 50px;
+            box-shadow: none;
+            flex: 0 0 50px;
+            z-index: 20;
+        }
+
+        /* Info Badge Dihapus dari tampilan tapi class tetap ada jika dibutuhkan */
+        .info-badge {
+            display: none;
+        }
+
+        /* --- Track --- */
+        .track-container {
+            position: relative;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            width: 100%;
+            height: 55vh;
+            margin-bottom: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            box-shadow: none;
+            z-index: 2;
+            /* Agar di atas batu */
+        }
+
+        .finish-line {
+            position: absolute;
+            right: 40px;
+            top: 0;
+            bottom: 0;
+            width: 15px;
+            background: repeating-linear-gradient(45deg, #fff, #fff 10px, #333 10px, #333 20px);
+            z-index: 1;
+        }
+
+        .lane {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .lane:last-child {
+            border-bottom: none;
+        }
+
+        .duck-wrapper {
+            position: absolute;
+            left: 2%;
+            transition: left 0.5s ease-out;
+            width: 60px;
+            height: 60px;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .duck-wrapper i {
+            font-size: 3rem;
+            filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.3));
+        }
+
+        .duck-wrapper::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            width: 40px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            z-index: -1;
+            animation: ripple 1s infinite alternate;
+        }
+
+        @keyframes ripple {
+            from {
+                transform: scaleX(0.8);
+            }
+
+            to {
+                transform: scaleX(1.2);
+            }
+        }
+
+        .player-label-track {
+            font-size: 11px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-weight: 700;
+            margin-top: -8px;
+            white-space: nowrap;
+        }
+
+        /* --- Multiplayer Controls --- */
+        .multiplayer-container {
+            display: flex;
+            width: 100%;
+            height: 35vh;
+            gap: 10px;
+            padding: 0 10px 10px 10px;
+            background: transparent;
+            z-index: 20;
+            position: relative;
+        }
+
+        .player-panel {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            padding: 5px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .p-panel-0 {
+            border-top: 4px solid #e53935;
+        }
+
+        .p-panel-1 {
+            border-top: 4px solid #1e88e5;
+        }
+
+        .p-panel-2 {
+            border-top: 4px solid #43a047;
+        }
+
+        .p-panel-3 {
+            border-top: 4px solid #fdd835;
+        }
+
+        .panel-header-group {
+            flex: 0 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 3px 6px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 4px;
+            margin-bottom: 3px;
+        }
+
+        .player-header {
+            font-weight: 700;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 60%;
+            color: #333;
+        }
+
+        .lives-container {
+            display: flex;
+            gap: 2px;
+        }
+
+        .life-icon {
+            color: #f44336;
+            font-size: 0.9rem;
+        }
+
+        .life-lost {
+            color: #757575;
+            opacity: 0.5;
+        }
+
+        .panel-question {
+            flex: 0 0 auto;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-around;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 6px;
+            margin-bottom: 4px;
+            padding: 5px;
+        }
+
+        .color-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-right: 5px;
+        }
+
+        .color-box {
+            width: 40px;
+            height: 30px;
+            border-radius: 4px;
+            border: 1px solid white;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+            margin: 0;
+        }
+
+        .color-label-id {
+            font-size: 0.6rem;
+            font-weight: 800;
+            color: #333;
+            margin-top: 2px;
+            text-transform: uppercase;
+            text-shadow: 0px 0px 2px #fff;
+        }
+
+        .answer-box {
+            background: white;
+            width: 65%;
+            height: 30px;
+            border: 1px solid #999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 4px;
+            color: #333;
+        }
+
+        /* Keyboard */
+        .keyboard-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .keyboard {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            width: 100%;
+            height: 100%;
+        }
+
+        .kb-row {
+            display: flex;
+            justify-content: center;
+            gap: 2px;
+            flex: 1;
+        }
+
+        .key {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #90a4ae;
+            border-bottom: 3px solid #78909c;
+            border-radius: 3px;
+            cursor: pointer;
+            color: #37474f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            height: auto;
+            flex: 1;
+            min-width: 0;
+            transition: all 0.1s;
+        }
+
+        .key:active {
+            transform: translateY(2px);
+            border-bottom-width: 1px;
+            background: #eceff1;
+        }
+
+        .key-hint {
+            background-color: #ffecb3 !important;
+            color: #d84315 !important;
+            border-color: #ffca28 !important;
+            border-bottom-color: #ff6f00 !important;
+            font-weight: 800 !important;
+            transform: translateY(-1px);
+        }
+
+        .key-del {
+            background: #ffcdd2;
+            color: #d32f2f;
+            border-color: #ef9a9a;
+            border-bottom-color: #e57373;
+            max-width: 18%;
+        }
+
+        .key-space {
+            background: #e0e0e0;
+            font-size: 0.7rem;
+            max-width: 18%;
+        }
+
+        .key-ok {
+            background: #c8e6c9;
+            color: #2e7d32;
+            border-color: #a5d6a7;
+            border-bottom-color: #81c784;
+            flex: 2;
+            max-width: 35%;
+            font-size: 0.8rem;
+        }
+
+        .mode-4 .key {
+            font-size: 0.7rem;
+            border-bottom-width: 2px;
+        }
+
+        .mode-4 .color-box {
+            width: 30px;
+            height: 25px;
+        }
+
+        .mode-4 .answer-box {
+            height: 25px;
+            font-size: 0.9rem;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            width: 500px;
+        }
+
+        .leaderboard {
+            width: 100%;
+            margin: 15px 0;
+            border-collapse: collapse;
+        }
+
+        .leaderboard td,
+        .leaderboard th {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .mini-toast {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 4px 8px;
+            border-radius: 6px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 700;
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+            z-index: 20;
+            text-shadow: 1px 1px 2px black;
+            white-space: nowrap;
+        }
+
+        #start-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        #start-btn {
+            padding: 20px 50px;
+            font-size: 2rem;
+            background: #FFC107;
+            border: none;
+            border-radius: 50px;
+            color: #d84315;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 193, 7, 0.8);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Responsiveness for Game Area */
+        @media (max-width: 768px) {
+            #screen-game {
+                height: auto;
+                /* Allow height to adjust based on content */
+            }
+
+            .track-container {
+                height: 35vh;
+                /* Reduce track height to make space for controls */
+            }
+
+            .multiplayer-container {
+                flex-direction: column;
+                /* Stack player panels vertically */
+                height: auto;
+                /* Allow height to adjust */
+                padding: 5px;
+                gap: 5px;
+            }
+
+            .player-panel {
+                width: 100%;
+                /* Take full width when stacked */
+                flex: none;
+                /* Remove flex sizing */
+                padding: 8px;
+            }
+
+            .panel-header-group {
+                padding: 5px;
+                margin-bottom: 2px;
+            }
+
+            .player-header {
+                font-size: 0.75rem;
+                max-width: 70%;
+            }
+
+            .life-icon {
+                font-size: 0.8rem;
+            }
+
+            .panel-question {
+                padding: 4px;
+                margin-bottom: 3px;
+            }
+
+            .color-box {
+                width: 35px;
+                height: 25px;
+            }
+
+            .color-label-id {
+                font-size: 0.6rem;
+            }
+
+            .answer-box {
+                font-size: 0.9rem;
+                height: 25px;
+            }
+
+            .keyboard-wrapper {
+                flex: none;
+                height: auto;
+            }
+
+            .keyboard {
+                gap: 1px;
+            }
+
+            .kb-row {
+                gap: 1px;
+            }
+
+            .key {
+                font-size: 0.7rem;
+                border-bottom-width: 2px;
+            }
+
+            .duck-wrapper {
+                width: 50px;
+                height: 50px;
+            }
+
+            .duck-wrapper i {
+                font-size: 2.5rem;
+            }
+
+            .player-label-track {
+                font-size: 10px;
+            }
+        }
+
+        /* Ultra-wide / 4K+ screens (2560px ke atas) */
+        @media (min-width: 2560px) {
+            .screen-intro {
+                padding: 60px !important;
+                max-width: 1200px;
+                border-radius: 40px;
+            }
+
+            h1 {
+                font-size: 5rem;
+            }
+
+            h2 {
+                font-size: 2.5rem;
+            }
+
+            h3 {
+                font-size: 1.8rem;
+            }
+
+            .card-container {
+                gap: 50px;
+            }
+
+            .mode-card {
+                width: 350px;
+                height: 400px;
+                border-radius: 30px;
+                padding: 20px;
+            }
+
+            .mode-card:hover {
+                transform: scale(1.03);
+            }
+
+            .mode-card i,
+            .flag-icon {
+                font-size: 7rem;
+                margin-bottom: 25px;
+            }
+
+            .mode-card h3 {
+                font-size: 1.8rem;
+                min-height: 80px;
+            }
+
+            .mode-card p {
+                font-size: 1.2rem;
+            }
+
+            button[onclick*=\'history.back()\'],
+            button[onclick*=\'rumahbahasa.html\'] {
+                font-size: 1.2rem;
+                max-width: 300px;
+                padding: 15px;
+            }
+
+            /* Login Screen Specific */
+            #screen-login h1 {
+                font-size: 4rem;
+            }
+
+            .rules-container {
+                padding: 25px 30px;
+                max-width: 900px;
+            }
+
+            .rules-container h3 {
+                font-size: 1.5rem;
+            }
+
+            .rules-container ul {
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+            }
+
+            .rules-container li {
+                font-size: 1.1rem;
+            }
+
+            .player-input-group {
+                padding: 15px 20px;
+                min-width: 400px;
+                gap: 20px;
+            }
+
+            .player-input-group label {
+                font-size: 1rem;
+                flex: 0 0 180px;
+            }
+
+            input {
+                padding: 12px;
+                font-size: 1.1rem;
+            }
+
+            button.btn-primary {
+                padding: 18px 45px;
+                font-size: 1.5rem;
+                margin-top: 30px;
+            }
+
+            button[onclick*=\'showScreen(\'screen-welcome\')\'] {
+                font-size: 1.2rem;
+                margin-top: 20px;
+            }
+
+            /* Level Screen Specific */
+            #screen-level h1 {
+                font-size: 4rem;
+            }
+
+            .level-container {
+                gap: 30px;
+            }
+
+            .level-btn {
+                padding: 30px;
+                width: 250px;
+                font-size: 1.5rem;
+            }
+
+            .level-btn small {
+                font-size: 1rem;
+            }
+
+            /* Game Area */
+            #screen-game {
+                height: 100vh;
+            }
+
+            .track-container {
+                height: 70vh;
+            }
+
+            .finish-line {
+                right: 50px;
+                width: 20px;
+                background: repeating-linear-gradient(45deg, #fff, #fff 12px, #333 12px, #333 24px);
+            }
+
+            .duck-wrapper {
+                width: 80px;
+                height: 80px;
+                left: 1%;
+            }
+
+            .duck-wrapper i {
+                font-size: 4rem;
+            }
+
+            .player-label-track {
+                font-size: 14px;
+                padding: 4px 8px;
+                margin-top: -12px;
+            }
+
+            .multiplayer-container {
+                height: 30vh;
+                gap: 15px;
+                padding: 0 15px 15px 15px;
+            }
+
+            .player-panel {
+                padding: 10px;
+                border-radius: 15px;
+            }
+
+            .panel-header-group {
+                padding: 5px 10px;
+                margin-bottom: 5px;
+            }
+
+            .player-header {
+                font-size: 1rem;
+                max-width: 65%;
+            }
+
+            .lives-container {
+                gap: 4px;
+            }
+
+            .life-icon {
+                font-size: 1.2rem;
+            }
+
+            .panel-question {
+                padding: 8px;
+                margin-bottom: 6px;
+            }
+
+            .color-box {
+                width: 50px;
+                height: 40px;
+            }
+
+            .color-label-id {
+                font-size: 0.8rem;
+                margin-top: 4px;
+            }
+
+            .answer-box {
+                font-size: 1.4rem;
+                height: 40px;
+            }
+
+            .keyboard-wrapper {
+                flex: 1;
+            }
+
+            .keyboard {
+                gap: 3px;
+            }
+
+            .kb-row {
+                gap: 3px;
+            }
+
+            .key {
+                font-size: 1rem;
+                border-bottom-width: 4px;
+            }
+
+            .key-del,
+            .key-space {
+                font-size: 1rem;
+                max-width: 15%;
+            }
+
+            .key-ok {
+                font-size: 1.1rem;
+                max-width: 30%;
+            }
+
+            /* Modal Result */
+            #modal-result .modal-content {
+                padding: 50px;
+                width: 700px;
+            }
+
+            #winner-title {
+                font-size: 4rem;
+            }
+
+            .leaderboard td,
+            .leaderboard th {
+                padding: 12px;
+                font-size: 1.2rem;
+            }
+
+            #saving-status {
+                font-size: 1rem;
+            }
+
+            #modal-result .btn-primary {
+                padding: 18px 40px;
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+<script src="loading-overlay.js"></script>
+</head>
+
+<body>
+
+    <div id="start-overlay">
+        <button id="start-btn" onclick="initGameAudio()">▶️ MULAI GAME</button>
+        <p style="color:white; margin-top:20px; font-size:1.2rem;">Klik untuk mengaktifkan suara</p>
+    </div>
+
+    <ul class="bg-circles">
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+    </ul>
+
+    <!-- Screen 0: Main Language Selection (NEW) -->
+    <div id="screen-main-menu" class="screen screen-intro active">
+        <h2>Selamat datang di aplikasi game asik</h2>
+        <h1>BALAP BEBEK EDUKASI</h1>
+        <h3>Silahkan Pilih Permainan</h3>
+
+        <div class="card-container">
+            <div class="mode-card" onclick="selectGameLanguage('id')">
+                <div class="flag-icon">🇮🇩</div>
+                <h3>BALAP BEBEK<br>INDONESIA</h3>
+                <p>Jawab dalam Bahasa Indonesia</p>
+            </div>
+            <div class="mode-card" onclick="selectGameLanguage('en')">
+                <div class="flag-icon">🇬🇧</div>
+                <h3>BALAP BEBEK<br>INGGRIS</h3>
+                <p>Jawab dalam Bahasa Inggris</p>
+            </div>
+        </div>
+        <button onclick="if('speechSynthesis' in window){window.speechSynthesis.cancel();} history.back()"
+            style="margin-top: 20px; width: 100%; max-width: 200px; padding: 10px; border-radius: 20px; border: 1px solid #ccc; background-color: #f0f0f0; cursor: pointer; display: block; margin-left: auto; margin-right: auto;">Kembali
+            ke Beranda</button>
+    </div>
+
+    <!-- Screen 1: Welcome (Player Mode) -->
+    <div id="screen-welcome" class="screen screen-intro">
+        <div class="text-group">
+            <h1 id="game-title-display">Balap Bebek</h1>
+            <h3>Silahkan Pilih Mode Pemain</h3>
+        </div>
+
+        <div class="card-container">
+            <div class="mode-card" onclick="selectMode(2)">
+                <i class="fas fa-user-friends"></i>
+                <h3>2 Pemain</h3>
+                <p>Duel 1 VS 1</p>
+            </div>
+            <div class="mode-card" onclick="selectMode(4)">
+                <i class="fas fa-users"></i>
+                <h3>4 Pemain</h3>
+                <p>Battle Royale</p>
+            </div>
+        </div>
+        <button
+            style="margin-top: 20px; background: transparent; border: none; color: #555; cursor: pointer; font-weight: 600;"
+            onclick="if('speechSynthesis' in window){window.speechSynthesis.cancel();} window.location.href='rumahbahasa.html'">Kembali</button>
+    </div>
+
+    <!-- Screen 2: Login -->
+    <div id="screen-login" class="screen screen-intro">
+        <h1 id="form-title">PENDAFTARAN</h1>
+
+        <div class="rules-container">
+            <h3>📜 Peraturan Permainan</h3>
+            <ul>
+                <li><i class="fas fa-flag-checkered"></i> Tujuan: <strong>Capai Finis Dulu!</strong></li>
+                <li><i class="fas fa-bolt"></i> Benar: <strong>Maju</strong></li>
+                <li><i class="fas fa-heart"></i> Nyawa: <strong>3x</strong></li>
+                <li><i class="fas fa-exclamation-triangle"></i> Habis: <strong>Mundur</strong></li>
+            </ul>
+        </div>
+
+        <div class="form-scroll-container" id="player-inputs-container"></div>
+        <button class="btn-primary" onclick="validateAndProceed()">Lanjut <i class="fas fa-arrow-right"></i></button>
+        <button
+            style="margin-top: 10px; background: transparent; border: none; color: #555; cursor: pointer; font-weight: 600;"
+            onclick="showScreen('screen-welcome')">Kembali</button>
+    </div>
+
+    <!-- Screen 3: Level -->
+    <div id="screen-level" class="screen screen-intro">
+        <h1>🎯 Tingkat Kesulitan</h1>
+        <div class="level-container">
+            <button class="level-btn lvl-easy" onclick="startGame('easy')">MUDAH<br><small>Warna Dasar</small></button>
+            <button class="level-btn lvl-medium" onclick="startGame('medium')">SEDANG<br><small>Warna
+                    Sekunder</small></button>
+            <button class="level-btn lvl-hard" onclick="startGame('hard')">SULIT<br><small>Warna
+                    Kompleks</small></button>
+        </div>
+    </div>
+
+    <!-- Screen 4: Game Arena -->
+    <div id="screen-game" class="screen">
+        <div class="header-panel">
+            <div class="info-badge" id="level-display">Level: Mudah</div>
+        </div>
+
+        <div class="track-container" id="track-container">
+            <div class="finish-line"></div>
+        </div>
+
+        <div class="multiplayer-container" id="multiplayer-area"></div>
+    </div>
+
+    <!-- Result Modal -->
+    <div id="modal-result" class="modal">
+        <div class="modal-content">
+            <h2 id="winner-title">🏆 Selesai!</h2>
+            <table class="leaderboard" id="result-table"></table>
+            <p id="saving-status" style="color: gray; font-size: 0.8rem;">Mengirim data...</p>
+            <button class="btn-primary" onclick="location.reload()">Main Lagi</button>
+        </div>
+    </div>
+
+    <script>
+        // URL DIPERBARUI DI SINI
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby8ze_RV1aBmHrLnrz8Q4_Uemr_y5hInIaSosP0LZ2Bx7SgajwV4Y86sAa8-p-n_j3Uqw/exec';
+
+        // --- TEXT TO SPEECH SETUP ---
+        let voices = [];
+
+        function loadVoices() {
+            voices = window.speechSynthesis.getVoices();
+        }
+
+        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+
+        // Hentikan suara jika pengguna keluar dari halaman (tutup tab atau pindah halaman)
+        window.addEventListener('beforeunload', () => {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        });
+        window.addEventListener('pagehide', () => {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        });
+
+        function bicara(teks) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+
+                const ucapan = new SpeechSynthesisUtterance(teks);
+                ucapan.lang = 'id-ID';
+                ucapan.rate = 0.9;
+
+                if (voices.length === 0) loadVoices();
+
+                let targetVoice = null;
+                targetVoice = voices.find(v => v.name === 'Google Bahasa Indonesia');
+                if (!targetVoice) {
+                    targetVoice = voices.find(v => v.lang === 'id-ID' && (v.name.includes('Gadis') || v.name.includes('Damayanti')));
+                }
+                if (!targetVoice) {
+                    targetVoice = voices.find(v => v.lang === 'id-ID');
+                }
+
+                if (targetVoice) {
+                    ucapan.voice = targetVoice;
+                    if (!targetVoice.name.includes('Google') && !targetVoice.name.includes('Gadis') && !targetVoice.name.includes('Damayanti')) {
+                        ucapan.pitch = 1.2;
+                    } else {
+                        ucapan.pitch = 1.0;
+                    }
+                } else {
+                    ucapan.pitch = 1.2;
+                }
+
+                window.speechSynthesis.speak(ucapan);
+            }
+        }
+
+        function initGameAudio() {
+            document.getElementById('start-overlay').style.display = 'none';
+            setTimeout(() => {
+                bicara("Selamat datang di aplikasi game asik. Balap Bebek Edukasi. Silahkan Pilih Permainan yang diinginkan.");
+            }, 100);
+        }
+
+        function spawnRocks() {
+            const container = document.getElementById('screen-game');
+            document.querySelectorAll('.rock').forEach(r => r.remove());
+
+            for (let i = 0; i < 2; i++) {
+                const rock = document.createElement('div');
+
+                const randomizeRock = (element) => {
+                    const isLarge = Math.random() > 0.5;
+                    element.className = `rock ${isLarge ? 'rock-large' : 'rock-small'}`;
+                    element.style.top = (Math.random() * 80 + 10) + '%';
+                    const duration = Math.random() * 20 + 25;
+                    element.style.animationDuration = duration + 's';
+                };
+
+                randomizeRock(rock);
+                const delay = Math.random() * 30;
+                rock.style.animationDelay = '-' + delay + 's';
+
+                rock.addEventListener('animationiteration', () => {
+                    randomizeRock(rock);
+                });
+
+                container.appendChild(rock);
+            }
+        }
+
+        const LEVELS = {
+            easy: [
+                { c: 'red', n: 'RED', id: 'MERAH' }, { c: 'blue', n: 'BLUE', id: 'BIRU' },
+                { c: 'green', n: 'GREEN', id: 'HIJAU' }, { c: 'yellow', n: 'YELLOW', id: 'KUNING' },
+                { c: 'black', n: 'BLACK', id: 'HITAM' }, { c: 'white', n: 'WHITE', id: 'PUTIH' }
+            ],
+            medium: [
+                { c: 'orange', n: 'ORANGE', id: 'ORANYE' }, { c: 'purple', n: 'PURPLE', id: 'UNGU' },
+                { c: 'pink', n: 'PINK', id: 'MERAH MUDA' }, { c: 'brown', n: 'BROWN', id: 'COKELAT' },
+                { c: 'gray', n: 'GRAY', id: 'ABU-ABU' }
+            ],
+            hard: [
+                { c: '#00FFFF', n: 'CYAN', id: 'SIAN' }, { c: '#FF00FF', n: 'MAGENTA', id: 'MAGENTA' },
+                { c: 'indigo', n: 'INDIGO', id: 'NILA' }, { c: 'gold', n: 'GOLD', id: 'EMAS' },
+                { c: 'silver', n: 'SILVER', id: 'PERAK' }, { c: 'beige', n: 'BEIGE', id: 'KREM' }
+            ]
+        };
+
+        const duckColors = ['https://iili.io/fn5Xx5u.png', 'https://iili.io/fn5XCg9.png', 'https://iili.io/fn5XqfS.png', 'https://iili.io/fn5XKs2.png'];
+        const duckColorNames = ['Merah', 'Biru', 'Hijau', 'Kuning'];
+
+        let state = {
+            gameLang: 'en',
+            mode: 2,
+            players: [],
+            currentLevel: 'easy',
+            startTime: null,
+            gameActive: false
+        };
+
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        function selectGameLanguage(lang) {
+            state.gameLang = lang;
+            const titleText = lang === 'en' ? "BALAP BEBEK INGGRIS" : "BALAP BEBEK INDONESIA";
+
+            document.getElementById('game-title-display').textContent = titleText;
+            document.getElementById('form-title').textContent = titleText;
+
+            const speechText = lang === 'en'
+                ? "Anda memilih Balap Bebek Inggris. Silahkan pilih mode pemain."
+                : "Anda memilih Balap Bebek Indonesia. Silahkan pilih mode pemain.";
+            bicara(speechText);
+
+            showScreen('screen-welcome');
+        }
+
+        function selectMode(n) {
+            bicara(`Memilih mode ${n} pemain`);
+            state.mode = n;
+            const container = document.getElementById('player-inputs-container');
+            container.innerHTML = '';
+
+            container.innerHTML += `
+                <div class="player-input-group" style="background: rgba(255,255,255,0.7); border: 2px solid #2196f3; margin-bottom: 10px;">
+                    <label>Nama Sekolah</label>
+                    <input type="text" id="global-school" placeholder="Nama Sekolah (Misal: SDN 1)" value="">
+                </div>
+            `;
+
+            let playersHtml = '<div class="players-grid">';
+            for (let i = 1; i <= n; i++) {
+                const colorHex = duckColors[i - 1];
+                const colorName = duckColorNames[i - 1];
+
+                playersHtml += `
+                    <div class="player-input-group" style="border-left: 8px solid ${colorHex};">
+                        <label style="color:${colorHex}; min-width:auto;">Pemain ${i} <small>(${colorName})</small></label>
+                        <input type="text" id="p${i}-name" placeholder="Nama" value="">
+                    </div>`;
+            }
+            playersHtml += '</div>';
+            container.innerHTML += playersHtml;
+            readRules(); // Call readRules after content is loaded
+            showScreen('screen-login');
+        }
+
+        function readRules() {
+            const rulesText = "Tujuan yaitu Capai Finis Dulu! Jika menjawab Benar maka Maju. Jika menjawab salah Nyawa ada 3x. Jika 3 kali salah Habis maka Mundur.";
+            bicara(rulesText);
+        }
+
+        function validateAndProceed() {
+            state.players = [];
+            const schoolName = document.getElementById('global-school').value.trim() || 'Umum';
+
+            bicara("Pendaftaran berhasil. Silahkan pilih tingkat kesulitan.");
+
+            for (let i = 1; i <= state.mode; i++) {
+                const pName = document.getElementById(`p${i}-name`).value.trim() || `Pemain ${i}`;
+
+                state.players.push({
+                    id: i - 1,
+                    name: pName,
+                    school: schoolName,
+                    progress: 2,
+                    lives: 3,
+                    finished: false,
+                    score: 0,
+                    currentAnswer: '',
+                    targetAnswer: '',
+                    targetColor: '',
+                    targetLabel: '',
+                    questionDeck: []
+                });
+            }
+            showScreen('screen-level');
+        }
+
+        function startGame(level) {
+            let levelName = level === 'easy' ? 'Mudah' : (level === 'medium' ? 'Sedang' : 'Sulit');
+            bicara(`Memulai permainan level ${levelName}. Siap, mulai!`);
+
+            state.currentLevel = level;
+            state.startTime = new Date();
+
+            const track = document.getElementById('track-container');
+            track.innerHTML = '<div class="finish-line"></div>';
+
+            const multiContainer = document.getElementById('multiplayer-area');
+            multiContainer.innerHTML = '';
+            multiContainer.className = `multiplayer-container ${state.mode === 4 ? 'mode-4' : ''}`;
+
+            state.players.forEach(p => {
+                p.questionDeck = [...LEVELS[level]];
+                shuffleArray(p.questionDeck);
+            });
+
+            state.players.forEach((p, idx) => {
+                const lane = document.createElement('div');
+                lane.className = 'lane';
+                lane.innerHTML = `
+                    <div class="duck-wrapper" id="duck-${idx}" style="left: ${p.progress}%">
+                        <img src="${duckColors[idx]}" alt="player icon" class="player-icon" style="width: 85px; height: 85px; margin-right: 8px;"/>
+                        <span class="player-label-track">${p.name}</span>
+                    </div>`;
+                track.appendChild(lane);
+
+                const panel = document.createElement('div');
+                panel.className = `player-panel p-panel-${idx}`;
+
+                panel.innerHTML = `
+                    <div class="mini-toast" id="toast-${idx}"></div>
+                    
+                    <div class="panel-header-group">
+                        <div class="player-header" style="color:${duckColors[idx]}">${p.name}</div>
+                        <div class="lives-container" id="lives-${idx}"></div>
+                    </div>
+                    
+                    <div class="panel-question">
+                        <div class="color-wrapper">
+                            <div class="color-box" id="color-box-${idx}"></div>
+                            <div class="color-label-id" id="color-label-${idx}">WARNA</div>
+                        </div>
+                        <div class="answer-box" id="ans-box-${idx}">_</div>
+                    </div>
+
+                    <div class="keyboard-wrapper" id="keyboard-wrapper-${idx}">
+                        ${generateKeyboardHTML(idx)}
+                    </div>
+                `;
+                multiContainer.appendChild(panel);
+
+                renderLives(idx);
+                loadQuestionForPlayer(idx);
+            });
+
+            state.gameActive = true;
+            spawnRocks(); // SPAWN BATU
+            showScreen('screen-game');
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function renderLives(idx) {
+            const container = document.getElementById(`lives-${idx}`);
+            const lives = state.players[idx].lives;
+            let html = '';
+            for (let i = 0; i < 3; i++) {
+                if (i < lives) {
+                    html += '<i class="fas fa-heart life-icon"></i>';
+                } else {
+                    html += '<i class="fas fa-heart life-icon life-lost"></i>';
+                }
+            }
+            container.innerHTML = html;
+        }
+
+        function generateKeyboardHTML(playerId) {
+            const rows = [
+                ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
+                ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l'],
+                ['z', 'x', 'c', 'v', 'b', 'n', 'm']
+            ];
+            let html = '<div class="keyboard">';
+            rows.forEach(row => {
+                html += '<div class="kb-row">';
+                row.forEach(char => {
+                    html += `<div class="key" id="key-${playerId}-${char}" onclick="handleInput(${playerId}, '${char}')">${char}</div>`;
+                });
+                html += '</div>';
+            });
+            html += `
+                <div class="kb-row">
+                    <div class="key key-del" onclick="handleDelete(${playerId})"><i class="fas fa-backspace"></i></div>
+                    <div class="key key-space" id="key-${playerId}- " onclick="handleInput(${playerId}, ' ')">spasi</div>
+                    <div class="key key-ok" onclick="handleSubmit(${playerId})">OK</div>
+                </div>
+            </div>`;
+            return html;
+        }
+
+        function loadQuestionForPlayer(idx) {
+            const player = state.players[idx];
+
+            if (player.questionDeck.length === 0) {
+                player.questionDeck = [...LEVELS[state.currentLevel]];
+                shuffleArray(player.questionDeck);
+            }
+
+            const q = player.questionDeck.pop();
+
+            if (state.gameLang === 'en') {
+                player.targetAnswer = q.n.toLowerCase();
+                player.targetLabel = q.id;
+            } else {
+                player.targetAnswer = q.id.toLowerCase();
+                player.targetLabel = q.n;
+            }
+
+            player.targetColor = q.c;
+            player.currentAnswer = "";
+
+            document.getElementById(`color-box-${idx}`).style.backgroundColor = q.c;
+            document.getElementById(`color-label-${idx}`).textContent = player.targetLabel;
+            document.getElementById(`ans-box-${idx}`).textContent = "_";
+
+            highlightKeys(idx, player.targetAnswer);
+        }
+
+        function highlightKeys(playerId, answer) {
+            const allKeys = document.querySelectorAll(`#keyboard-wrapper-${playerId} .key`);
+            allKeys.forEach(k => k.classList.remove('key-hint'));
+
+            const uniqueChars = new Set(answer.toLowerCase().split(''));
+
+            uniqueChars.forEach(char => {
+                if (char === ' ') char = ' ';
+                const keyEl = document.getElementById(`key-${playerId}-${char}`);
+                if (keyEl) {
+                    keyEl.classList.add('key-hint');
+                }
+            });
+        }
+
+        window.handleInput = function (pid, char) {
+            if (!state.gameActive || state.players[pid].finished) return;
+            const p = state.players[pid];
+            if (p.currentAnswer.length < 15) {
+                p.currentAnswer += char;
+                document.getElementById(`ans-box-${pid}`).textContent = p.currentAnswer;
+            }
+        };
+
+        window.handleDelete = function (pid) {
+            if (!state.gameActive || state.players[pid].finished) return;
+            const p = state.players[pid];
+            p.currentAnswer = p.currentAnswer.slice(0, -1);
+            document.getElementById(`ans-box-${pid}`).textContent = p.currentAnswer || "_";
+        };
+
+        window.handleSubmit = function (pid) {
+            if (!state.gameActive || state.players[pid].finished) return;
+            const p = state.players[pid];
+
+            if (p.currentAnswer.toLowerCase() === p.targetAnswer.toLowerCase()) {
+                flashToast(pid, "BAGUS!", "#4caf50");
+                p.score += 10;
+                p.lives = 3;
+                renderLives(pid);
+                moveDuck(pid, 10);
+                loadQuestionForPlayer(pid);
+            } else {
+                p.lives--;
+                renderLives(pid);
+
+                if (p.lives <= 0) {
+                    bicara(`${p.name}, mundur!`);
+                    flashToast(pid, "MUNDUR!", "#f44336");
+                    moveDuck(pid, -10);
+                    p.lives = 3;
+                    renderLives(pid);
+                    loadQuestionForPlayer(pid);
+                } else {
+                    flashToast(pid, `SALAH! (${p.lives}❤️)`, "#ff9800");
+                    p.currentAnswer = "";
+                    document.getElementById(`ans-box-${pid}`).textContent = "_";
+                }
+            }
+        };
+
+        function flashToast(pid, msg, color) {
+            const t = document.getElementById(`toast-${pid}`);
+            t.textContent = msg;
+            t.style.background = color;
+            t.style.opacity = 1;
+            setTimeout(() => t.style.opacity = 0, 800);
+        }
+
+        function moveDuck(pid, amount) {
+            const p = state.players[pid];
+            p.progress += amount;
+            if (p.progress < 2) p.progress = 2;
+            if (p.progress > 90) p.progress = 90;
+
+            document.getElementById(`duck-${pid}`).style.left = p.progress + '%';
+
+            if (p.progress >= 90 && !p.finished) {
+                p.finished = true;
+
+                // Calculate duration
+                p.finishTime = new Date();
+                let durationSeconds = Math.round((p.finishTime - state.startTime) / 1000);
+
+                // Format duration to mm:ss
+                let minutes = Math.floor(durationSeconds / 60);
+                let seconds = durationSeconds % 60;
+                p.formattedDuration = `${minutes}m ${seconds}s`;
+
+                checkAllFinished();
+            }
+        }
+
+        function checkAllFinished() {
+            endGame();
+        }
+
+        function endGame() {
+            state.gameActive = false;
+
+            bicara("Permainan selesai! Selamat kepada pemenang.");
+
+            document.getElementById('modal-result').style.display = 'flex';
+            document.getElementById('winner-title').textContent = "Balapan Selesai!";
+
+            const sorted = [...state.players].sort((a, b) => b.progress - a.progress);
+            let html = `<tr><th>#</th><th>Nama</th><th>Waktu</th><th>Skor</th></tr>`;
+
+            sorted.forEach((p, i) => {
+                let timeText = p.finished ? p.formattedDuration : "DNF";
+                html += `<tr><td>${i + 1}</td><td>${p.name}</td><td>${timeText}</td><td>${p.score}</td></tr>`;
+                sendData(p);
+            });
+            document.getElementById('result-table').innerHTML = html;
+        }
+
+        function sendData(p) {
+            if (GOOGLE_SCRIPT_URL.includes('YOUR_APPS')) return;
+            const d = new FormData();
+            d.append('timestamp', new Date().toISOString());
+            d.append('nama', p.name);
+            d.append('sekolah', p.school);
+            d.append('level', state.currentLevel);
+            d.append('status', p.finished ? 'Finish' : 'DNF');
+            d.append('waktu', p.finished ? p.formattedDuration : "-");
+            d.append('skor', p.score);
+            fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: d, mode: 'no-cors' });
+        }
+    </script>
+</body>
+
+</html>

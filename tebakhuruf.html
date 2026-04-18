@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="id">
+ 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Balap Pesawat Edukasi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Styles for Magical Theme */
+        .player-panel-red { background: linear-gradient(135deg, rgba(231, 76, 60, 0.3), rgba(185, 74, 68, 0.2)); border-color: rgba(231, 76, 60, 0.6); }
+        .player-panel-blue { background: linear-gradient(135deg, rgba(52, 152, 219, 0.3), rgba(41, 128, 185, 0.2)); border-color: rgba(52, 152, 219, 0.6); }
+        .player-panel-green { background: linear-gradient(135deg, rgba(39, 174, 96, 0.3), rgba(26, 143, 77, 0.2)); border-color: rgba(39, 174, 96, 0.6); }
+        .player-panel-purple { background: linear-gradient(135deg, rgba(155, 89, 182, 0.3), rgba(142, 68, 173, 0.2)); border-color: rgba(155, 89, 182, 0.6); }
+        
+        .btn-magical {
+            background: linear-gradient(135deg, #4a2c6a, #2d1b4e);
+            box-shadow: 0 4px 20px rgba(138, 43, 226, 0.4);
+            transition: all 0.3s;
+            border: 1px solid rgba(138, 43, 226, 0.5);
+        }
+        .btn-magical:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(138, 43, 226, 0.6);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #27ae60, #1e8449);
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.4);
+        }
+        
+        .text-magical {
+            color: #e0d0ff;
+            text-shadow: 0 0 15px rgba(138, 43, 226, 0.5);
+        }
+        
+        .glass-dark {
+            background: rgba(30, 30, 60, 0.9);
+            border: 1px solid rgba(138, 43, 226, 0.4);
+            box-shadow: 0 4px 20px rgba(138, 43, 226, 0.3);
+        }
+        
+        .cloud-move {
+            animation: moveCloudRightToLeft 30s linear infinite;
+            opacity: 0.6;
+        }
+        
+        @keyframes moveCloudRightToLeft {
+            0% {
+                left: 100%;
+                transform: translateX(0);
+            }
+            100% {
+                left: -20%;
+                transform: translateX(-100%);
+            }
+        }
+        
+        .star-move {
+            animation: moveStarRightToLeft 20s linear infinite;
+        }
+        
+        @keyframes moveStarRightToLeft {
+            0% {
+                left: 100%;
+                transform: translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                left: -10%;
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+        }
+    </style>
+
+    <style>
+        body {
+            overscroll-behavior: none;
+            user-select: none;
+            -webkit-user-select: none;
+            overflow: hidden;
+            font-family: 'Lexend', 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        }
+
+        /* --- ANIMASI BACKGROUND (Magical Night Theme) --- */
+        .animated-bg {
+            background: linear-gradient(180deg, #0a0a1a 0%, #1a1a3e 20%, #2d1b4e 60%, #4a2c6a 85%, #6b3d7a 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 20s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .circles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            margin: 0;
+            padding: 0;
+            pointer-events: none;
+        }
+
+        .circles li {
+            position: absolute;
+            display: block;
+            list-style: none;
+            width: 20px;
+            height: 20px;
+            background: rgba(138, 43, 226, 0.3);
+            animation: animate 25s linear infinite;
+            bottom: -150px;
+            border-radius: 50%;
+        }
+
+        .circles li:nth-child(1) {
+            left: 25%;
+            width: 80px;
+            height: 80px;
+            animation-delay: 0s;
+        }
+
+        .circles li:nth-child(2) {
+            left: 10%;
+            width: 20px;
+            height: 20px;
+            animation-delay: 2s;
+            animation-duration: 12s;
+        }
+
+        .circles li:nth-child(3) {
+            left: 70%;
+            width: 20px;
+            height: 20px;
+            animation-delay: 4s;
+        }
+
+        .circles li:nth-child(4) {
+            left: 40%;
+            width: 60px;
+            height: 60px;
+            animation-delay: 0s;
+            animation-duration: 18s;
+        }
+
+        .circles li:nth-child(5) {
+            left: 65%;
+            width: 20px;
+            height: 20px;
+            animation-delay: 0s;
+        }
+
+        .circles li:nth-child(6) {
+            left: 75%;
+            width: 110px;
+            height: 110px;
+            animation-delay: 3s;
+        }
+
+        .circles li:nth-child(7) {
+            left: 35%;
+            width: 150px;
+            height: 150px;
+            animation-delay: 7s;
+        }
+
+        .circles li:nth-child(8) {
+            left: 50%;
+            width: 25px;
+            height: 25px;
+            animation-delay: 15s;
+            animation-duration: 45s;
+        }
+
+        .circles li:nth-child(9) {
+            left: 20%;
+            width: 15px;
+            height: 15px;
+            animation-delay: 2s;
+            animation-duration: 35s;
+        }
+
+        .circles li:nth-child(10) {
+            left: 85%;
+            width: 150px;
+            height: 150px;
+            animation-delay: 0s;
+            animation-duration: 11s;
+        }
+
+        @keyframes animate {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+                border-radius: 50%;
+            }
+
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+                border-radius: 50%;
+            }
+        }
+
+        @keyframes moveClouds {
+            0% {
+                left: 100%;
+                transform: translateX(0);
+            }
+
+            100% {
+                left: -20%;
+                transform: translateX(-100%);
+            }
+        }
+
+        .cloud-moving {
+            position: absolute;
+            animation: moveClouds linear infinite;
+            z-index: 0;
+            opacity: 0.7;
+            color: white;
+        }
+
+        .glass-panel {
+            background: rgba(30, 30, 60, 0.85);
+            box-shadow: 0 8px 32px 0 rgba(138, 43, 226, 0.3),
+                        0 0 50px rgba(138, 43, 226, 0.1);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 20px;
+            border: 1px solid rgba(138, 43, 226, 0.4);
+        }
+
+        .plane-transition {
+            transition: left 0.5s ease-out, top 0.5s ease-out;
+        }
+
+        @keyframes shake {
+            0% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            50% {
+                transform: translateX(5px);
+            }
+
+            75% {
+                transform: translateX(-5px);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        .shake-anim {
+            animation: shake 0.3s;
+        }
+
+        @keyframes pop {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .pop-anim {
+            animation: pop 0.2s;
+        }
+
+        .keyboard-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 3px;
+        }
+
+        .active-blank {
+            color: #00ff88;
+            text-decoration: underline;
+            text-decoration-thickness: 3px;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.8);
+        }
+
+        .inactive-blank {
+            color: #6b7280;
+            text-decoration: underline;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes heartbeat {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .heart-pop {
+            animation: heartbeat 0.3s ease-in-out;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+        }
+
+        /* Utility untuk menyembunyikan elemen */
+        .hidden-mode {
+            display: none !important;
+        }
+
+        /* Ultra-wide / 4K+ screens (2560px ke atas) */
+        @media (min-width: 2560px) {
+
+            /* Dashboard Screen */
+            #dashboard-screen .glass-panel {
+                padding: 60px;
+                max-width: 900px;
+            }
+
+            #dashboard-screen h1 {
+                font-size: 6rem;
+            }
+
+            #dashboard-screen p {
+                font-size: 2rem;
+            }
+
+            #dashboard-screen .mode-btn {
+                padding: 30px;
+                width: 250px;
+            }
+
+            #dashboard-screen .mode-btn i {
+                font-size: 7rem;
+            }
+
+            #dashboard-screen .mode-btn span {
+                font-size: 3rem;
+            }
+
+            #dashboard-screen .mode-btn span.text-sm {
+                font-size: 1.5rem;
+            }
+
+            #dashboard-screen button[onclick*=\'rumahkelas1.html\'] {
+                font-size: 1.5rem;
+                max-width: 300px;
+                padding: 15px;
+            }
+
+            #dashboard-screen .bottom-4 {
+                font-size: 1.2rem;
+            }
+
+            /* Registration Screen */
+            #registration-screen .glass-panel {
+                padding: 40px;
+                max-width: 1000px;
+            }
+
+            #registration-screen h1 {
+                font-size: 4rem;
+            }
+
+            #registration-screen label {
+                font-size: 1.5rem;
+            }
+
+            #registration-screen input,
+            #registration-screen select {
+                padding: 15px;
+                font-size: 1.8rem;
+            }
+
+            #registration-screen button.absolute {
+                font-size: 1.8rem;
+                top: 20px;
+                left: 20px;
+            }
+
+            #registration-screen h2 {
+                font-size: 1.8rem;
+            }
+
+            #registration-screen #start-btn {
+                font-size: 2rem;
+                padding: 15px 40px;
+            }
+
+            #registration-screen .bottom-2 p {
+                font-size: 1.2rem;
+            }
+
+            /* Game Interface */
+            #game-interface .h-4\/5 {
+                height: 70%;
+                /* Lebih besar untuk arena */
+            }
+
+            #control-grid {
+                height: 30%;
+                /* Lebih kecil untuk kontrol */
+                padding: 10px;
+            }
+
+            #track-p1,
+            #track-p2,
+            #track-p3,
+            #track-p4 {
+                height: 100px;
+                /* Lebar track pesawat */
+            }
+
+            #p1-plane img,
+            #p2-plane img,
+            #p3-plane img,
+            #p4-plane img {
+                width: 120px;
+                /* Ukuran pesawat */
+                height: 120px;
+            }
+
+            #p1-label,
+            #p2-label,
+            #p3-label,
+            #p4-label {
+                font-size: 18px;
+                /* Ukuran label pesawat */
+                padding: 4px 8px;
+                -top: 15px;
+            }
+
+            .control-grid>div {
+                padding: 10px;
+            }
+
+            .control-grid span.text-\[9px\],
+            .control-grid div.text-\[8px\] {
+                font-size: 1.2rem;
+                /* Ukuran teks player info */
+            }
+
+            #p1-word-box,
+            #p2-word-box,
+            #p3-word-box,
+            #p4-word-box {
+                font-size: 1.8rem;
+                padding: 5px 10px;
+                margin-bottom: 10px;
+            }
+
+            #p1-feedback,
+            #p2-feedback,
+            #p3-feedback,
+            #p4-feedback {
+                font-size: 1.2rem;
+            }
+
+            .keyboard-grid {
+                gap: 6px;
+            }
+
+            .keyboard-grid button {
+                height: 55px;
+                font-size: 1.4rem;
+                background: linear-gradient(145deg, #2a2a4a, #1a1a35);
+                border: 2px solid rgba(138, 43, 226, 0.4);
+                border-radius: 12px;
+                color: #e0d0ff;
+                font-weight: bold;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3),
+                            0 0 10px rgba(138, 43, 226, 0.2),
+                            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+                transition: all 0.2s;
+                text-transform: lowercase;
+            }
+
+            .keyboard-grid button:hover {
+                background: linear-gradient(145deg, #4a2c6a, #2d1b4e);
+                border-color: rgba(138, 43, 226, 0.8);
+                transform: translateY(-3px);
+                box-shadow: 0 6px 20px rgba(138, 43, 226, 0.5),
+                            0 0 20px rgba(138, 43, 226, 0.3);
+            }
+
+            .keyboard-grid button:active {
+                transform: translateY(-1px);
+                box-shadow: 0 2px 10px rgba(138, 43, 226, 0.3);
+            }
+
+            /* Winner Screen */
+            #winner-screen>div {
+                padding: 80px;
+                max-width: 800px;
+            }
+
+            #winner-screen i {
+                font-size: 8rem;
+            }
+
+            #winner-screen h2 {
+                font-size: 4rem;
+            }
+
+            #winner-screen p {
+                font-size: 2.5rem;
+            }
+
+            #winner-screen p span {
+                font-size: 3rem;
+            }
+
+            #winner-screen button {
+                font-size: 2rem;
+                padding: 15px 50px;
+            }
+        }
+    </style>
+<script src="loading-overlay.js"></script>
+</head>
+
+<body class="h-screen w-screen flex flex-col relative" style="background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);">
+
+    <!-- 1. DASHBOARD UTAMA (Halaman Awal) -->
+    <div id="dashboard-screen"
+        class="absolute inset-0 z-[60] flex flex-col items-center justify-center p-4 animated-bg">
+        <ul class="circles">
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+        </ul>
+
+        <div class="glass-panel p-8 max-w-3xl w-full text-center relative z-10 animate-[pop_0.5s_ease-out]">
+            <!-- JUDUL DIGANTI: Warna Hitam & Teks Baru -->
+            <h1 class="text-5xl font-extrabold text-blue-600 drop-shadow-lg mb-2">
+                <i class="fas fa-rocket mr-3"></i>BALAP KATA
+            </h1>
+            <p class="text-white text-xl font-semibold mb-8 drop-shadow-md px-4">
+                "Selamat Datang Para Juara! Siapkan dirimu untuk petualangan seru mengasah otak. Belajar itu
+                menyenangkan!"
+            </p>
+
+            <div class="grid grid-cols-2 justify-center gap-4">
+                <button onclick="selectMode(2)"
+                    class="group bg-white text-blue-600 px-6 py-4 rounded-xl transition-all duration-150 flex flex-col items-center shadow-xl w-full">
+                    <i
+                        class="fas fa-user-friends text-5xl mb-3 text-yellow-500 group-hover:scale-110 transition-transform"></i>
+                    <span class="text-2xl font-bold">2 PEMAIN</span>
+                    <span class="text-sm text-gray-500 font-semibold mt-1">Duel Santai</span>
+                </button>
+
+                <button onclick="selectMode(4)"
+                    class="group bg-white text-green-600 px-6 py-4 rounded-xl transition-all duration-150 flex flex-col items-center shadow-xl w-full">
+                    <i class="fas fa-users text-5xl mb-3 text-green-500 group-hover:scale-110 transition-transform"></i>
+                    <span class="text-2xl font-bold">4 PEMAIN</span>
+                    <span class="text-sm text-gray-500 font-semibold mt-1">Balapan Ramai</span>
+                </button>
+            </div>
+        </div>
+        <button onclick="goBackFromTebakhuruf()"
+            style="margin-top: 20px; width: 100%; max-width: 200px; padding: 10px; border-radius: 20px; border: 1px solid #ccc; background-color: #f0f0f0; cursor: pointer;">Kembali
+            ke Beranda</button>
+
+        <!-- FOOTER DIGANTI -->
+        <div class="absolute bottom-4 text-white/90 text-sm font-bold text-center">
+            <p>Media Pembelajaran Interaktif SD</p>
+        </div>
+    </div>
+
+
+    <!-- 2. HALAMAN REGISTRASI -->
+    <div id="registration-screen"
+        class="hidden absolute inset-0 z-50 flex flex-col items-center justify-center p-4 animated-bg">
+        <ul class="circles">
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+        </ul>
+
+        <div class="glass-panel p-5 max-w-4xl w-full relative z-10 overflow-y-auto max-h-screen mb-8">
+            <!-- Ditambah margin bottom mb-8 agar tidak menabrak watermark -->
+            <!-- PERBAIKAN TOMBOL KEMBALI: Warna diganti jadi text-blue-700 dan fungsi diganti backToDashboard() -->
+            <button onclick="backToDashboard()"
+                class="absolute top-4 left-4 text-blue-700 hover:text-blue-900 font-bold z-20 flex items-center transition-transform hover:scale-105">
+                <i class="fas fa-arrow-left mr-2"></i> Kembali
+            </button>
+
+            <h1 class="text-3xl font-bold text-center text-black mb-4 drop-shadow-md mt-8 md:mt-0" id="reg-title">
+                <i class="fas fa-plane-departure mr-2"></i>Registrasi Pemain
+            </h1>
+
+            <div class="flex flex-col md:flex-row gap-4 mb-4">
+                <div class="glass-panel p-3 flex-1">
+                    <label class="block text-yellow-300 font-bold text-base mb-1"><i class="fas fa-school mr-2"></i>Asal
+                        Sekolah</label>
+                    <input type="text" id="school-name" placeholder="Nama Sekolah..."
+                        class="w-full p-2 text-center border-2 border-purple-400/50 rounded-lg text-lg font-bold bg-black/30 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-400/50"
+                        oninput="checkForm()">
+                </div>
+                <div class="glass-panel p-3 flex-1">
+                    <label class="block text-purple-300 font-bold text-base mb-1"><i
+                            class="fas fa-layer-group mr-2"></i>Level</label>
+                    <select id="game-level"
+                        class="w-full p-2 text-center border-2 border-purple-400/50 rounded-lg text-lg font-bold bg-black/30 text-white focus:outline-none focus:ring-2 focus:ring-purple-400/50"
+                        onchange="checkForm()">
+                        <option value="mudah" class="bg-purple-900">Mudah</option>
+                        <option value="sedang" class="bg-purple-900">Sedang</option>
+                        <option value="sulit" class="bg-purple-900">Sulit</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Grid Input Dinamis (2 atau 4) -->
+            <div id="player-inputs-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- P1 Merah -->
+                <div class="player-panel-red p-3 rounded-xl border-2">
+                    <h2 class="font-bold text-red-400 text-base text-center bg-red-900/40 rounded-lg py-1 mb-1">P1 (Merah)
+                    </h2>
+                    <input type="text" id="p1-name" placeholder="Nama P1"
+                        class="w-full p-2 mt-1 border-2 border-red-500/50 rounded-lg text-center text-lg font-bold bg-black/30 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500/50"
+                        oninput="checkForm()">
+                </div>
+                <!-- P2 Biru -->
+                <div class="player-panel-blue p-3 rounded-xl border-2">
+                    <h2 class="font-bold text-blue-400 text-base text-center bg-blue-900/40 rounded-lg py-1 mb-1">P2 (Biru)
+                    </h2>
+                    <input type="text" id="p2-name" placeholder="Nama P2"
+                        class="w-full p-2 mt-1 border-2 border-blue-500/50 rounded-lg text-center text-lg font-bold bg-black/30 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                        oninput="checkForm()">
+                </div>
+                <!-- P3 Hijau (Bisa Hidden) -->
+                <div id="input-p3" class="player-panel-green p-3 rounded-xl border-2">
+                    <h2 class="font-bold text-green-400 text-base text-center bg-green-900/40 rounded-lg py-1 mb-1">P3
+                        (Hijau)</h2>
+                    <input type="text" id="p3-name" placeholder="Nama P3"
+                        class="w-full p-2 mt-1 border-2 border-green-500/50 rounded-lg text-center text-lg font-bold bg-black/30 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500/50"
+                        oninput="checkForm()">
+                </div>
+                <!-- P4 Ungu (Bisa Hidden) -->
+                <div id="input-p4" class="player-panel-purple p-3 rounded-xl border-2">
+                    <h2 class="font-bold text-purple-400 text-base text-center bg-purple-900/40 rounded-lg py-1 mb-1">P4
+                        (Ungu)</h2>
+                    <input type="text" id="p4-name" placeholder="Nama P4"
+                        class="w-full p-2 mt-1 border-2 border-purple-500/50 rounded-lg text-center text-lg font-bold bg-black/30 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500/50"
+                        oninput="checkForm()">
+                </div>
+            </div>
+
+            <div class="mt-6 text-center">
+                <button id="start-btn" onclick="startGame()" disabled class="btn-magical text-white px-10 py-3 rounded-full text-lg font-bold transition transform hover:scale-105">
+                    MULAI 🚀
+                </button>
+            </div>
+        </div>
+
+        <!-- WATERMARK PINDAH KESINI (Di Halaman Registrasi) -->
+        <div class="absolute bottom-2 w-full text-center z-20 pointer-events-none">
+            <p class="text-white text-sm font-bold drop-shadow-md">Media Pembelajaran Interaktif IFP</p>
+            <p class="text-white text-xs font-normal drop-shadow-md opacity-90">Created By Fudak Winduko</p>
+        </div>
+    </div>
+
+    <!-- 3. ARENA GAME UTAMA (Hidden by default) -->
+    <div id="game-interface" class="hidden h-full w-full flex flex-col">
+
+        <!-- ARENA LINTASAN (80% Tinggi) -->
+        <div
+            class="h-4/5 relative border-b-4 border-purple-900 overflow-hidden z-10" style="background: linear-gradient(180deg, #0a0a1a 0%, #1a1a3e 30%, #2d1b4e 70%, #1a1a3e 100%);">
+            <!-- Moving Clouds (2 saja) -->
+            <i class="fas fa-cloud text-purple-300/25 text-6xl absolute cloud-move" style="top: 15%; animation-duration: 45s;"></i>
+            <i class="fas fa-cloud text-purple-300/20 text-5xl absolute cloud-move" style="top: 55%; animation-delay: -20s; animation-duration: 50s;"></i>
+            
+            <!-- Moving Stars -->
+            <i class="fas fa-star text-yellow-200/60 text-sm absolute star-move" style="top: 5%; left: 5%;"></i>
+            <i class="fas fa-star text-yellow-200/50 text-xs absolute star-move" style="top: 12%; left: 25%; animation-delay: -2s;"></i>
+            <i class="fas fa-star text-yellow-200/40 text-sm absolute star-move" style="top: 20%; left: 45%; animation-delay: -4s;"></i>
+            <i class="fas fa-star text-yellow-200/50 text-xs absolute star-move" style="top: 30%; left: 65%; animation-delay: -6s;"></i>
+            <i class="fas fa-star text-yellow-200/60 text-sm absolute star-move" style="top: 40%; left: 85%; animation-delay: -8s;"></i>
+            <i class="fas fa-star text-yellow-200/40 text-xs absolute star-move" style="top: 50%; left: 15%; animation-delay: -1s;"></i>
+            <i class="fas fa-star text-yellow-200/50 text-sm absolute star-move" style="top: 60%; left: 35%; animation-delay: -3s;"></i>
+            <i class="fas fa-star text-yellow-200/60 text-xs absolute star-move" style="top: 70%; left: 55%; animation-delay: -5s;"></i>
+            <i class="fas fa-star text-yellow-200/40 text-sm absolute star-move" style="top: 80%; left: 75%; animation-delay: -7s;"></i>
+            <i class="fas fa-star text-yellow-200/50 text-xs absolute star-move" style="top: 88%; left: 95%; animation-delay: -9s;"></i>
+            <i class="fas fa-star text-white/30 text-xs absolute star-move" style="top: 15%; left: 70%; animation-delay: -2.5s;"></i>
+            <i class="fas fa-star text-white/25 text-sm absolute star-move" style="top: 35%; left: 50%; animation-delay: -4.5s;"></i>
+            <i class="fas fa-star text-white/30 text-xs absolute star-move" style="top: 55%; left: 30%; animation-delay: -6.5s;"></i>
+            <i class="fas fa-star text-white/25 text-sm absolute star-move" style="top: 75%; left: 10%; animation-delay: -8.5s;"></i>
+
+            <!-- WATERMARK DI DALAM GAME DIHAPUS -->
+
+            <!-- Lintasan P1 (Merah) -->
+            <div id="track-p1" class="absolute left-0 w-full h-10 flex items-center px-4 transition-all duration-500"
+                style="top: 5%;">
+                <div id="p1-plane" class="absolute plane-transition z-20" style="left: 0%;">
+                    <img src="https://iili.io/fC2jPEl.png" class="w-28 h-28 object-contain drop-shadow-2xl" alt="Plane 1" style="filter: drop-shadow(0 0 15px rgba(231, 76, 60, 0.8));">
+                    <span class="text-[10px] font-bold bg-red-500 text-white px-2 py-0.5 rounded absolute -top-2 left-0"
+                        id="p1-label">P1</span>
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-r from-red-900/30 via-transparent to-transparent rounded-l-lg"></div>
+            </div>
+            <!-- Lintasan P2 (Biru) -->
+            <div id="track-p2" class="absolute left-0 w-full h-10 flex items-center px-4 transition-all duration-500"
+                style="top: 28%;">
+                <div id="p2-plane" class="absolute plane-transition z-20" style="left: 0%;">
+                    <img src="https://iili.io/fC2j6B4.png" class="w-28 h-28 object-contain drop-shadow-2xl" alt="Plane 2" style="filter: drop-shadow(0 0 15px rgba(52, 152, 219, 0.8));">
+                    <span class="text-[10px] font-bold bg-blue-500 text-white px-2 py-0.5 rounded absolute -top-2 left-0"
+                        id="p2-label">P2</span>
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-r from-blue-900/30 via-transparent to-transparent rounded-l-lg"></div>
+            </div>
+            <!-- Lintasan P3 (Hijau) -->
+            <div id="track-p3" class="absolute left-0 w-full h-10 flex items-center px-4 transition-all duration-500"
+                style="top: 53%;">
+                <div id="p3-plane" class="absolute plane-transition z-20" style="left: 0%;">
+                    <img src="https://iili.io/fC2jUIs.png" class="w-28 h-28 object-contain drop-shadow-2xl" alt="Plane 3" style="filter: drop-shadow(0 0 15px rgba(39, 174, 96, 0.8));">
+                    <span class="text-[10px] font-bold bg-green-500 text-white px-2 py-0.5 rounded absolute -top-2 left-0"
+                        id="p3-label">P3</span>
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-r from-green-900/30 via-transparent to-transparent rounded-l-lg"></div>
+            </div>
+            <!-- Lintasan P4 (Ungu) -->
+            <div id="track-p4" class="absolute left-0 w-full h-10 flex items-center px-4 transition-all duration-500"
+                style="top: 78%;">
+                <div id="p4-plane" class="absolute plane-transition z-20" style="left: 0%;">
+                    <img src="https://iili.io/fC2j8pn.png" class="w-28 h-28 object-contain drop-shadow-2xl" alt="Plane 4" style="filter: drop-shadow(0 0 15px rgba(155, 89, 182, 0.8));">
+                    <span class="text-[10px] font-bold bg-purple-500 text-white px-2 py-0.5 rounded absolute -top-2 left-0"
+                        id="p4-label">P4</span>
+                </div>
+            </div>
+
+            <!-- Garis Finish -->
+            <div
+                class="absolute right-4 top-0 bottom-0 w-3 bg-gradient-to-b from-yellow-300 via-yellow-500 to-yellow-300 border-x-2 border-white flex flex-col justify-center items-center z-10 shadow-[0_0_20px_rgba(255,215,0,0.6)]">
+                <div class="bg-purple-900 w-full h-2 mb-2 skew-y-12 opacity-80"></div>
+                <div class="bg-purple-900 w-full h-2 mb-2 skew-y-12 opacity-80"></div>
+                <div class="bg-purple-900 w-full h-2 mb-2 skew-y-12 opacity-80"></div>
+                <div class="bg-purple-900 w-full h-2 mb-2 skew-y-12 opacity-80"></div>
+                <div class="bg-purple-900 w-full h-2 mb-2 skew-y-12 opacity-80"></div>
+                <div class="bg-purple-900 w-full h-2 mb-2 skew-y-12 opacity-80"></div>
+                <div class="bg-purple-900 w-full h-2 mb-2 skew-y-12 opacity-80"></div>
+                <div class="bg-purple-900 w-full h-2 mb-2 skew-y-12 opacity-80"></div>
+                <div class="bg-purple-900 w-full h-2 mb-2 skew-y-12 opacity-80"></div>
+                <div class="bg-purple-900 w-full h-2 mb-2 skew-y-12 opacity-80"></div>
+                <div class="bg-purple-900 w-full h-2 mb-2 skew-y-12 opacity-80"></div>
+                <div class="bg-purple-900 w-full h-2 mb-2 skew-y-12 opacity-80"></div>
+                <div class="bg-purple-900 w-full h-2 mb-2 skew-y-12 opacity-80"></div>
+                <div class="bg-purple-900 w-full h-2 mb-2 skew-y-12 opacity-80"></div>
+                <div class="bg-purple-900 w-full h-2 mb-2 skew-y-12 opacity-80"></div>
+                <div class="bg-purple-900 w-full h-2 mb-2 skew-y-12 opacity-80"></div>
+            </div>
+        </div>
+
+<!-- AREA KONTROL (Grid Dinamis) -->
+        <div id="control-grid" class="flex-1 grid grid-cols-2 md:grid-cols-4 gap-2 glass-dark z-10 p-2"> 
+
+            <!-- P1 Control -->
+            <div id="ctrl-p1" class="player-panel-red rounded-xl p-1 flex flex-col relative overflow-hidden border-2 border-red-500/50">
+                <div class="flex justify-between items-center mb-1 px-1">
+                    <span class="font-bold text-red-400 text-xs truncate w-10" id="p1-display-name">P1</span>
+                    <div id="p1-lives" class="flex gap-0.5 transform scale-75 origin-right"></div>
+                </div>
+                <div class="flex-1 flex flex-col justify-center items-center">
+                    <div id="p1-word-box" class="text-xs font-bold tracking-widest text-white bg-black/50 px-2 rounded-lg border border-red-500/30 whitespace-nowrap mb-1">
+                        WORD</div>
+                    <div id="p1-feedback" class="h-3 text-[10px] font-bold text-red-400"></div>
+                </div>
+                <div id="p1-keyboard" class="keyboard-grid mt-1"></div>
+            </div>
+
+            <!-- P2 Control -->
+            <div id="ctrl-p2" class="player-panel-blue rounded-xl p-1 flex flex-col relative overflow-hidden border-2 border-blue-500/50">
+                <div class="flex justify-between items-center mb-1 px-1">
+                    <span class="font-bold text-blue-400 text-xs truncate w-10" id="p2-display-name">P2</span>
+                    <div id="p2-lives" class="flex gap-0.5 transform scale-75 origin-right"></div>
+                </div>
+                <div class="flex-1 flex flex-col justify-center items-center">
+                    <div id="p2-word-box" class="text-xs font-bold tracking-widest text-white bg-black/50 px-2 rounded-lg border border-blue-500/30 whitespace-nowrap mb-1">
+                        WORD</div>
+                    <div id="p2-feedback" class="h-3 text-[10px] font-bold text-blue-400"></div>
+                </div>
+                <div id="p2-keyboard" class="keyboard-grid mt-1"></div>
+            </div>
+
+            <!-- P3 Control -->
+            <div id="ctrl-p3" class="player-panel-green rounded-xl p-1 flex flex-col relative overflow-hidden border-2 border-green-500/50">
+                <div class="flex justify-between items-center mb-1 px-1">
+                    <span class="font-bold text-green-400 text-xs truncate w-10" id="p3-display-name">P3</span>
+                    <div id="p3-lives" class="flex gap-0.5 transform scale-75 origin-right"></div>
+                </div>
+                <div class="flex-1 flex flex-col justify-center items-center">
+                    <div id="p3-word-box" class="text-xs font-bold tracking-widest text-white bg-black/50 px-2 rounded-lg border border-green-500/30 whitespace-nowrap mb-1">
+                        WORD</div>
+                    <div id="p3-feedback" class="h-3 text-[10px] font-bold text-green-400"></div>
+                </div>
+                <div id="p3-keyboard" class="keyboard-grid mt-1"></div>
+            </div>
+
+            <!-- P4 Control -->
+<div id="ctrl-p4" class="player-panel-purple rounded-xl p-1 flex flex-col relative overflow-hidden border-2 border-purple-500/50">
+                <div class="flex justify-between items-center mb-1 px-1">
+                    <span class="font-bold text-purple-400 text-xs truncate w-10" id="p4-display-name">P4</span>
+                    <div id="p4-lives" class="flex gap-0.5 transform scale-75 origin-right"></div>
+                </div>
+                <div class="flex-1 flex flex-col justify-center items-center">
+                    <div id="p4-word-box" class="text-xs font-bold tracking-widest text-white bg-black/50 px-2 rounded-lg border border-purple-500/30 whitespace-nowrap mb-1">
+                        WORD</div>
+                    <div id="p4-feedback" class="h-3 text-[10px] font-bold text-purple-400"></div>
+                </div>
+                <div id="p4-keyboard" class="keyboard-grid mt-1"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- HALAMAN PEMENANG -->
+    <div id="winner-screen"
+        class="hidden absolute inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center">
+        <div
+            class="bg-white p-6 rounded-3xl text-center max-w-lg w-full border-8 border-yellow-400 shadow-2xl animate-bounce">
+            <i class="fas fa-trophy text-6xl text-yellow-500 mb-2" style="filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));"></i>
+            <h2 class="text-3xl font-bold mb-1 text-magical">JUARA 1</h2>
+            <p class="text-xl mb-4"><span id="winner-name" class="font-bold text-green-400 px-3 py-1 rounded glass-dark">Nama</span></p>
+            <p id="upload-status" class="text-xs font-bold text-orange-400 mb-4">Menyimpan Data...</p>
+            <button onclick="location.reload()" class="btn-magical text-white px-6 py-2 rounded-full font-bold">Main
+                Lagi</button>
+        </div>
+    </div>
+
+    <script>
+        const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby-iJxqSEHVOPLAwoE413FRfuCM0uh7Jexy8qVjby9IsZ0CnbON4WPddQ94RQMAFlNI/exec";
+
+        const GAME_DURATION_SEC = 600;
+        const TOTAL_DISTANCE = 1000;
+        const BASE_SPEED = TOTAL_DISTANCE / GAME_DURATION_SEC;
+        const BONUS_TIME = 10;
+        const PENALTY_TIME = 5;
+
+        // Bank Kata
+        const wordBankData = [
+            "IBU", "API", "AIR", "TAS", "UBI", "JUS", "REM", "GOL", "DUS", "REL",
+            "BUKU", "MEJA", "BOLA", "GURU", "ILMU", "PENA", "TOPI", "BAJU", "KUE", "ROTI",
+            "SUSU", "NASI", "IKAN", "AYAM", "SAPI", "KUDA", "RUSA", "ULAR", "ITIK", "KAKI",
+            "MATA", "JARI", "GIGI", "PIPI", "DAGU", "BAHU", "DADA", "PAHA", "PAGI", "SORE",
+            "LARI", "MAJU", "LUPA", "BACA", "BIRU", "UNGU",
+            "MERAH", "HIJAU", "HITAM", "PUTIH", "JERUK", "SALAK", "MELON", "LEHER", "PERUT", "SIKUT",
+            "MOBIL", "KAPAL", "RUMAH", "POHON", "BUNGA", "BOTOL", "GELAS", "PIRING", "SENDOK", "GARPU",
+            "EMBER", "SABUN", "SIKAT", "HANDUK", "KASUR", "BANTAL", "LAMPU", "KIPAS", "PINTU", "PAGAR",
+            "LEMARI", "SEPATU", "KEMEJA", "CELANA", "TOILET", "KANTIN", "PENSIL", "PAPAN", "KAPUR", "KELAS",
+            "BELAJAR", "MENULIS", "MEMBACA", "BERMAIN", "SENANG", "CANTIK", "PINTAR", "DOKTER", "POLISI", "KANTOR",
+            "MASJID", "GEREJA", "PASAR", "WARUNG", "BURUNG", "KUCING", "KELINCI", "MONYET", "PISANG", "ANGGUR",
+            "SEKOLAH", "BENDERA", "JENDELA", "HALAMAN", "SEPEDA", "PESAWAT", "STASIUN", "TERMINAL", "RUMAH", "SAKIT",
+            "APOTEK", "BIOSKOP", "RESTORAN", "PELANGI", "MATAHARI", "BINTANG", "SAHABAT", "KELUARGA", "SAUDARA", "TETANGGA",
+            "BERENANG", "BERLARI", "MELOMPAT", "MENYANYI", "MENARI", "MELUKIS", "MEMASAK", "MENCUCI", "MENYAPU", "MENGEPEL",
+            "KOMPUTER", "LAPANGAN", "OLAHRAGA", "UPACARA", "PEMIMPIN", "PRESIDEN", "INDONESIA", "MERDEKA", "PAHLAWAN", "SEJARAH",
+            "GEOGRAFI", "KALENDER", "TELEVISI", "INTERNET", "TELEPON", "MAJALAH", "SURAT", "KABAR", "PERPUSTAKAAN", "LABORATORIUM",
+            "KOPERASI", "PENGGARIS", "PENGHAPUS", "RAUTAN", "SERAGAM", "SEPATU", "KAOSKAKI", "KERANJANG", "SAMPAH", "TANAMAN"
+        ];
+
+        let gameActive = false;
+        let startTime = null;
+        let animationFrameId;
+        let selectedLevel = 'mudah';
+        let currentMode = 4; // Default 4, bisa 2
+        let activePlayers = []; // Menyimpan array player yang aktif (p1,p2 atau p1,p2,p3,p4)
+
+        // Inisialisasi Player Object
+        const createPlayer = (id) => ({
+            id, name: '', school: '', score: 0, distance: 0, penaltySeconds: 0, bonusSeconds: 0,
+            currentWord: '', missingIndices: [], wrongGuesses: 0, finished: false, finishTime: 0
+        });
+
+        const p1 = createPlayer('p1');
+        const p2 = createPlayer('p2');
+        const p3 = createPlayer('p3');
+        const p4 = createPlayer('p4');
+        const allPlayers = [p1, p2, p3, p4];
+
+        // --- DASHBOARD LOGIC ---
+        function selectMode(mode) {
+            currentMode = mode;
+            document.getElementById('dashboard-screen').classList.add('hidden');
+            document.getElementById('registration-screen').classList.remove('hidden');
+
+            // Atur UI Registrasi
+            const p3Input = document.getElementById('input-p3');
+            const p4Input = document.getElementById('input-p4');
+            const regTitle = document.getElementById('reg-title');
+
+            if (mode === 2) {
+                p3Input.classList.add('hidden');
+                p4Input.classList.add('hidden');
+                regTitle.innerHTML = '<i class="fas fa-plane-departure mr-2"></i>Registrasi 2 Pemain';
+                activePlayers = [p1, p2];
+            } else {
+                p3Input.classList.remove('hidden');
+                p4Input.classList.remove('hidden');
+                regTitle.innerHTML = '<i class="fas fa-plane-departure mr-2"></i>Registrasi 4 Pemain';
+                activePlayers = [p1, p2, p3, p4];
+            }
+        }
+
+        // FUNGSI BARU: Kembali ke Dashboard tanpa reload halaman
+        function backToDashboard() {
+            document.getElementById('registration-screen').classList.add('hidden');
+            document.getElementById('dashboard-screen').classList.remove('hidden');
+
+            // Reset input form opsional agar bersih saat kembali (jika diinginkan)
+            // document.getElementById('school-name').value = '';
+            // activePlayers.forEach(p => document.getElementById(`${p.id}-name`).value = '');
+            // checkForm(); 
+        }
+        
+        function goBackFromTebakhuruf() {
+            const returnPage = sessionStorage.getItem('returnPage');
+            if (returnPage) {
+                sessionStorage.removeItem('returnPage');
+                window.location.href = returnPage;
+            } else {
+                window.location.href = 'rumahkelas1.html';
+            }
+        }
+
+        function checkForm() {
+            const schoolName = document.getElementById('school-name').value.trim();
+            // Cek hanya untuk player yang aktif
+            const allFilled = activePlayers.every(p => document.getElementById(`${p.id}-name`).value.trim() !== '');
+            const level = document.getElementById('game-level').value;
+            const btn = document.getElementById('start-btn');
+
+            if (schoolName && allFilled && level) {
+                btn.disabled = false;
+                btn.classList.remove('bg-white/30');
+                btn.classList.add('bg-green-500', 'hover:bg-green-600', 'border-green-400');
+            } else {
+                btn.disabled = true;
+                btn.classList.add('bg-white/30');
+                btn.classList.remove('bg-green-500', 'hover:bg-green-600', 'border-green-400');
+            }
+        }
+
+        function startGame() {
+            const schoolName = document.getElementById('school-name').value.trim();
+            selectedLevel = document.getElementById('game-level').value;
+
+            // Setup UI Game Arena berdasarkan Mode
+            setupGameUI(currentMode);
+
+            activePlayers.forEach(p => {
+                p.name = document.getElementById(`${p.id}-name`).value.trim();
+                p.school = schoolName;
+                document.getElementById(`${p.id}-display-name`).textContent = p.name;
+                document.getElementById(`${p.id}-label`).textContent = p.name.substring(0, 3);
+
+                createKeyboard(p.id);
+                setNewWord(p);
+            });
+
+            document.getElementById('registration-screen').classList.add('hidden');
+            document.getElementById('game-interface').classList.remove('hidden');
+
+            gameActive = true;
+            startTime = Date.now();
+            loop();
+        }
+
+        function setupGameUI(mode) {
+            const trackP3 = document.getElementById('track-p3');
+            const trackP4 = document.getElementById('track-p4');
+            const ctrlP3 = document.getElementById('ctrl-p3');
+            const ctrlP4 = document.getElementById('ctrl-p4');
+            const controlGrid = document.getElementById('control-grid');
+
+            // Reset Posisi Track P1 dan P2
+            const trackP1 = document.getElementById('track-p1');
+            const trackP2 = document.getElementById('track-p2');
+
+            if (mode === 2) {
+                // Sembunyikan P3 & P4
+                trackP3.classList.add('hidden-mode');
+                trackP4.classList.add('hidden-mode');
+                ctrlP3.classList.add('hidden-mode');
+                ctrlP4.classList.add('hidden-mode');
+
+                // Atur Posisi Pesawat P1 & P2 agar lebih lega (tengah)
+                trackP1.style.top = "25%";
+                trackP2.style.top = "65%";
+
+                // Atur Grid Kontrol jadi 2 kolom
+                controlGrid.classList.remove('md:grid-cols-4', 'grid-cols-4');
+                controlGrid.classList.add('md:grid-cols-2', 'grid-cols-2');
+
+            } else {
+                // Tampilkan Semua
+                trackP3.classList.remove('hidden-mode');
+                trackP4.classList.remove('hidden-mode');
+                ctrlP3.classList.remove('hidden-mode');
+                ctrlP4.classList.remove('hidden-mode');
+
+                // Posisi standar 4 pemain
+                trackP1.style.top = "5%";
+                trackP2.style.top = "28%";
+                trackP3.style.top = "53%";
+                trackP4.style.top = "78%";
+
+                // Grid Kontrol 4 kolom
+                controlGrid.classList.remove('md:grid-cols-2', 'grid-cols-4');
+                controlGrid.classList.add('md:grid-cols-4', 'grid-cols-2');
+            }
+        }
+
+        function loop() {
+            if (!gameActive) return;
+            const now = Date.now();
+            const elapsedRealSeconds = (now - startTime) / 1000;
+
+            activePlayers.forEach(p => updatePlayer(p, elapsedRealSeconds));
+
+            if (activePlayers.some(p => p.finished)) {
+                const winner = activePlayers.find(p => p.finished);
+                endGame(winner);
+            } else {
+                animationFrameId = requestAnimationFrame(loop);
+            }
+        }
+
+        function updatePlayer(player, elapsed) {
+            if (player.finished) return;
+            const effectiveTime = elapsed + player.bonusSeconds - player.penaltySeconds;
+            let currentDistance = effectiveTime * BASE_SPEED;
+            if (currentDistance < 0) currentDistance = 0;
+            if (currentDistance >= TOTAL_DISTANCE) {
+                currentDistance = TOTAL_DISTANCE;
+                player.finished = true;
+                player.finishTime = elapsed;
+            }
+            player.distance = currentDistance;
+            const visualPercent = (currentDistance / TOTAL_DISTANCE) * 92;
+            document.getElementById(`${player.id}-plane`).style.left = `${visualPercent}%`;
+        }
+
+        function getLevelConstraints() {
+            if (selectedLevel === 'mudah') return { minLen: 3, maxLen: 5, hideCount: 1 };
+            if (selectedLevel === 'sedang') return { minLen: 6, maxLen: 7, hideCount: 2 };
+            return { minLen: 6, maxLen: 8, hideCount: 3 };
+        }
+
+        function setNewWord(player) {
+            const constraints = getLevelConstraints();
+
+            let filteredWords = wordBankData.filter(word => {
+                const len = word.length;
+                const vowelCount = (word.match(/[AEOUI]/g) || []).length;
+                return len >= constraints.minLen && len <= constraints.maxLen && vowelCount >= constraints.hideCount;
+            });
+
+            if (filteredWords.length === 0) filteredWords = ["ERROR"];
+
+            let rawWord;
+            let attempts = 0;
+
+            do {
+                rawWord = filteredWords[Math.floor(Math.random() * filteredWords.length)];
+                attempts++;
+                const isUsed = activePlayers.some(p => p.id !== player.id && p.currentWord === rawWord);
+                if (!isUsed && rawWord !== player.currentWord) break;
+            } while (attempts < 50);
+
+            player.currentWord = rawWord;
+            player.wrongGuesses = 0;
+            renderLives(player);
+
+            const vowels = ['A', 'I', 'U', 'E', 'O'];
+            const vowelIndices = [];
+            for (let i = 0; i < rawWord.length; i++) {
+                if (vowels.includes(rawWord[i])) vowelIndices.push(i);
+            }
+
+            for (let i = vowelIndices.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [vowelIndices[i], vowelIndices[j]] = [vowelIndices[j], vowelIndices[i]];
+            }
+
+            player.missingIndices = vowelIndices.slice(0, constraints.hideCount).sort((a, b) => a - b);
+            renderWord(player);
+        }
+
+        function renderLives(player) {
+            const container = document.getElementById(`${player.id}-lives`);
+            const maxLives = 3;
+            const currentLives = maxLives - (player.wrongGuesses || 0);
+            
+            const heartColors = {
+                p1: { active: 'text-red-400', inactive: 'text-red-900/50' },
+                p2: { active: 'text-blue-400', inactive: 'text-blue-900/50' },
+                p3: { active: 'text-green-400', inactive: 'text-green-900/50' },
+                p4: { active: 'text-purple-400', inactive: 'text-purple-900/50' }
+            };
+            const colors = heartColors[player.id];
+
+            let html = '';
+            for (let i = 0; i < maxLives; i++) {
+                html += (i < currentLives)
+                    ? `<i class="fas fa-heart ${colors.active} text-[8px] heart-pop" style="filter: drop-shadow(0 0 4px currentColor);"></i>`
+                    : `<i class="fas fa-heart ${colors.inactive} text-[8px]"></i>`;
+            }
+            container.innerHTML = html;
+        }
+
+        function renderWord(player) {
+            const displayArr = player.currentWord.split('');
+            const currentTarget = player.missingIndices[0];
+
+            player.missingIndices.forEach(idx => {
+                displayArr[idx] = (idx === currentTarget)
+                    ? '<span class="active-blank">_</span>'
+                    : '<span class="inactive-blank">_</span>';
+            });
+
+            const box = document.getElementById(`${player.id}-word-box`);
+            box.innerHTML = displayArr.join(' ');
+
+            const colors = { 
+                p1: 'border-red-500/60 text-red-300 bg-red-900/50', 
+                p2: 'border-blue-500/60 text-blue-300 bg-blue-900/50', 
+                p3: 'border-green-500/60 text-green-300 bg-green-900/50', 
+                p4: 'border-purple-500/60 text-purple-300 bg-purple-900/50' 
+            };
+            box.className = `text-xs font-bold tracking-widest px-2 py-1 rounded border whitespace-nowrap mb-0.5 ${colors[player.id]}`;
+        }
+
+        function createKeyboard(playerId) {
+            const container = document.getElementById(`${playerId}-keyboard`);
+            const letters = "abcdefghijklmnopqrstuvwxyz";
+            container.innerHTML = '';
+            const btnColors = {
+                p1: { bg: 'rgba(231, 76, 60, 0.3)', border: 'rgba(231, 76, 60, 0.6)', hover: 'rgba(231, 76, 60, 0.5)' },
+                p2: { bg: 'rgba(52, 152, 219, 0.3)', border: 'rgba(52, 152, 219, 0.6)', hover: 'rgba(52, 152, 219, 0.5)' },
+                p3: { bg: 'rgba(39, 174, 96, 0.3)', border: 'rgba(39, 174, 96, 0.6)', hover: 'rgba(39, 174, 96, 0.5)' },
+                p4: { bg: 'rgba(155, 89, 182, 0.3)', border: 'rgba(155, 89, 182, 0.6)', hover: 'rgba(155, 89, 182, 0.5)' }
+            };
+            const colors = btnColors[playerId];
+            letters.split('').forEach(char => {
+                const btn = document.createElement('button');
+                btn.textContent = char;
+                btn.style.cssText = `background: ${colors.bg}; border: 2px solid ${colors.border}; border-radius: 8px; font-weight: 900; font-size: 14px; height: 32px; width: 100%; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.2); transition: all 0.2s; touch-manipulation; text-transform: lowercase;`;
+                btn.onmouseover = function() { this.style.background = colors.hover; this.style.transform = 'translateY(-2px)'; this.style.boxShadow = `0 5px 15px ${colors.border}`; };
+                btn.onmouseout = function() { this.style.background = colors.bg; this.style.transform = 'translateY(0)'; this.style.boxShadow = '0 2px 10px rgba(0,0,0,0.4)'; };
+                btn.onclick = () => handleInput(playerId, char.toUpperCase());
+                container.appendChild(btn);
+            });
+        }
+
+        function handleInput(playerId, char) {
+            const player = activePlayers.find(p => p.id === playerId);
+            if (player.finished || !gameActive) return;
+
+            const currentTargetIndex = player.missingIndices[0];
+            const correctChar = player.currentWord[currentTargetIndex];
+
+            if (char === correctChar) {
+                player.missingIndices.shift();
+                if (player.missingIndices.length === 0) {
+                    player.bonusSeconds += BONUS_TIME;
+                    document.getElementById(`${playerId}-feedback`).textContent = "+10s";
+                    document.getElementById(`${playerId}-feedback`).className = "h-2 text-[8px] font-bold text-green-600";
+                    setTimeout(() => {
+                        document.getElementById(`${playerId}-feedback`).textContent = "";
+                        setNewWord(player);
+                    }, 300);
+                } else {
+                    renderWord(player);
+                }
+            } else {
+                player.wrongGuesses = (player.wrongGuesses || 0) + 1;
+                renderLives(player);
+                const box = document.getElementById(`${playerId}-word-box`);
+                box.classList.remove('shake-anim'); void box.offsetWidth; box.classList.add('shake-anim');
+
+                if (player.wrongGuesses >= 3) {
+                    player.penaltySeconds += PENALTY_TIME;
+                    document.getElementById(`${playerId}-feedback`).textContent = "Gagal!";
+                    document.getElementById(`${playerId}-feedback`).className = "h-2 text-[8px] font-bold text-red-600";
+                    setTimeout(() => {
+                        box.classList.remove('shake-anim');
+                        document.getElementById(`${playerId}-feedback`).textContent = "";
+                        setNewWord(player);
+                    }, 500);
+                } else {
+                    document.getElementById(`${playerId}-feedback`).textContent = "Salah!";
+                    document.getElementById(`${playerId}-feedback`).className = "h-2 text-[8px] font-bold text-orange-500";
+                }
+            }
+        }
+
+        function endGame(winner) {
+            gameActive = false;
+            cancelAnimationFrame(animationFrameId);
+            document.getElementById('winner-screen').classList.remove('hidden');
+            document.getElementById('winner-name').textContent = winner.name;
+
+            const losers = activePlayers.filter(p => p.id !== winner.id);
+            sendDataToSheet(winner, losers);
+        }
+
+        function sendDataToSheet(winner, losers) {
+            const statusEl = document.getElementById('upload-status');
+            const timestamp = new Date().toISOString();
+
+            const dataPayload = [];
+
+            dataPayload.push({
+                timestamp: timestamp, name: winner.name, school: winner.school,
+                gameType: `Balap Kata ${currentMode}P`, level: selectedLevel.toUpperCase(),
+                status: "MENANG (Juara 1)", time: winner.finishTime.toFixed(2)
+            });
+
+            losers.forEach(l => {
+                dataPayload.push({
+                    timestamp: timestamp, name: l.name, school: l.school,
+                    gameType: `Balap Kata ${currentMode}P`, level: selectedLevel.toUpperCase(),
+                    status: "KALAH", time: "DNF"
+                });
+            });
+
+            fetch(APPS_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(dataPayload)
+            })
+                .then(() => {
+                    statusEl.textContent = "Data Tersimpan!";
+                    statusEl.classList.remove('text-orange-500');
+                    statusEl.classList.add('text-green-600');
+                })
+                .catch((error) => console.error(error));
+        }
+    </script>
+</body>
+
+</html>

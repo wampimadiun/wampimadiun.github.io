@@ -1,0 +1,2524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kuis Layang-Layang Kelas 4 — SiLebah EDU</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Lexend:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================================
+           DESIGN TOKENS & VARIABLES
+        ============================================================ */
+        :root {
+            /* Color Palette - Vibrant & Cheerful */
+            --sky-light: #c9f0ff;
+            --sky-mid: #7ecbf7;
+            --sky-deep: #4a90e2;
+            --p1-hue: 350; /* Pink-Red */
+            --p2-hue: 210; /* Blue */
+            --p3-hue: 130; /* Green */
+            --p4-hue: 45;  /* Yellow-Orange */
+            --p1-color: hsl(350, 85%, 60%);
+            --p2-color: hsl(210, 85%, 58%);
+            --p3-color: hsl(130, 60%, 48%);
+            --p4-color: hsl(45, 95%, 52%);
+            --p1-soft: hsl(350, 100%, 97%);
+            --p2-soft: hsl(210, 100%, 96%);
+            --p3-soft: hsl(130, 65%, 95%);
+            --p4-soft: hsl(45, 100%, 95%);
+            --p1-border: hsl(350, 80%, 80%);
+            --p2-border: hsl(210, 80%, 80%);
+            --p3-border: hsl(130, 60%, 75%);
+            --p4-border: hsl(45, 90%, 72%);
+            --correct: #10b981;
+            --wrong: #ef4444;
+            --neutral: #6b7280;
+            --surface: rgba(255,255,255,0.92);
+            --glass: rgba(255,255,255,0.55);
+            --blur: blur(18px);
+            --radius-sm: 10px;
+            --radius-md: 18px;
+            --radius-lg: 28px;
+            --radius-xl: 40px;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.10);
+            --shadow-md: 0 8px 28px rgba(0,0,0,0.14);
+            --shadow-lg: 0 20px 60px rgba(0,0,0,0.18);
+            --transition: 0.22s cubic-bezier(0.34,1.56,0.64,1);
+            --transition-fast: 0.14s ease;
+        }
+
+        /* ============================================================
+           RESET & BASE
+        ============================================================ */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body {
+            width: 100%; height: 100%;
+            overflow: hidden;
+            font-family: 'Nunito', 'Lexend', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 20%, #f093fb 40%, #4facfe 60%, #00f2fe 80%, #43e97b 100%);
+            background-size: 400% 400%;
+            animation: skyGrad 18s ease infinite;
+            color: #1e293b;
+            position: relative;
+        }
+
+        @keyframes skyGrad {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hidden { display: none !important; }
+
+        /* ============================================================
+           FLOATING PARTICLE BACKGROUND
+        ============================================================ */
+        #particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.18;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            from { transform: translateY(110vh) rotate(0deg); }
+            to   { transform: translateY(-20vh) rotate(360deg); }
+        }
+
+        /* Floating kites in background */
+        .bg-kite {
+            position: absolute;
+            font-size: 2.8rem;
+            opacity: 0.35;
+            pointer-events: none;
+            filter: drop-shadow(3px 6px 8px rgba(0,0,0,0.15));
+            animation: kiteFloat linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes kiteFloat {
+            0%   { transform: translate(-80px, 110vh) rotate(-5deg); }
+            50%  { transform: translate(40px, 50vh) rotate(8deg); }
+            100% { transform: translate(120vw, -60px) rotate(15deg); }
+        }
+
+        /* ============================================================
+           MAIN CONTAINER
+        ============================================================ */
+        #main-container {
+            position: relative;
+            width: 100%; height: 100%;
+            z-index: 10;
+        }
+
+        /* ============================================================
+            DASHBOARD SECTION — Player Count Selection
+        ============================================================ */
+        #dashboard-section {
+            position: absolute; inset: 0;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            gap: 32px;
+            background: linear-gradient(135deg, rgba(15,23,42,0.88) 0%, rgba(30,27,75,0.92) 50%, rgba(49,10,88,0.88) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 30;
+            padding: 20px;
+        }
+
+        .dashboard-hero {
+            text-align: center;
+            animation: slideDown 0.8s cubic-bezier(0.34,1.56,0.64,1) both;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-50px) scale(0.9); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .dashboard-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, rgba(251,191,36,0.2), rgba(245,158,11,0.15));
+            border: 1px solid rgba(251,191,36,0.4);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #fbbf24;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 16px;
+        }
+
+        .dashboard-kite-icon {
+            font-size: clamp(5rem, 12vw, 8rem);
+            display: block;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 12px 30px rgba(255,200,0,0.4)) drop-shadow(0 0 60px rgba(251,191,36,0.3));
+            animation: kiteFloat 3s ease-in-out infinite, kitePulse 2.5s ease-in-out infinite;
+        }
+
+        @keyframes kiteFloat {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+
+        @keyframes kitePulse {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-12px) rotate(3deg); }
+        }
+
+        .dashboard-title {
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 4px 30px rgba(0,0,0,0.5), 0 0 80px rgba(167,139,250,0.3);
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .dashboard-subtitle {
+            font-size: clamp(1rem, 2.2vw, 1.25rem);
+            color: rgba(255,255,255,0.7);
+            font-weight: 500;
+        }
+
+        .dashboard-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 24px;
+            padding: clamp(32px, 6vw, 50px) clamp(32px, 6vw, 56px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            width: 92%;
+            max-width: 560px;
+            animation: slideUp 0.85s cubic-bezier(0.34,1.56,0.64,1) 0.15s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .choose-label {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .mode-btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .mode-btn {
+            background: #ffffff;
+            border: 3px solid rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            padding: clamp(20px, 4vw, 28px) clamp(24px, 5vw, 36px);
+            min-width: clamp(130px, 26vw, 180px);
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        /* --- Restore Neon & Shimmer --- */
+        .shimmer {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(
+                to right,
+                transparent,
+                rgba(255, 255, 255, 0.8),
+                transparent
+            );
+            transform: skewX(-25deg);
+            pointer-events: none;
+        }
+
+        .mode-btn:hover .shimmer,
+        .dashboard-card:hover .shimmer {
+            animation: shimmer-swipe 1.5s infinite;
+        }
+
+        @keyframes shimmer-swipe {
+            0% { left: -100%; }
+            100% { left: 200%; }
+        }
+
+        .mode-btn:hover {
+            transform: translateY(-8px) scale(1.05);
+            border-color: #4285F4;
+            box-shadow: 0 0 25px rgba(66, 133, 244, 0.6), inset 0 0 10px rgba(66, 133, 244, 0.3);
+        }
+
+        .mode-btn::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(99,102,241,0.08), rgba(139,92,246,0.08));
+            opacity: 0;
+            transition: opacity 0.25s;
+        }
+
+        .mode-btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .mode-btn:hover::before { opacity: 1; }
+        .mode-btn:hover::after { left: 100%; }
+
+        .mode-btn:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(99,102,241,0.3), 0 8px 16px rgba(99,102,241,0.2);
+        }
+
+        .mode-btn:active { transform: translateY(-3px) scale(1.02); }
+
+        .mode-btn .mode-icon {
+            font-size: clamp(2.8rem, 6vw, 3.5rem);
+            line-height: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .mode-btn .mode-label {
+            font-size: clamp(1rem, 2.2vw, 1.2rem);
+            font-weight: 800;
+            color: #1e293b;
+            position: relative;
+            z-index: 1;
+        }
+
+        .mode-btn .mode-sub {
+            font-size: 0.75rem;
+            color: #64748b;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .badge-hot {
+            position: absolute;
+            top: -8px; right: -8px;
+            background: linear-gradient(135deg, #f97316, #ef4444);
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: 900;
+            padding: 4px 10px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(239,68,68,0.4);
+            animation: badgePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .btn-back-home {
+            margin-top: 24px;
+            background: rgba(255,255,255,0.08);
+            color: rgba(255,255,255,0.7);
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-family: inherit;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-back-home:hover {
+            background: rgba(255,255,255,0.15);
+            color: #fff;
+            transform: translateY(-2px);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .dashboard-watermark {
+            color: rgba(255,255,255,0.35);
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-align: center;
+            animation: slideUp 0.9s 0.4s both;
+            letter-spacing: 1px;
+        }
+
+        /* ============================================================
+            REGISTRATION SECTION
+        ============================================================ */
+        #registration-section {
+            position: absolute; inset: 0;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            gap: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(15,23,42,0.92) 0%, rgba(30,27,75,0.95) 50%, rgba(49,10,88,0.92) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 20;
+            overflow-y: auto;
+        }
+
+        .reg-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.95) 0%, rgba(248,250,252,0.92) 100%);
+            border-radius: 24px;
+            padding: clamp(22px, 4vw, 38px) clamp(24px, 5vw, 42px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.2) inset;
+            width: 95%;
+            max-width: 600px;
+            max-height: 92vh;
+            overflow-y: auto;
+            border: 1px solid rgba(255,255,255,0.6);
+            animation: zoomIn 0.6s cubic-bezier(0.34,1.56,0.64,1) both;
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to   { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .reg-header {
+            text-align: center;
+            margin-bottom: clamp(18px, 4vw, 28px);
+            padding-bottom: clamp(16px, 3vw, 22px);
+            border-bottom: 2px dashed rgba(99,102,241,0.15);
+        }
+
+        .reg-header-icon { 
+            font-size: 2.8rem; 
+            margin-bottom: 6px; 
+            display: inline-block;
+            animation: iconBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .reg-title {
+            font-size: clamp(1.3rem, 3vw, 1.6rem);
+            font-weight: 900;
+            color: #1e1b4b;
+            letter-spacing: -0.3px;
+        }
+
+        .reg-subtitle {
+            font-size: 0.8rem;
+            color: #64748b;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .form-section-label {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #6366f1;
+            margin: 14px 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-section-label::before {
+            content: '';
+            width: 4px;
+            height: 14px;
+            background: linear-gradient(180deg, #6366f1, #8b5cf6);
+            border-radius: 2px;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .form-group { flex: 1; }
+
+        .form-group label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #475569;
+            margin-bottom: 6px;
+            letter-spacing: 0.3px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            font-family: inherit;
+            color: #1e293b;
+            background: #fff;
+            transition: all 0.25s ease;
+            outline: none;
+        }
+
+        .form-group input::placeholder {
+            color: #94a3b8;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #6366f1;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(99,102,241,0.15), 0 4px 12px rgba(99,102,241,0.1);
+        }
+
+        .form-group select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2364748b' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 36px;
+        }
+
+        .divider-players {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 18px 0 12px;
+        }
+
+        .divider-players::before,
+        .divider-players::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(99,102,241,0.3), transparent);
+        }
+
+        .divider-label {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #6366f1;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            white-space: nowrap;
+        }
+
+        .players-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .player-field-wrap {
+            position: relative;
+        }
+
+        .player-color-dot {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .player-field-wrap input {
+            padding-left: 30px !important;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn-primary {
+            flex: 2;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: #fff;
+            border: none;
+            padding: clamp(12px,2.5vw,16px);
+            border-radius: 50px;
+            font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+            font-weight: 800;
+            cursor: pointer;
+            font-family: inherit;
+            box-shadow: 0 8px 24px rgba(99,102,241,0.4);
+            transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:not(:disabled):hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 14px 32px rgba(99,102,241,0.5);
+        }
+
+        .btn-primary:not(:disabled):hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            flex: 1;
+            background: #f1f5f9;
+            color: #475569;
+            border: 2px solid #e2e8f0;
+            padding: clamp(9px,1.8vw,12px);
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+            transform: translateY(-2px);
+        }
+
+        .watermark {
+            text-align: center;
+            font-size: 0.72rem;
+            color: rgba(255,255,255,0.55);
+            font-weight: 700;
+        }
+
+        /* ============================================================
+            GAMEPLAY SECTION
+        ============================================================ */
+        #gameplay-section {
+            position: absolute; inset: 0;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(180deg, rgba(15,23,42,0.95) 0%, rgba(30,27,75,0.98) 100%);
+        }
+
+        /* Header bar */
+        #game-header {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 16px;
+            background: linear-gradient(90deg, rgba(15,23,42,0.9) 0%, rgba(49,10,88,0.85) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(167,139,250,0.2);
+            z-index: 5;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .game-header-title {
+            font-size: clamp(0.75rem, 2vw, 1rem);
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .game-header-title::before {
+            content: '🪁';
+            font-size: 1.2em;
+        }
+
+        .game-header-sub {
+            font-size: 0.65rem;
+            color: rgba(255,255,255,0.6);
+            font-weight: 600;
+        }
+
+        .game-progress-bar-wrap {
+            flex: 1;
+            max-width: 240px;
+            margin: 0 20px;
+        }
+
+        .game-progress-bar-track {
+            height: 6px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .game-progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6, #a78bfa);
+            border-radius: 10px;
+            transition: width 0.5s cubic-bezier(0.34,1.56,0.64,1);
+            box-shadow: 0 0 10px rgba(139,92,246,0.5);
+        }
+
+        #canvas-container {
+            flex: 0 0 68%;
+            position: relative;
+            width: 100%;
+            background: linear-gradient(180deg, rgba(15,23,42,0.3) 0%, rgba(30,27,75,0.5) 100%);
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        #controls-container {
+            flex: 1 1 auto;
+            display: flex;
+            background: linear-gradient(180deg, rgba(248,250,252,0.98) 0%, rgba(241,245,249,0.95) 100%);
+            width: 100%;
+            border-top: 2px solid rgba(99,102,241,0.15);
+            min-height: 150px;
+            max-height: 38%;
+            overflow: hidden;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+        }
+
+        /* ============================================================
+            PLAYER PANELS
+        ============================================================ */
+        .player-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: clamp(6px, 1.5vw, 12px) clamp(6px, 1.5vw, 12px) clamp(60px, 10vw, 90px);
+            border-right: 1px solid rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .player-panel:last-child { border-right: none; }
+        .player-panel.hidden { display: none; }
+
+        #p1-panel { background: linear-gradient(180deg, var(--p1-soft) 0%, rgba(252, 231, 243, 0.8) 100%); }
+        #p2-panel { background: linear-gradient(180deg, var(--p2-soft) 0%, rgba(219, 234, 254, 0.8) 100%); }
+        #p3-panel { background: linear-gradient(180deg, var(--p3-soft) 0%, rgba(220, 252, 231, 0.8) 100%); }
+        #p4-panel { background: linear-gradient(180deg, var(--p4-soft) 0%, rgba(254, 249, 195, 0.8) 100%); }
+
+        /* Player info bar */
+        .player-info-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding: 6px 10px;
+            border-radius: 12px;
+            margin-bottom: 6px;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.9);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .p-name-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .p-avatar {
+            width: clamp(22px, 4vw, 30px);
+            height: clamp(22px, 4vw, 30px);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(0.65rem, 1.6vw, 0.85rem);
+            font-weight: 900;
+            color: #fff;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        #p1-panel .p-avatar { background: linear-gradient(135deg, var(--p1-color), hsl(350, 85%, 50%)); }
+        #p2-panel .p-avatar { background: linear-gradient(135deg, var(--p2-color), hsl(210, 85%, 48%)); }
+        #p3-panel .p-avatar { background: linear-gradient(135deg, var(--p3-color), hsl(130, 60%, 38%)); }
+        #p4-panel .p-avatar { background: linear-gradient(135deg, var(--p4-color), hsl(45, 95%, 42%)); }
+
+        .p-identity {
+            font-weight: 800;
+            font-size: clamp(0.68rem, 1.9vw, 0.88rem);
+            color: #1e293b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .stats-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .stat-score {
+            font-size: clamp(0.6rem, 1.6vw, 0.78rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-timer {
+            font-weight: 800;
+            font-size: clamp(0.6rem, 1.6vw, 0.78rem);
+            color: #f97316;
+            background: rgba(249,115,22,0.1);
+            padding: 3px 8px;
+            border-radius: 8px;
+            min-width: 24px;
+            text-align: center;
+            border: 1px solid rgba(249,115,22,0.2);
+            transition: 0.2s;
+        }
+
+        .stat-timer.warning {
+            color: #dc2626;
+            background: rgba(220,38,38,0.1);
+            border-color: rgba(220,38,38,0.3);
+            animation: timerBlink 0.7s infinite;
+        }
+
+        @keyframes timerBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        /* Question box */
+        .question-box {
+            background: linear-gradient(135deg, #fff 0%, #f8fafc 100%);
+            border-radius: 12px;
+            padding: clamp(6px, 1.5vw, 10px);
+            margin-bottom: 6px;
+            min-height: clamp(44px, 8vh, 58px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            font-weight: 700;
+            color: #1e293b;
+            font-size: clamp(0.62rem, 1.7vw, 0.82rem);
+            border: 1.5px solid rgba(99,102,241,0.12);
+            line-height: 1.4;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04), inset 0 1px 0 rgba(255,255,255,0.8);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .topic-label {
+            display: inline-block;
+            font-size: clamp(0.48rem, 1.2vw, 0.6rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #6366f1;
+            margin-bottom: 3px;
+        }
+
+        /* Options */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: clamp(3px, 0.8vw, 5px);
+            margin-bottom: 40px;
+        }
+
+        .option-btn {
+            background: linear-gradient(135deg, #fff 0%, #f8fafc 100%);
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            padding: clamp(4px, 1vw, 7px) clamp(6px, 1.5vw, 10px);
+            font-size: clamp(0.6rem, 1.6vw, 0.78rem);
+            font-weight: 700;
+            color: #334155;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-height: clamp(26px, 5vh, 36px);
+            word-wrap: break-word;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+
+        .option-btn::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(99,102,241,0.06), rgba(139,92,246,0.06));
+            opacity: 0;
+            transition: 0.2s;
+        }
+
+        .option-btn:not(:disabled):hover {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%);
+            border-color: #818cf8;
+            transform: translateX(3px);
+            box-shadow: 0 4px 12px rgba(99,102,241,0.2);
+        }
+
+        .option-btn:not(:disabled):hover::before { opacity: 1; }
+
+        .option-btn:active { transform: scale(0.98); }
+
+        .option-letter {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: clamp(16px, 2.8vw, 20px);
+            height: clamp(16px, 2.8vw, 20px);
+            border-radius: 6px;
+            background: #e2e8f0;
+            color: #475569;
+            font-size: clamp(0.52rem, 1.25vw, 0.68rem);
+            font-weight: 900;
+            flex-shrink: 0;
+            transition: 0.15s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .option-btn:hover .option-letter {
+            background: linear-gradient(135deg, #6366f1, #818cf8);
+            color: #fff;
+            box-shadow: 0 2px 6px rgba(99,102,241,0.3);
+        }
+
+        .option-btn.correct {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            border-color: #10b981;
+            color: #065f46;
+            animation: correctPop 0.4s cubic-bezier(0.34,1.56,0.64,1);
+            box-shadow: 0 4px 12px rgba(16,185,129,0.25);
+        }
+
+        .option-btn.correct .option-letter {
+            background: linear-gradient(135deg, #10b981, #34d399);
+            color: #fff;
+            box-shadow: 0 2px 6px rgba(16,185,129,0.3);
+        }
+
+        .option-btn.wrong {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border-color: #ef4444;
+            color: #7f1d1d;
+            animation: wrongShake 0.4s ease;
+            box-shadow: 0 4px 12px rgba(239,68,68,0.25);
+        }
+
+        .option-btn.wrong .option-letter {
+            background: linear-gradient(135deg, #ef4444, #f87171);
+            color: #fff;
+            box-shadow: 0 2px 6px rgba(239,68,68,0.3);
+        }
+
+        @keyframes correctPop {
+            0%   { transform: scale(0.95); }
+            60%  { transform: scale(1.06); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes wrongShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-5px); }
+            40% { transform: translateX(5px); }
+            60% { transform: translateX(-4px); }
+            80% { transform: translateX(3px); }
+        }
+
+        /* Panel finished state */
+        .player-panel.finished .question-box {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            border-color: #10b981;
+            color: #065f46;
+            font-weight: 900;
+            font-size: clamp(0.8rem, 2vw, 1rem);
+            text-align: center;
+        }
+
+        /* ============================================================
+           RESULT SECTION
+        ============================================================ */
+        #result-section {
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(15,23,42,0.97), rgba(49,10,88,0.95));
+            backdrop-filter: blur(20px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 50;
+            padding: 24px;
+            overflow-y: auto;
+        }
+
+        .result-trophy {
+            font-size: clamp(4rem, 10vw, 6rem);
+            animation: trophyBounce 1s cubic-bezier(0.34,1.56,0.64,1) both;
+            filter: drop-shadow(0 8px 20px rgba(255,200,0,0.6));
+        }
+
+        @keyframes trophyBounce {
+            0%   { transform: scale(0) rotate(-20deg); opacity: 0; }
+            80%  { transform: scale(1.1) rotate(5deg); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .result-title {
+            font-size: clamp(1.6rem, 4vw, 2.6rem);
+            font-weight: 900;
+            color: #fff;
+            text-align: center;
+            margin: 12px 0 4px;
+            text-shadow: 0 3px 20px rgba(0,0,0,0.5);
+            animation: fadeInUp 0.6s 0.2s both;
+        }
+
+        .result-winner {
+            font-size: clamp(1rem, 3vw, 1.4rem);
+            font-weight: 800;
+            color: #fcd34d;
+            text-align: center;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.6s 0.35s both;
+            text-shadow: 0 2px 10px rgba(252,211,77,0.3);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .score-board {
+            background: linear-gradient(145deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 100%);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 20px;
+            padding: clamp(20px, 4vw, 32px) clamp(24px, 5vw, 42px);
+            margin-bottom: 28px;
+            width: 100%;
+            max-width: 460px;
+            animation: fadeInUp 0.6s 0.5s both;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .score-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            font-size: clamp(0.88rem, 2vw, 1.05rem);
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .score-item:last-child { border-bottom: none; }
+
+        .score-rank {
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 900;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .score-rank-1 { 
+            background: linear-gradient(135deg, #fcd34d, #f59e0b); 
+            color: #78350f;
+            transform: scale(1.1);
+        }
+        .score-rank-2 { 
+            background: linear-gradient(135deg, #d1d5db, #9ca3af); 
+            color: #1f2937;
+        }
+        .score-rank-3 { 
+            background: linear-gradient(135deg, #d97706, #b45309); 
+            color: #fff;
+        }
+        .score-rank-4 { 
+            background: rgba(255,255,255,0.15); 
+            color: #fff;
+        }
+
+        .score-name { flex: 1; }
+        .score-pts {
+            background: linear-gradient(135deg, rgba(167,139,250,0.3), rgba(139,92,246,0.2));
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 900;
+            border: 1px solid rgba(167,139,250,0.3);
+        }
+
+        .btn-play-again {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: #fff;
+            border: none;
+            padding: 16px 48px;
+            border-radius: 50px;
+            font-size: clamp(1rem, 2.2vw, 1.15rem);
+            font-weight: 800;
+            cursor: pointer;
+            font-family: inherit;
+            box-shadow: 0 8px 28px rgba(99,102,241,0.45);
+            transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+            animation: fadeInUp 0.6s 0.7s both;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-play-again::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-play-again:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 16px 36px rgba(99,102,241,0.55);
+        }
+
+        .btn-play-again:hover::before {
+            left: 100%;
+        }
+
+        /* ============================================================
+           SCOREBOARD STARS (animated celebration)
+        ============================================================ */
+        .celebration-star {
+            position: fixed;
+            font-size: 1.5rem;
+            pointer-events: none;
+            z-index: 100;
+            animation: starFall 1.8s ease forwards;
+        }
+
+        @keyframes starFall {
+            0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(120vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* ============================================================
+           RESPONSIVE
+        ============================================================ */
+        @media (max-width: 480px) {
+            .players-grid { grid-template-columns: 1fr; }
+            .mode-btn-container { gap: 10px; }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            #canvas-container { flex: 0 0 68%; }
+            .option-btn { font-size: 0.82rem; min-height: 32px; }
+            .question-box { font-size: 0.85rem; }
+        }
+
+        @media (min-width: 1025px) {
+            #canvas-container { flex: 0 0 68%; }
+            .option-btn { font-size: 0.88rem; min-height: 34px; padding: 6px 10px; }
+            .question-box { font-size: 0.9rem; min-height: 55px; }
+        }
+
+        @media (min-width: 2560px) {
+            #canvas-container { flex: 0 0 70%; }
+            .option-btn { font-size: 1.05rem; min-height: 44px; border-radius: 12px; }
+            .question-box { font-size: 1.1rem; min-height: 70px; }
+            .p-identity { font-size: 1rem; }
+            .stat-score, .stat-timer { font-size: 0.9rem; }
+            .dashboard-card { max-width: 700px; }
+            .dashboard-title { font-size: 3.5rem; }
+            .mode-btn { min-width: 200px; }
+        }
+
+        @media (orientation: landscape) and (max-height: 500px) {
+            #canvas-container { flex: 0 0 60%; }
+            #controls-container { min-height: 130px; }
+            .option-btn { min-height: 22px; padding: 2px 6px; }
+            .question-box { min-height: 36px; }
+        }
+
+        /* Scrollbar style */
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(99,102,241,0.3); border-radius: 10px; }
+    </style>
+<script src="loading-overlay.js"></script>
+</head>
+<body>
+
+<!-- ================================================================
+     ANIMATED PARTICLES
+================================================================ -->
+<div id="particles">
+    <!-- Kites floating in background -->
+    <div class="bg-kite" style="left:5%; animation-duration:28s; animation-delay:0s; font-size:3rem;">🪁</div>
+    <div class="bg-kite" style="left:30%; animation-duration:22s; animation-delay:-8s; font-size:2rem; color:#fcd34d;">🪁</div>
+    <div class="bg-kite" style="left:60%; animation-duration:32s; animation-delay:-14s; font-size:2.5rem; color:#60a5fa;">🪁</div>
+    <div class="bg-kite" style="left:80%; animation-duration:25s; animation-delay:-4s; font-size:1.8rem; color:#4ade80;">🪁</div>
+</div>
+
+<div id="main-container">
+
+    <!-- ============================================================
+         1. DASHBOARD — Mode Selection
+    ============================================================ -->
+    <div id="dashboard-section">
+        <div class="dashboard-hero">
+            <div class="dashboard-badge">
+                <span>🎯</span>
+                <span>Kuis Interaktif</span>
+            </div>
+            <span class="dashboard-kite-icon">🪁</span>
+            <h1 class="dashboard-title">Kuis Layang-Layang</h1>
+            <p class="dashboard-subtitle">Kelas 4 · SiLebah EDU</p>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="shimmer"></div>
+            <p class="choose-label">Pilih Jumlah Pemain</p>
+            <div class="mode-btn-container">
+                <button class="mode-btn" onclick="goToRegistration(2)">
+                    <div class="shimmer"></div>
+                    <span class="mode-icon">👥</span>
+                    <span class="mode-label">2 Pemain</span>
+                    <span class="mode-sub">Head-to-Head</span>
+                </button>
+                <button class="mode-btn" onclick="goToRegistration(4)">
+                    <div class="shimmer"></div>
+                    <span class="badge-hot">BEST</span>
+                    <span class="mode-icon">👥👥</span>
+                    <span class="mode-label">4 Pemain</span>
+                    <span class="mode-sub">Battle Royale</span>
+                </button>
+            </div>
+
+            <button class="btn-back-home" onclick="goBackFromLayang()">
+                ← Kembali ke Beranda
+            </button>
+        </div>
+
+        <div class="dashboard-watermark">
+            🏫 Media Pembelajaran IFP · Created By Fudak Winduko
+        </div>
+    </div>
+
+    <!-- ============================================================
+         2. REGISTRATION — Player Names & Subject
+    ============================================================ -->
+    <div id="registration-section" class="hidden">
+        <div class="reg-card">
+            <div class="reg-header">
+                <div class="reg-header-icon">📝</div>
+                <h2 class="reg-title" id="reg-title">Identitas Pemain</h2>
+                <p class="reg-subtitle">Lengkapi data di bawah sebelum mulai bermain</p>
+            </div>
+
+            <form id="player-form" onsubmit="return false;">
+                <!-- Row 1: Subject & Chapter -->
+                <p class="form-section-label">📚 Materi</p>
+                <div class="input-row">
+                    <div class="form-group">
+                        <label>Mata Pelajaran</label>
+                        <select id="subject-select">
+                            <option value="IPAS">IPAS</option>
+                            <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+                            <option value="Pendidikan Pancasila">PPKn</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Pilih Bab</label>
+                        <select id="chapter-select"></select>
+                    </div>
+                </div>
+
+                <!-- Row 2: School & City -->
+                <p class="form-section-label" style="margin-top:10px;">🏫 Sekolah</p>
+                <div class="input-row">
+                    <div class="form-group">
+                        <label>Asal Sekolah</label>
+                        <input type="text" id="school-input" placeholder="Nama Sekolah" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Kota / Kabupaten</label>
+                        <input type="text" id="city-input" placeholder="Nama Kota" required>
+                    </div>
+                </div>
+
+                <!-- Player names -->
+                <div class="divider-players">
+                    <span class="divider-label">🎮 Nama Pemain</span>
+                </div>
+
+                <div class="players-grid" id="players-inputs"></div>
+
+                <div class="btn-row">
+                    <button type="button" class="btn-secondary" onclick="goToDashboard()">← Kembali</button>
+                    <button type="submit" id="btn-start" class="btn-primary" disabled>
+                        🪁 MULAI TERBANG!
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="watermark">
+            🏫 Media Pembelajaran IFP · Created By Fudak Winduko
+        </div>
+    </div>
+
+    <!-- ============================================================
+         3. GAMEPLAY — Canvas + Controls
+    ============================================================ -->
+    <div id="gameplay-section" class="hidden">
+        <!-- Top game info bar -->
+        <div id="game-header">
+            <div>
+                <div class="game-header-title" id="gh-title">Kuis Layang-Layang</div>
+                <div class="game-header-sub" id="gh-sub">Sedang berlangsung…</div>
+            </div>
+            <div class="game-progress-bar-wrap">
+                <div class="game-progress-bar-track">
+                    <div class="game-progress-bar-fill" id="prog-bar"></div>
+                </div>
+            </div>
+            <div class="game-header-sub" id="gh-q-count">1/15</div>
+        </div>
+
+        <!-- Canvas -->
+        <div id="canvas-container">
+            <canvas id="gameCanvas"></canvas>
+        </div>
+
+        <!-- Player panels -->
+        <div id="controls-container">
+            <!-- P1 Panel -->
+            <div id="p1-panel" class="player-panel hidden">
+                <div class="player-info-bar">
+                    <div class="p-name-row">
+                        <div class="p-avatar">P1</div>
+                        <div class="p-identity" id="p1-display-name">Pemain 1</div>
+                    </div>
+                    <div class="stats-row">
+                        <span class="stat-score">⭐ <span id="p1-score-val">0</span>/15</span>
+                        <span class="stat-timer" id="p1-timer">60</span>
+                    </div>
+                </div>
+                <div class="question-box" id="p1-question">Memuat soal…</div>
+                <div class="options-grid" id="p1-options"></div>
+            </div>
+
+            <!-- P2 Panel -->
+            <div id="p2-panel" class="player-panel hidden">
+                <div class="player-info-bar">
+                    <div class="p-name-row">
+                        <div class="p-avatar">P2</div>
+                        <div class="p-identity" id="p2-display-name">Pemain 2</div>
+                    </div>
+                    <div class="stats-row">
+                        <span class="stat-score">⭐ <span id="p2-score-val">0</span>/15</span>
+                        <span class="stat-timer" id="p2-timer">60</span>
+                    </div>
+                </div>
+                <div class="question-box" id="p2-question">Memuat soal…</div>
+                <div class="options-grid" id="p2-options"></div>
+            </div>
+
+            <!-- P3 Panel -->
+            <div id="p3-panel" class="player-panel hidden">
+                <div class="player-info-bar">
+                    <div class="p-name-row">
+                        <div class="p-avatar">P3</div>
+                        <div class="p-identity" id="p3-display-name">Pemain 3</div>
+                    </div>
+                    <div class="stats-row">
+                        <span class="stat-score">⭐ <span id="p3-score-val">0</span>/15</span>
+                        <span class="stat-timer" id="p3-timer">60</span>
+                    </div>
+                </div>
+                <div class="question-box" id="p3-question">Memuat soal…</div>
+                <div class="options-grid" id="p3-options"></div>
+            </div>
+
+            <!-- P4 Panel -->
+            <div id="p4-panel" class="player-panel hidden">
+                <div class="player-info-bar">
+                    <div class="p-name-row">
+                        <div class="p-avatar">P4</div>
+                        <div class="p-identity" id="p4-display-name">Pemain 4</div>
+                    </div>
+                    <div class="stats-row">
+                        <span class="stat-score">⭐ <span id="p4-score-val">0</span>/15</span>
+                        <span class="stat-timer" id="p4-timer">60</span>
+                    </div>
+                </div>
+                <div class="question-box" id="p4-question">Memuat soal…</div>
+                <div class="options-grid" id="p4-options"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         4. RESULT SECTION
+    ============================================================ -->
+    <div id="result-section" class="hidden">
+        <div class="result-trophy">🏆</div>
+        <h1 class="result-title">Permainan Selesai!</h1>
+        <div class="result-winner" id="winner-display"></div>
+
+        <div class="score-board" id="final-scores"></div>
+
+        <button class="btn-play-again" onclick="location.reload()">
+            🔄 Main Lagi
+        </button>
+    </div>
+
+</div><!-- #main-container -->
+
+<script>
+    // ============================================================
+    // CONFIGURATION
+    // ============================================================
+    const CONFIG = {
+        appScriptUrl: "https://script.google.com/macros/s/AKfycbyiqJypYxaMyuHSgwvq9CoNP9V_hPCS-1_M5OZayPXMJtFdsgs-KpdrHgdH9vZSjGNz/exec",
+        timePerQuestion: 60,
+        totalQuestionsGame: 15
+    };
+
+    // ============================================================
+    // DATABASE SOAL LENGKAP
+    // ============================================================
+    const GAME_DATA = {
+        "IPAS": {
+            "Bab 1: Mengubah Bentuk Energi": [
+                { q: "Apa itu energi?", options: ["Benda padat","Kemampuan untuk melakukan kerja","Warna","Suara"], ans: 1 },
+                { q: "Contoh energi panas adalah...", options: ["Suara radio","Sinar matahari","Gerakan kipas","Cahaya lampu"], ans: 1 },
+                { q: "Energi bunyi dihasilkan oleh...", options: ["Batu","Alat musik","Air mengalir","Angin"], ans: 1 },
+                { q: "Bentuk energi yang menyebabkan benda bergerak disebut energi...", options: ["Panas","Cahaya","Gerak","Bunyi"], ans: 2 },
+                { q: "Lampu menyala karena ada energi...", options: ["Gerak","Bunyi","Listrik","Panas"], ans: 2 },
+                { q: "Apa yang terjadi jika kita menggosokkan kedua telapak tangan?", options: ["Menjadi dingin","Menghasilkan bunyi","Menjadi panas","Bergetar"], ans: 2 },
+                { q: "Energi cahaya berasal dari...", options: ["Batu","Matahari","Air","Tanah"], ans: 1 },
+                { q: "Kipas angin mengubah energi listrik menjadi energi...", options: ["Panas","Cahaya","Gerak","Bunyi"], ans: 2 },
+                { q: "Saat makan, tubuh kita mendapatkan energi...", options: ["Cahaya","Kimia","Listrik","Gerak"], ans: 1 },
+                { q: "Energi yang dapat dirasakan oleh telinga adalah energi...", options: ["Cahaya","Panas","Bunyi","Gerak"], ans: 2 },
+                { q: "Apa fungsi baterai pada jam dinding?", options: ["Membuat jam berbunyi","Menghasilkan cahaya","Menghasilkan energi listrik","Membuat jam bergerak"], ans: 2 },
+                { q: "Contoh pemanfaatan energi angin adalah...", options: ["Menyalakan lampu","Memutar kincir angin","Memanaskan air","Membuat suara"], ans: 1 },
+                { q: "Energi apa yang digunakan saat kita berbicara?", options: ["Cahaya","Bunyi","Gerak","Panas"], ans: 1 },
+                { q: "Sebuah senter mengubah energi kimia dari baterai menjadi energi...", options: ["Panas dan bunyi","Cahaya dan panas","Gerak dan bunyi","Listrik dan gerak"], ans: 1 },
+                { q: "Sumber energi terbesar di bumi adalah...", options: ["Bulan","Bintang","Matahari","Api"], ans: 2 }
+            ],
+            "Bab 2: Gaya di Sekitar Kita": [
+                { q: "Apa yang dimaksud dengan gaya?", options: ["Bentuk benda","Tarikan atau dorongan","Warna benda","Ukuran benda"], ans: 1 },
+                { q: "Gaya dapat mengubah... benda.", options: ["Rasa","Bau","Bentuk","Jumlah"], ans: 2 },
+                { q: "Contoh gaya dorongan adalah...", options: ["Menarik tali","Mendorong meja","Mengangkat beban","Memetik gitar"], ans: 1 },
+                { q: "Gaya gravitasi menyebabkan benda...", options: ["Melayang","Terbang ke atas","Jatuh ke bawah","Berputar"], ans: 2 },
+                { q: "Ketika kita bermain ketapel, gaya yang digunakan adalah gaya...", options: ["Gesek","Otot","Pegas","Magnet"], ans: 2 },
+                { q: "Apa yang terjadi jika kita melempar bola ke atas?", options: ["Tetap di atas","Jatuh ke bawah","Menghilang","Berputar-putar"], ans: 1 },
+                { q: "Gaya yang terjadi akibat gesekan dua permukaan benda disebut gaya...", options: ["Dorong","Tarik","Gesek","Berat"], ans: 2 },
+                { q: "Contoh gaya tarik adalah...", options: ["Menendang bola","Menarik gerobak","Mendorong pintu","Membuka keran"], ans: 1 },
+                { q: "Apa yang mempengaruhi besar kecilnya gaya gesek?", options: ["Warna benda","Permukaan benda","Bau benda","Ukuran benda"], ans: 1 },
+                { q: "Gaya yang digunakan saat kita menulis adalah gaya...", options: ["Gravitasi","Gesek","Otot","Pegas"], ans: 2 },
+                { q: "Benda apa yang dapat ditarik oleh magnet?", options: ["Kayu","Kaca","Besi","Kain"], ans: 2 },
+                { q: "Apa yang terjadi jika kita memberikan gaya pada benda diam?", options: ["Benda tetap diam","Benda bergerak","Benda berubah warna","Benda menghilang"], ans: 1 },
+                { q: "Gaya yang membuat perahu dapat berlayar di air adalah gaya...", options: ["Gravitasi","Gesek air","Angin","Otot"], ans: 2 },
+                { q: "Ketika kita mengerem sepeda, gaya apa yang bekerja?", options: ["Gaya dorong","Gaya tarik","Gaya gesek","Gaya pegas"], ans: 2 },
+                { q: "Apa yang dimaksud dengan resultan gaya?", options: ["Gaya terbesar","Gaya terkecil","Gabungan beberapa gaya","Gaya yang tidak terlihat"], ans: 2 }
+            ],
+            "Bab 3: Di Sini Tempat Tinggalku!": [
+                { q: "Apa nama tempat tinggal kita di bumi?", options: ["Bulan","Mars","Planet","Rumah"], ans: 3 },
+                { q: "Bagian bumi yang sebagian besar ditutupi air adalah...", options: ["Daratan","Pegunungan","Laut","Gurun"], ans: 2 },
+                { q: "Peta adalah gambaran permukaan bumi pada bidang...", options: ["Datar","Miring","Bulat","Berombak"], ans: 0 },
+                { q: "Simbol gunung pada peta biasanya berbentuk...", options: ["Garis","Titik","Segitiga","Lingkaran"], ans: 2 },
+                { q: "Arah mata angin utama adalah...", options: ["Utara, Timur, Selatan, Barat","Atas, Bawah, Kiri, Kanan","Depan, Belakang, Samping","Besar, Kecil, Tinggi, Rendah"], ans: 0 },
+                { q: "Apa fungsi dari kompas?", options: ["Mengukur suhu","Menunjukkan arah","Mengukur kecepatan","Mengukur berat"], ans: 1 },
+                { q: "Pulau terbesar di Indonesia adalah...", options: ["Jawa","Sumatra","Kalimantan","Sulawesi"], ans: 2 },
+                { q: "Bencana alam yang disebabkan oleh pergeseran lempeng bumi adalah...", options: ["Banjir","Tanah longsor","Gempa bumi","Kekeringan"], ans: 2 },
+                { q: "Apa yang kamu lakukan jika terjadi banjir?", options: ["Bermain air","Mencari tempat aman","Tetap di rumah","Berteriak"], ans: 1 },
+                { q: "Hutan yang dilindungi oleh pemerintah disebut hutan...", options: ["Gundul","Bakau","Lindung","Rimba"], ans: 2 },
+                { q: "Sumber daya alam yang tidak dapat diperbarui adalah...", options: ["Air","Minyak bumi","Udara","Tumbuhan"], ans: 1 },
+                { q: "Apa manfaat dari menanam pohon?", options: ["Membuat udara kotor","Menyebabkan banjir","Menjaga kesuburan tanah dan udara bersih","Membuat gersang"], ans: 2 },
+                { q: "Profesi apa yang bertugas menjaga kelestarian hutan?", options: ["Nelayan","Petani","Polisi hutan","Dokter"], ans: 2 },
+                { q: "Apa yang dimaksud dengan cuaca?", options: ["Keadaan udara setiap hari","Keadaan udara setiap tahun","Keadaan air","Keadaan tanah"], ans: 0 },
+                { q: "Contoh kegiatan yang merusak lingkungan adalah...", options: ["Menanam pohon","Membuang sampah pada tempatnya","Pembakaran hutan","Hemat energi"], ans: 2 }
+            ],
+            "Bab 4: Iklim dan Perubahannya": [
+                { q: "Apa itu iklim?", options: ["Keadaan udara setiap hari","Keadaan udara dalam waktu lama dan luas","Keadaan air","Keadaan tanah"], ans: 1 },
+                { q: "Indonesia memiliki dua musim, yaitu musim...", options: ["Panas dan dingin","Semi dan gugur","Hujan dan kemarau","Salju dan panas"], ans: 2 },
+                { q: "Pakaian yang cocok saat musim hujan adalah...", options: ["Tipis","Tebal","Pendek","Renang"], ans: 1 },
+                { q: "Apa penyebab terjadinya perubahan iklim global?", options: ["Letusan gunung berapi","Penebangan pohon","Peningkatan gas rumah kaca","Gempa bumi"], ans: 2 },
+                { q: "Contoh kegiatan yang menyebabkan pemanasan global adalah...", options: ["Menanam pohon","Menggunakan listrik berlebihan","Bersepeda","Hemat air"], ans: 1 },
+                { q: "Gas apa yang menyebabkan efek rumah kaca?", options: ["Oksigen","Nitrogen","Karbon dioksida","Hidrogen"], ans: 2 },
+                { q: "Apa dampak dari mencairnya es di kutub?", options: ["Permukaan laut turun","Suhu bumi dingin","Permukaan laut naik","Terjadi badai"], ans: 2 },
+                { q: "Bagaimana cara mengurangi dampak perubahan iklim?", options: ["Boros energi","Membuang sampah sembarangan","Hemat energi dan menanam pohon","Menebang pohon"], ans: 2 },
+                { q: "Apa yang terjadi jika suhu bumi terus meningkat?", options: ["Binatang tidak nyaman","Es mencair dan kekeringan","Tanaman tumbuh subur","Hujan terus-menerus"], ans: 1 },
+                { q: "Energi alternatif yang ramah lingkungan adalah...", options: ["Batu bara","Minyak bumi","Tenaga surya","Gas alam"], ans: 2 },
+                { q: "Apa fungsi dari lapisan ozon?", options: ["Menghangatkan bumi","Melindungi bumi dari sinar UV","Menyebabkan hujan","Menyediakan oksigen"], ans: 1 },
+                { q: "Contoh kegiatan yang dapat menyebabkan polusi udara adalah...", options: ["Membakar sampah","Menggunakan sepeda","Menanam bunga","Membersihkan lingkungan"], ans: 0 },
+                { q: "Apa yang dimaksud dengan efek rumah kaca?", options: ["Rumah yang terbuat dari kaca","Proses penghangatan bumi oleh gas di atmosfer","Rumah yang berwarna hijau","Rumah yang dingin"], ans: 1 },
+                { q: "Hewan apa yang terancam punah akibat perubahan iklim?", options: ["Kucing","Anjing","Beruang kutub","Ayam"], ans: 2 },
+                { q: "Apa yang kamu lakukan untuk menghemat energi di rumah?", options: ["Menyalakan semua lampu","Mematikan lampu jika tidak digunakan","Membuka kulkas terus-menerus","Menyalakan AC seharian"], ans: 1 }
+            ],
+            "Bab 5: Berkenalan dengan Negara Tetangga": [
+                { q: "Negara tetangga Indonesia yang paling dekat adalah...", options: ["India","Australia","Malaysia","Jepang"], ans: 2 },
+                { q: "Ibu kota negara Malaysia adalah...", options: ["Jakarta","Bangkok","Kuala Lumpur","Manila"], ans: 2 },
+                { q: "Negara yang terkenal dengan menara kembar Petronas adalah...", options: ["Singapura","Thailand","Malaysia","Vietnam"], ans: 2 },
+                { q: "Apa nama mata uang negara Singapura?", options: ["Ringgit","Baht","Dolar Singapura","Rupiah"], ans: 2 },
+                { q: "Negara mana yang memiliki ikon patung Merlion?", options: ["Malaysia","Thailand","Singapura","Filipina"], ans: 2 },
+                { q: "Apa nama tarian tradisional dari Thailand?", options: ["Tari Pendet","Tari Reog","Tari Khon","Tari Saman"], ans: 2 },
+                { q: "Negara di Asia Tenggara yang tidak pernah dijajah adalah...", options: ["Indonesia","Filipina","Thailand","Myanmar"], ans: 2 },
+                { q: "Apa nama bunga nasional dari Vietnam?", options: ["Mawar","Melati","Lotus","Anggrek"], ans: 2 },
+                { q: "Negara di Asia Tenggara yang berbentuk kepulauan adalah...", options: ["Laos","Kamboja","Indonesia","Thailand"], ans: 2 },
+                { q: "Apa nama olahraga bela diri yang berasal dari Thailand?", options: ["Karate","Taekwondo","Muay Thai","Silat"], ans: 2 },
+                { q: "Negara mana yang terkenal dengan kuil Angkor Wat?", options: ["Indonesia","Malaysia","Kamboja","Laos"], ans: 2 },
+                { q: "Apa nama sungai terpanjang di Asia Tenggara?", options: ["Sungai Amazon","Sungai Nil","Sungai Mekong","Sungai Yangtze"], ans: 2 },
+                { q: "Organisasi negara-negara di Asia Tenggara disebut...", options: ["PBB","NATO","ASEAN","APEC"], ans: 2 },
+                { q: "Apa tujuan dibentuknya ASEAN?", options: ["Perang antar negara","Kerja sama di berbagai bidang","Bersaing ekonomi","Membuat konflik"], ans: 1 },
+                { q: "Apa manfaat kerja sama antar negara di ASEAN?", options: ["Mempercepat pembangunan","Membuat negara miskin","Saling bermusuhan","Merugikan negara"], ans: 0 }
+            ],
+            "Bab 6: Peranku di Lingkungan": [
+                { q: "Apa yang bisa kamu lakukan untuk menjaga kebersihan lingkungan?", options: ["Membuang sampah sembarangan","Menyapu dan memungut sampah","Membakar sampah","Mengotori taman"], ans: 1 },
+                { q: "Mengapa kita harus menghemat air?", options: ["Agar air cepat habis","Agar tidak kehabisan air bersih","Agar tidak bisa mandi","Agar tagihan air mahal"], ans: 1 },
+                { q: "Contoh kegiatan gotong royong di lingkungan adalah...", options: ["Bermain sendiri","Kerja bakti membersihkan selokan","Bertengkar dengan tetangga","Tidak peduli lingkungan"], ans: 1 },
+                { q: "Apa manfaat dari menanam pohon di sekitar rumah?", options: ["Membuat udara panas","Membuat udara segar dan teduh","Menyebabkan banjir","Membuat lingkungan gersang"], ans: 1 },
+                { q: "Sampah plastik membutuhkan waktu lama untuk...", options: ["Meleleh","Terurai","Terbang","Mengeras"], ans: 1 },
+                { q: "Bagaimana cara mengurangi penggunaan kantong plastik?", options: ["Meminta kantong plastik lebih banyak","Membawa tas belanja sendiri","Membuang kantong plastik ke sungai","Tidak berbelanja"], ans: 1 },
+                { q: "Apa yang dimaksud dengan 3R (Reduce, Reuse, Recycle)?", options: ["Tiga aturan bermain","Cara mengelola sampah","Tiga jenis makanan","Tiga warna dasar"], ans: 1 },
+                { q: "Contoh Reuse (menggunakan kembali) adalah...", options: ["Membuang botol plastik","Membuat kerajinan dari botol bekas","Membakar botol plastik","Membuang botol ke laut"], ans: 1 },
+                { q: "Apa yang bisa kamu lakukan jika melihat teman membuang sampah sembarangan?", options: ["Ikut membuang sampah","Menegur dan mengajaknya membuang pada tempatnya","Diam saja","Menertawakannya"], ans: 1 },
+                { q: "Mengapa penting untuk menjaga kebersihan sungai?", options: ["Agar airnya kotor","Agar banyak sampah","Agar tidak banjir dan air bersih","Agar ikan mati"], ans: 2 },
+                { q: "Profesi apa yang bertugas membersihkan jalanan kota?", options: ["Dokter","Guru","Penyapu jalan","Polisi"], ans: 2 },
+                { q: "Apa yang dimaksud dengan lingkungan sehat?", options: ["Lingkungan yang kotor","Lingkungan yang penuh sampah","Lingkungan yang bersih dan nyaman","Lingkungan yang gersang"], ans: 2 },
+                { q: "Bagaimana cara menjaga keindahan taman kota?", options: ["Menginjak rumput","Membuang sampah di taman","Menyiram bunga dan tidak merusak tanaman","Mencabut bunga"], ans: 2 },
+                { q: "Apa yang harus kamu lakukan jika melihat keran air bocor?", options: ["Membiarkannya","Melapor kepada orang dewasa","Menutupnya dengan kain","Bermain air"], ans: 1 },
+                { q: "Mengapa kita harus memisahkan sampah organik dan anorganik?", options: ["Agar cepat busuk","Agar mudah didaur ulang","Agar terlihat jelek","Agar baunya menyengat"], ans: 1 }
+            ],
+            "Bab 7: Keragaman Budaya": [
+                { q: "Indonesia memiliki beragam suku bangsa, bahasa, dan...", options: ["Hewan","Makanan","Pakaian adat","Bunga"], ans: 2 },
+                { q: "Contoh rumah adat dari suku Batak adalah...", options: ["Rumah Gadang","Rumah Honai","Rumah Bolon","Rumah Joglo"], ans: 2 },
+                { q: "Alat musik tradisional yang dimainkan dengan cara dipukul adalah...", options: ["Gitar","Suling","Gamelan","Angklung"], ans: 2 },
+                { q: "Apa nama pakaian adat dari daerah Bali?", options: ["Kebaya","Baju Bodo","Ulos","Payas Agung"], ans: 3 },
+                { q: "Tari Saman berasal dari daerah...", options: ["Jawa","Bali","Aceh","Papua"], ans: 2 },
+                { q: "Bahasa daerah yang paling banyak penuturnya di Indonesia adalah bahasa...", options: ["Sunda","Batak","Jawa","Melayu"], ans: 2 },
+                { q: "Makanan khas dari daerah Palembang adalah...", options: ["Rendang","Sate","Pempek","Gudeg"], ans: 2 },
+                { q: "Upacara adat Ngaben adalah upacara pembakaran jenazah yang berasal dari...", options: ["Jawa","Sumatra","Bali","Kalimantan"], ans: 2 },
+                { q: "Apa fungsi dari alat musik angklung?", options: ["Sebagai hiasan","Sebagai alat perang","Sebagai alat musik yang digoyangkan","Sebagai alat komunikasi"], ans: 2 },
+                { q: "Kerja sama dalam masyarakat yang berbeda suku disebut...", options: ["Persaingan","Pertengkaran","Toleransi","Individualisme"], ans: 2 },
+                { q: "Apa yang harus kita lakukan untuk menghargai budaya lain?", options: ["Mengejeknya","Mengabaikannya","Mempelajari dan menghormatinya","Merusaknya"], ans: 2 },
+                { q: "Festival budaya yang menampilkan berbagai kesenian daerah disebut...", options: ["Konser musik modern","Pameran seni rupa","Parade budaya","Pertandingan olahraga"], ans: 2 },
+                { q: "Apa yang dimaksud dengan Bhinneka Tunggal Ika?", options: ["Berbeda-beda tetapi sama","Sama rata sama rasa","Berbeda-beda tetapi tetap satu","Semua sama"], ans: 2 },
+                { q: "Contoh permainan tradisional dari Indonesia adalah...", options: ["Game online","Engklek","Sepak bola modern","Basket"], ans: 1 },
+                { q: "Mengapa kita harus melestarikan budaya daerah?", options: ["Agar cepat dilupakan","Agar tidak ada yang tahu","Agar tetap lestari dan dikenal","Agar terlihat kuno"], ans: 2 }
+            ],
+            "Bab 8: Menjadi Pahlawan Lingkungan": [
+                { q: "Siapa yang bertanggung jawab menjaga kebersihan lingkungan?", options: ["Pemerintah saja","Semua warga masyarakat","Anak-anak saja","Orang dewasa saja"], ans: 1 },
+                { q: "Apa yang bisa kamu lakukan untuk menghemat air di rumah?", options: ["Mandi berlama-lama","Membiarkan keran menyala","Menutup keran saat tidak digunakan","Mencuci mobil setiap hari"], ans: 2 },
+                { q: "Contoh kegiatan pahlawan lingkungan di sekolah adalah...", options: ["Membuang sampah di kelas","Menjaga kebersihan toilet","Mencoret-coret dinding","Merusak tanaman di taman sekolah"], ans: 1 },
+                { q: "Mengapa kita harus mengurangi penggunaan plastik sekali pakai?", options: ["Agar terlihat modern","Agar sampah plastik berkurang","Agar lebih mudah dibuang","Agar tidak bisa belanja"], ans: 1 },
+                { q: "Apa yang dimaksud dengan daur ulang?", options: ["Membuang sampah ke laut","Mengubah sampah menjadi barang baru yang berguna","Membakar sampah","Mengumpulkan sampah"], ans: 1 },
+                { q: "Contoh benda yang bisa didaur ulang adalah...", options: ["Makanan basi","Botol plastik","Daun kering","Batu"], ans: 1 },
+                { q: "Bagaimana cara mengajak teman untuk peduli lingkungan?", options: ["Memaksa mereka","Memberi contoh dan mengajak dengan baik","Mengejek mereka","Tidak peduli"], ans: 1 },
+                { q: "Apa yang kamu lakukan jika melihat taman kotor?", options: ["Membiarkannya","Membersihkannya","Menambah kotor","Bersembunyi"], ans: 1 },
+                { q: "Profesi apa yang tugasnya menanam dan merawat pohon?", options: ["Nelayan","Petani","Petugas kebun","Dokter"], ans: 2 },
+                { q: "Apa yang dimaksud dengan energi terbarukan?", options: ["Energi yang akan habis","Energi yang dapat diperbarui secara alami","Energi yang kotor","Energi yang mahal"], ans: 1 },
+                { q: "Contoh energi terbarukan adalah...", options: ["Batu bara","Minyak bumi","Tenaga surya","Gas alam"], ans: 2 },
+                { q: "Apa manfaat dari kegiatan penghijauan?", options: ["Membuat udara kotor","Menyebabkan banjir","Membuat udara bersih dan segar","Membuat gersang"], ans: 2 },
+                { q: "Mengapa penting untuk mematikan lampu jika tidak digunakan?", options: ["Agar gelap","Menghemat energi listrik","Agar cepat rusak","Agar panas"], ans: 1 },
+                { q: "Apa yang kamu lakukan jika melihat sampah berserakan di jalan?", options: ["Membiarkannya","Memungut dan membuang ke tempat sampah","Menendangnya","Menyembunyikannya"], ans: 1 },
+                { q: "Bagaimana cara kita berperan sebagai pahlawan lingkungan?", options: ["Tidak melakukan apa-apa","Merusak lingkungan","Melakukan tindakan positif untuk lingkungan","Mencemari lingkungan"], ans: 2 }
+            ]
+        },
+        "Bahasa Indonesia": {
+            "Bab 1: Sudah Besar": [
+                { q: "Apa yang dimaksud dengan 'tumbuh'?", options: ["Menjadi lebih kecil","Berkembang menjadi lebih besar atau dewasa","Tetap sama","Menghilang"], ans: 1 },
+                { q: "Organ tubuh apa yang berfungsi untuk melihat?", options: ["Telinga","Hidung","Mata","Lidah"], ans: 2 },
+                { q: "Kegiatan apa yang dilakukan Udin saat bangun tidur?", options: ["Menyanyi","Mandi","Belajar","Tidur lagi"], ans: 1 },
+                { q: "Apa yang biasa kita makan saat sarapan?", options: ["Nasi goreng","Permen","Es krim","Kue"], ans: 0 },
+                { q: "Mengapa penting untuk menjaga kebersihan tubuh?", options: ["Agar terlihat keren","Agar tidak mudah sakit","Agar bisa bermain terus","Agar tidak dimarahi orang tua"], ans: 1 },
+                { q: "Bagaimana cara merawat gigi yang baik?", options: ["Tidak sikat gigi","Sikat gigi dua kali sehari","Makan permen setiap hari","Minum soda"], ans: 1 },
+                { q: "Apa yang harus kita lakukan sebelum makan?", options: ["Berlari","Mencuci tangan","Menonton TV","Tidur"], ans: 1 },
+                { q: "Olahraga apa yang membuat tubuh kuat?", options: ["Bermain game","Membaca buku","Bersepeda","Tidur"], ans: 2 },
+                { q: "Bagaimana cara menunjukkan rasa sayang kepada keluarga?", options: ["Bermain sendiri","Membantu ibu","Menyuruh-nyuruh","Tidak peduli"], ans: 1 },
+                { q: "Apa yang bisa kita lakukan untuk membantu orang tua?", options: ["Bermain saja","Menyapu rumah","Menonton TV","Tidur"], ans: 1 },
+                { q: "Saat adik menangis, apa yang sebaiknya kamu lakukan?", options: ["Ikut menangis","Menghiburnya","Membiarkannya","Menertawakannya"], ans: 1 },
+                { q: "Mengapa penting untuk mengucapkan terima kasih?", options: ["Agar dipuji","Agar orang lain senang","Agar bisa minta lagi","Agar tidak dimarahi"], ans: 1 },
+                { q: "Apa nama benda yang digunakan untuk menulis?", options: ["Sendok","Pensil","Gunting","Sisir"], ans: 1 },
+                { q: "Apa fungsi dari buku?", options: ["Sebagai bantal","Sebagai alas makan","Sebagai sumber ilmu","Sebagai mainan"], ans: 2 },
+                { q: "Bagaimana cara belajar yang menyenangkan?", options: ["Bermain terus","Membaca komik","Belajar sambil bermain","Tidur"], ans: 2 }
+            ],
+            "Bab 2: Di Bawah Atap": [
+                { q: "Bagian rumah yang digunakan untuk tidur disebut...", options: ["Dapur","Kamar tidur","Kamar mandi","Ruang tamu"], ans: 1 },
+                { q: "Alat apa yang digunakan untuk membersihkan lantai?", options: ["Panci","Sapu","Buku","Garpu"], ans: 1 },
+                { q: "Apa fungsi dari jendela di rumah?", options: ["Tempat tidur","Memasukkan cahaya dan udara","Tempat menyimpan barang","Tempat bermain"], ans: 1 },
+                { q: "Tanaman apa yang sering ditanam di halaman rumah?", options: ["Pohon pisang","Bunga mawar","Pohon kelapa","Rumput laut"], ans: 1 },
+                { q: "Siapa yang biasanya memasak di dapur?", options: ["Ayah","Ibu","Kakak","Adik"], ans: 1 },
+                { q: "Apa yang dilakukan keluarga saat berkumpul di ruang tamu?", options: ["Bermain bola","Menonton TV bersama","Belajar sendiri","Tidur"], ans: 1 },
+                { q: "Mengapa penting untuk menjaga kebersihan rumah?", options: ["Agar bau","Agar banyak kuman","Agar nyaman dihuni","Agar terlihat kotor"], ans: 2 },
+                { q: "Benda apa yang digunakan untuk menyimpan pakaian?", options: ["Meja","Kursi","Lemari","Rak buku"], ans: 2 },
+                { q: "Apa yang kamu lakukan jika melihat sampah berserakan di rumah?", options: ["Membiarkannya","Membuang ke tempat sampah","Menendangnya","Menyembunyikannya"], ans: 1 },
+                { q: "Hewan peliharaan apa yang sering dipelihara di rumah?", options: ["Singa","Buaya","Kucing","Beruang"], ans: 2 },
+                { q: "Bagaimana cara menjaga agar rumah tetap rapi?", options: ["Membiarkan barang berantakan","Menyimpan barang pada tempatnya","Menumpuk barang","Membuang barang"], ans: 1 },
+                { q: "Bagian rumah mana yang paling sering digunakan untuk mandi?", options: ["Dapur","Kamar tidur","Kamar mandi","Teras"], ans: 2 },
+                { q: "Apa yang kamu lakukan jika ada tamu datang ke rumah?", options: ["Bersembunyi","Menyambutnya dengan ramah","Mengabaikannya","Menyuruh pulang"], ans: 1 },
+                { q: "Pohon apa yang biasanya tumbuh tinggi di pekarangan rumah?", options: ["Pohon cabai","Pohon mangga","Pohon tomat","Pohon kangkung"], ans: 1 },
+                { q: "Benda apa yang sering digantung di dinding ruang tamu?", options: ["Sepatu","Jam dinding","Sandal","Helm"], ans: 1 }
+            ],
+            "Bab 3: Lihat Sekitar": [
+                { q: "Apa yang kamu lihat di langit saat siang hari?", options: ["Bintang","Bulan","Matahari","Petir"], ans: 2 },
+                { q: "Warna apa yang biasanya terlihat pada daun pohon?", options: ["Merah","Biru","Hijau","Kuning"], ans: 2 },
+                { q: "Hewan apa yang bisa terbang?", options: ["Kambing","Ikan","Burung","Kuda"], ans: 2 },
+                { q: "Apa nama alat transportasi yang berjalan di rel?", options: ["Mobil","Sepeda","Kereta api","Kapal"], ans: 2 },
+                { q: "Bunga apa yang berbau harum?", options: ["Bunga bangkai","Bunga melati","Rumput","Pohon"], ans: 1 },
+                { q: "Buah apa yang berwarna kuning dan rasanya manis?", options: ["Apel","Jeruk","Pisang","Anggur"], ans: 2 },
+                { q: "Apa yang kamu rasakan saat udara dingin?", options: ["Panas","Hangat","Dingin","Gerah"], ans: 2 },
+                { q: "Profesi apa yang bertugas memadamkan api?", options: ["Dokter","Polisi","Pemadam kebakaran","Guru"], ans: 2 },
+                { q: "Tempat apa yang digunakan untuk belajar di sekolah?", options: ["Kantor","Ruang kelas","Kantin","Toilet"], ans: 1 },
+                { q: "Warna apa yang ada pada bendera Indonesia selain putih?", options: ["Biru","Hijau","Merah","Kuning"], ans: 2 },
+                { q: "Hewan apa yang suka makan wortel?", options: ["Kucing","Anjing","Kelinci","Sapi"], ans: 2 },
+                { q: "Apa yang kamu lakukan saat menyeberang jalan?", options: ["Berlari","Melompat","Melihat ke kiri dan kanan","Berjalan sambil bermain"], ans: 2 },
+                { q: "Alat musik apa yang dipetik?", options: ["Drum","Gitar","Seruling","Piano"], ans: 1 },
+                { q: "Sayuran apa yang berwarna hijau dan sering dibuat sup?", options: ["Wortel","Kentang","Bayam","Tomat"], ans: 2 },
+                { q: "Bagaimana cara menunjukkan rasa hormat kepada orang yang lebih tua?", options: ["Berteriak","Membungkuk","Berlari","Mengabaikan"], ans: 1 }
+            ],
+            "Bab 4: Meliuk dan Menerjang": [
+                { q: "Bagian tubuh apa yang digunakan untuk berlari?", options: ["Tangan","Kaki","Kepala","Perut"], ans: 1 },
+                { q: "Apa nama permainan yang menggunakan layang-layang?", options: ["Sepak bola","Petak umpet","Bermain layangan","Renang"], ans: 2 },
+                { q: "Kegiatan apa yang dilakukan di air?", options: ["Bersepeda","Berenang","Melompat","Menyanyi"], ans: 1 },
+                { q: "Olahraga apa yang menggunakan raket?", options: ["Basket","Tenis","Sepak bola","Voli"], ans: 1 },
+                { q: "Bagaimana cara bermain lompat tali?", options: ["Melompat di tempat","Melompat melewati tali","Melompat ke atas","Melompat ke depan"], ans: 1 },
+                { q: "Apa yang harus dilakukan agar tubuh tetap sehat dan kuat?", options: ["Makan makanan cepat saji","Tidur larut malam","Berolahraga secara teratur","Tidak makan"], ans: 2 },
+                { q: "Gerakan meliuk-liuk seperti apa yang dilakukan penari?", options: ["Kaku","Diam","Lentur","Tegak"], ans: 2 },
+                { q: "Apa fungsi helm saat bersepeda?", options: ["Agar terlihat keren","Melindungi kepala","Agar tidak panas","Untuk hiasan"], ans: 1 },
+                { q: "Permainan tradisional apa yang sering dimainkan di lapangan?", options: ["Game online","Engklek","Membaca buku","Menonton TV"], ans: 1 },
+                { q: "Alat apa yang digunakan untuk bermain bulu tangkis?", options: ["Bola","Net","Raket","Gawang"], ans: 2 },
+                { q: "Mengapa pemanasan penting sebelum berolahraga?", options: ["Agar cepat lelah","Agar tidak cedera","Agar cepat berkeringat","Agar terlihat keren"], ans: 1 },
+                { q: "Gerakan apa yang menyerupai ombak di laut?", options: ["Berlari","Meliuk-liuk","Melompat","Berjalan"], ans: 1 },
+                { q: "Apa yang harus kamu lakukan setelah berolahraga?", options: ["Langsung tidur","Mandi","Makan banyak","Diam saja"], ans: 1 },
+                { q: "Hewan apa yang bisa melompat tinggi?", options: ["Kura-kura","Katak","Ular","Siput"], ans: 1 },
+                { q: "Apa yang kamu rasakan setelah bermain dan bergerak aktif?", options: ["Lesu","Semangat","Mengantuk","Malas"], ans: 1 }
+            ],
+            "Bab 5: Bertukar dan Membayar": [
+                { q: "Apa nama mata uang negara Indonesia?", options: ["Dollar","Yen","Rupiah","Ringgit"], ans: 2 },
+                { q: "Benda apa yang digunakan untuk membeli barang?", options: ["Batu","Uang","Daun","Kayu"], ans: 1 },
+                { q: "Dimana kita bisa membeli sayuran segar?", options: ["Toko buku","Pasar","Sekolah","Bioskop"], ans: 1 },
+                { q: "Apa yang harus kamu lakukan sebelum membeli sesuatu?", options: ["Langsung ambil","Meminta izin","Membayar","Berlari"], ans: 2 },
+                { q: "Contoh barang yang bisa dibeli dengan uang adalah...", options: ["Angin","Makanan","Cahaya","Suara"], ans: 1 },
+                { q: "Mengapa kita harus menabung?", options: ["Agar bisa membeli semua yang diinginkan","Agar tidak punya uang","Agar bisa membantu orang lain","Agar cepat habis"], ans: 0 },
+                { q: "Apa nama tempat yang menjual berbagai macam barang kebutuhan sehari-hari?", options: ["Museum","Supermarket","Kebun binatang","Stadion"], ans: 1 },
+                { q: "Apa yang harus kamu berikan kepada penjual setelah membeli barang?", options: ["Terima kasih","Uang","Janji","Tangan"], ans: 1 },
+                { q: "Jika kamu ingin membeli pensil, dimana kamu akan membelinya?", options: ["Warung","Toko mainan","Toko alat tulis","Toko roti"], ans: 2 },
+                { q: "Apa nama alat yang digunakan untuk menimbang berat barang?", options: ["Penggaris","Meteran","Timbangan","Stopwatch"], ans: 2 },
+                { q: "Profesi apa yang bertugas menjual barang di toko?", options: ["Petani","Guru","Pedagang","Dokter"], ans: 2 },
+                { q: "Saat berbelanja, sebaiknya kita membawa...", options: ["Banyak teman","Kantong belanja","Mainan","Buku"], ans: 1 },
+                { q: "Jika harga barang 5.000 rupiah, dan kamu membayar dengan 10.000 rupiah, berapa kembaliannya?", options: ["2.000","3.000","5.000","10.000"], ans: 2 },
+                { q: "Apa yang kamu lakukan jika uang kembalianmu salah?", options: ["Diam saja","Marah","Memberitahu penjual dengan sopan","Pergi saja"], ans: 2 },
+                { q: "Mengapa kita perlu membandingkan harga sebelum membeli?", options: ["Agar cepat","Agar tidak dapat diskon","Agar mendapat harga terbaik","Agar cepat selesai"], ans: 2 }
+            ],
+            "Bab 6: Satu Titik": [
+                { q: "Apa nama benda langit yang bersinar di malam hari?", options: ["Matahari","Bintang","Pelangi","Awan"], ans: 1 },
+                { q: "Bagian tubuh mana yang paling tinggi?", options: ["Kaki","Tangan","Kepala","Perut"], ans: 2 },
+                { q: "Di mana matahari terbit?", options: ["Barat","Timur","Utara","Selatan"], ans: 1 },
+                { q: "Alat apa yang digunakan untuk melihat benda jauh?", options: ["Mikroskop","Teropong","Kaca pembesar","Cermin"], ans: 1 },
+                { q: "Bagaimana bentuk bola?", options: ["Segitiga","Persegi","Lingkaran","Kotak"], ans: 2 },
+                { q: "Bunga apa yang kelopaknya banyak?", options: ["Bunga matahari","Bunga mawar","Bunga sepatu","Bunga teratai"], ans: 1 },
+                { q: "Hewan apa yang lehernya panjang?", options: ["Gajah","Jerapah","Kucing","Anjing"], ans: 1 },
+                { q: "Apa yang kamu lakukan jika ingin pergi ke lantai atas di gedung tinggi?", options: ["Naik tangga","Terbang","Naik lift","Melompat"], ans: 2 },
+                { q: "Bagaimana cara menjaga keindahan lingkungan alam?", options: ["Membuang sampah sembarangan","Merusak tanaman","Menanam pohon","Menebang pohon"], ans: 2 },
+                { q: "Apa nama bangun datar yang memiliki empat sisi sama panjang?", options: ["Segitiga","Lingkaran","Persegi","Oval"], ans: 2 },
+                { q: "Benda apa yang digunakan untuk mengukur panjang?", options: ["Termometer","Stopwatch","Penggaris","Timbangan"], ans: 2 },
+                { q: "Warna apa yang dihasilkan jika warna merah dicampur kuning?", options: ["Hijau","Ungu","Oranye","Biru"], ans: 2 },
+                { q: "Apa yang kamu lakukan jika melihat teman kesulitan?", options: ["Mengejeknya","Membantunya","Membiarkannya","Menertawakannya"], ans: 1 },
+                { q: "Profesi apa yang tugasnya mengajar di sekolah?", options: ["Dokter","Polisi","Guru","Pilot"], ans: 2 },
+                { q: "Apa yang kamu lakukan saat malam hari?", options: ["Bermain","Belajar","Tidur","Berolahraga"], ans: 2 }
+            ],
+            "Bab 7: Asal-Usul": [
+                { q: "Di mana biasanya kita bisa menemukan hewan gajah?", options: ["Kutub","Hutan","Gurun","Laut"], ans: 1 },
+                { q: "Buah apa yang banyak mengandung air dan bijinya banyak?", options: ["Apel","Semangka","Jeruk","Pisang"], ans: 1 },
+                { q: "Dari mana asal mula telur?", options: ["Pohon","Ayam","Sapi","Ikan"], ans: 1 },
+                { q: "Apa nama hewan yang memiliki cangkang keras di punggungnya?", options: ["Kelinci","Kura-kura","Burung","Ular"], ans: 1 },
+                { q: "Bagaimana proses terjadinya hujan?", options: ["Air menguap lalu turun","Matahari menyinari","Angin bertiup kencang","Bulan bersinar terang"], ans: 0 },
+                { q: "Hewan apa yang bisa hidup di air dan di darat?", options: ["Kucing","Ikan","Katak","Burung"], ans: 2 },
+                { q: "Apa nama bunga yang mekar di malam hari?", options: ["Bunga matahari","Bunga mawar","Bunga melati","Bunga bangkai"], ans: 2 },
+                { q: "Bagaimana pohon bisa tumbuh besar?", options: ["Disiram air","Tidak disiram","Ditarik","Dipotong"], ans: 0 },
+                { q: "Dari mana asal mula nasi yang kita makan?", options: ["Gandum","Jagung","Padi","Kentang"], ans: 2 },
+                { q: "Apa yang terjadi jika kita tidak menyiram tanaman?", options: ["Tumbuh subur","Mati","Berbunga","Berbuah"], ans: 1 },
+                { q: "Hewan apa yang menghasilkan madu?", options: ["Semut","Lebah","Kupu-kupu","Laba-laba"], ans: 1 },
+                { q: "Dimana kita bisa menemukan gunung berapi?", options: ["Laut","Dataran rendah","Pegunungan","Kota"], ans: 2 },
+                { q: "Apa yang membuat pelangi muncul di langit?", options: ["Hujan dan matahari","Bulan","Bintang","Awan"], ans: 0 },
+                { q: "Dari mana asalnya air yang kita minum?", options: ["Sumur","Got","Lumpur","Minuman soda"], ans: 0 },
+                { q: "Apa nama hewan yang bisa berubah warna kulitnya?", options: ["Kucing","Cicak","Bunglon","Burung"], ans: 2 }
+            ],
+            "Bab 8: Sehatlah Ragaku": [
+                { q: "Bagian tubuh mana yang berfungsi untuk bernapas?", options: ["Jantung","Paru-paru","Otak","Perut"], ans: 1 },
+                { q: "Makanan apa yang baik untuk kesehatan tulang?", options: ["Permen","Cokelat","Susu","Keripik"], ans: 2 },
+                { q: "Mengapa kita harus mencuci tangan sebelum makan?", options: ["Agar wangi","Agar kuman hilang","Agar cepat makan","Agar terlihat bersih"], ans: 1 },
+                { q: "Minuman apa yang paling sehat untuk tubuh?", options: ["Teh manis","Jus buah","Air putih","Soda"], ans: 2 },
+                { q: "Apa yang kamu lakukan jika merasa demam?", options: ["Bermain di luar","Minum obat dan istirahat","Makan es krim","Tetap sekolah"], ans: 1 },
+                { q: "Olahraga apa yang membuat jantung sehat?", options: ["Tidur","Membaca","Berlari","Menonton TV"], ans: 2 },
+                { q: "Buah apa yang banyak mengandung vitamin C?", options: ["Pisang","Alpukat","Jeruk","Apel"], ans: 2 },
+                { q: "Mengapa sarapan penting untuk tubuh?", options: ["Agar cepat lapar","Memberi energi untuk beraktivitas","Agar bisa tidur lagi","Agar tidak gemuk"], ans: 1 },
+                { q: "Bagaimana cara menjaga kesehatan mata?", options: ["Menonton TV dekat-dekat","Membaca di tempat gelap","Makan wortel","Bermain game seharian"], ans: 2 },
+                { q: "Kegiatan apa yang bisa membuat tubuh rileks dan mengurangi stres?", options: ["Belajar keras","Bermain game","Meditasi atau yoga","Bekerja terus"], ans: 2 },
+                { q: "Sayuran apa yang berwarna hijau dan baik untuk pencernaan?", options: ["Kentang","Wortel","Bayam","Tomat"], ans: 2 },
+                { q: "Berapa kali sehari sebaiknya kita mandi?", options: ["Satu kali","Dua kali","Tiga kali","Tidak perlu mandi"], ans: 1 },
+                { q: "Apa yang kamu lakukan jika ingin tidur nyenyak?", options: ["Minum kopi","Bermain game","Membaca buku sebelum tidur","Tidur larut malam"], ans: 2 },
+                { q: "Mengapa penting untuk minum air putih yang cukup?", options: ["Agar haus","Mencegah dehidrasi","Agar cepat gemuk","Agar kulit kering"], ans: 1 },
+                { q: "Apa yang kamu lakukan untuk menjaga kebersihan lingkungan sekitar rumah?", options: ["Membuang sampah sembarangan","Menyapu halaman","Membiarkan kotor","Menumpuk sampah"], ans: 1 }
+            ]
+        },
+        "Pendidikan Pancasila": {
+            "Bab 1: Mengenal Lingkungan Sekitar": [
+                { q: "Siapa pemimpin tertinggi di suatu provinsi?", options: ["Walikota","Bupati","Gubernur","Presiden"], ans: 2 },
+                { q: "Pemerintah terkecil di tingkat desa dipimpin oleh?", options: ["Camat","Lurah","Kepala Desa","RT"], ans: 2 },
+                { q: "Contoh kegiatan menjaga kebersihan lingkungan sekolah adalah...", options: ["Membuang sampah sembarangan","Piket kelas","Mencoret-coret tembok","Membuang makanan"], ans: 1 },
+                { q: "Lingkungan bersih membuat kita merasa...", options: ["Tidak nyaman","Sakit","Nyaman dan sehat","Mengantuk"], ans: 2 },
+                { q: "Membantu tetangga yang kesulitan adalah contoh sikap...", options: ["Egois","Peduli","Acuh tak acuh","Malas"], ans: 1 },
+                { q: "Apa yang harus kita lakukan jika melihat sampah berserakan di jalan?", options: ["Membiarkannya","Menendangnya","Memungut dan membuang ke tempat sampah","Menyuruh orang lain"], ans: 2 },
+                { q: "Lingkungan rumah yang sehat biasanya memiliki...", options: ["Banyak sampah","Udara kotor","Ventilasi baik dan cahaya cukup","Gelap dan lembab"], ans: 2 },
+                { q: "Perilaku yang tidak baik terhadap lingkungan adalah...", options: ["Menanam pohon","Membuang limbah ke sungai","Hemat air","Memilah sampah"], ans: 1 },
+                { q: "Bagian dari lingkungan hidup yang harus dijaga adalah...", options: ["Hanya halaman rumah","Hanya sekolah","Semua lingkungan, termasuk alam","Hanya taman"], ans: 2 },
+                { q: "Mengapa kita harus menjaga kelestarian lingkungan?", options: ["Agar tidak dimarahi orang tua","Agar dapat hidup nyaman dan sehat","Agar terlihat bagus saja","Agar cepat kaya"], ans: 1 },
+                { q: "Udara bersih penting untuk...", options: ["Pernapasan yang sehat","Tidur nyenyak","Bermain game","Menonton TV"], ans: 0 },
+                { q: "Tanah yang subur bermanfaat untuk...", options: ["Menanam tanaman","Tempat sampah","Mendirikan bangunan tinggi","Tempat parkir"], ans: 0 },
+                { q: "Apa fungsi hutan bagi lingkungan?", options: ["Sumber polusi","Penyaring udara dan habitat hewan","Tempat pembuangan limbah","Penghalang jalan"], ans: 1 },
+                { q: "Kegiatan gotong royong membersihkan lingkungan disebut...", options: ["Pesta","Rapat","Kerja bakti","Liburan"], ans: 2 },
+                { q: "Sikap peduli lingkungan ditunjukkan dengan...", options: ["Merusak tanaman","Menggunakan air berlebihan","Menjaga kebersihan dan hemat sumber daya","Membakar sampah"], ans: 2 }
+            ],
+            "Bab 2: Aku Anak yang Disiplin": [
+                { q: "Datang ke sekolah tepat waktu adalah contoh disiplin di...", options: ["Rumah","Sekolah","Masyarakat","Kantor"], ans: 1 },
+                { q: "Mengapa kita perlu disiplin?", options: ["Agar dihukum","Agar hidup teratur dan berhasil","Agar tidak disukai teman","Agar cepat marah"], ans: 1 },
+                { q: "Menyelesaikan tugas sekolah sebelum batas waktu adalah bentuk disiplin...", options: ["Waktu","Kebersihan","Perilaku","Makan"], ans: 0 },
+                { q: "Contoh disiplin di rumah adalah...", options: ["Bermain game seharian","Membantu orang tua","Tidur larut malam","Tidak merapikan kamar"], ans: 1 },
+                { q: "Jika kita tidak disiplin, apa akibatnya?", options: ["Hidup tenang","Hidup berantakan dan kesulitan","Disukai banyak orang","Mendapat hadiah"], ans: 1 },
+                { q: "Memakai seragam sekolah dengan rapi menunjukkan disiplin...", options: ["Pakaian","Waktu","Belajar","Berbicara"], ans: 0 },
+                { q: "Disiplin saat makan berarti...", options: ["Makan sambil berlari","Menghabiskan makanan dan tidak pilih-pilih","Makan seenaknya","Makan sambil bermain"], ans: 1 },
+                { q: "Apa manfaat dari disiplin belajar?", options: ["Nilai jelek","Lebih memahami pelajaran","Malas membaca","Mudah lupa"], ans: 1 },
+                { q: "Peraturan di sekolah dibuat agar siswa menjadi...", options: ["Sombong","Disiplin dan bertanggung jawab","Pemalas","Pembangkang"], ans: 1 },
+                { q: "Sikap disiplin harus dimulai dari...", options: ["Diri sendiri","Orang lain","Lingkungan","Sekolah"], ans: 0 },
+                { q: "Ketika guru sedang menjelaskan, sikap disiplin yang benar adalah...", options: ["Mengobrol dengan teman","Mendengarkan dengan tenang","Bermain ponsel","Tidur"], ans: 1 },
+                { q: "Disiplin dalam antrean berarti...", options: ["Menyerobot antrean","Menunggu giliran dengan sabar","Berteriak-teriak","Duduk di tengah jalan"], ans: 1 },
+                { q: "Apa akibat jika semua orang tidak disiplin lalu lintas?", options: ["Jalanan lancar","Terjadi banyak kecelakaan","Udara bersih","Hemat bensin"], ans: 1 },
+                { q: "Menjaga kebersihan lingkungan adalah contoh disiplin...", options: ["Diri","Sosial","Belajar","Waktu"], ans: 1 },
+                { q: "Sebelum tidur, tindakan disiplin yang baik adalah...", options: ["Membiarkan kamar berantakan","Merapikan tempat tidur","Bermain lagi","Makan banyak"], ans: 1 }
+            ],
+            "Bab 3: Kerja Sama di Lingkunganku": [
+                { q: "Kerja sama di sekolah dapat dilakukan saat...", options: ["Ujian sendiri","Mengerjakan PR bersama teman","Piket kelas","Bermain game"], ans: 2 },
+                { q: "Manfaat kerja sama adalah...", options: ["Pekerjaan menjadi lebih berat","Pekerjaan cepat selesai dan ringan","Menambah musuh","Membuang waktu"], ans: 1 },
+                { q: "Gotong royong adalah contoh kerja sama di lingkungan...", options: ["Keluarga","Masyarakat","Kantor","Pribadi"], ans: 1 },
+                { q: "Sikap yang harus ditunjukkan saat kerja sama adalah...", options: ["Egois","Saling membantu","Mencari kesalahan","Acuh tak acuh"], ans: 1 },
+                { q: "Ketika kelompok membuat proyek, semua anggota harus...", options: ["Diam saja","Berpartisipasi aktif","Menyuruh teman","Bermain sendiri"], ans: 1 },
+                { q: "Apa hasil dari kerja sama yang baik?", options: ["Perpecahan","Tujuan tercapai dengan mudah","Masalah baru","Tidak ada hasil"], ans: 1 },
+                { q: "Contoh kerja sama di rumah adalah...", options: ["Membantu ibu membersihkan rumah","Bermain sendiri","Tidak merapikan mainan","Menyuruh adik"], ans: 0 },
+                { q: "Kerja sama akan mempererat rasa...", options: ["Persaingan","Persaudaraan","Permusuhan","Individualisme"], ans: 1 },
+                { q: "Jika ada teman kesulitan belajar, sikap kita seharusnya...", options: ["Mengejeknya","Membantunya belajar","Membiarkannya","Menjauhinya"], ans: 1 },
+                { q: "Kegiatan yang tidak termasuk kerja sama adalah...", options: ["Kerja bakti","Mengerjakan tugas kelompok","Belajar sendiri","Membersihkan lingkungan"], ans: 2 },
+                { q: "Sikap mau menang sendiri saat kerja sama akan menyebabkan...", options: ["Pekerjaan selesai cepat","Perselisihan","Kerukunan","Kebahagiaan"], ans: 1 },
+                { q: "Tujuan kerja sama adalah untuk mencapai...", options: ["Kepentingan pribadi","Tujuan bersama","Keuntungan sendiri","Keuntungan orang lain"], ans: 1 },
+                { q: "Ketika kerja bakti, kita harus...", options: ["Bermalas-malasan","Ikut serta dengan semangat","Menonton saja","Pulang duluan"], ans: 1 },
+                { q: "Kerja sama di lingkungan sekitar membuat lingkungan menjadi...", options: ["Kotor","Berantakan","Bersih dan nyaman","Sepi"], ans: 2 },
+                { q: "Pentingnya kerja sama adalah untuk...", options: ["Membebani orang lain","Meringankan pekerjaan","Menunda pekerjaan","Menambah masalah"], ans: 1 }
+            ],
+            "Bab 4: Pancasila dalam Diriku": [
+                { q: "Sila pertama Pancasila mengajarkan kita untuk...", options: ["Mencintai sesama","Beribadah sesuai agama dan kepercayaan","Musyawarah","Berlaku adil"], ans: 1 },
+                { q: "Lambang sila ke-3 Pancasila adalah...", options: ["Bintang","Rantai","Pohon Beringin","Kepala Banteng"], ans: 2 },
+                { q: "Sila Kemanusiaan yang Adil dan Beradab adalah sila ke-...?", options: ["Satu","Dua","Tiga","Empat"], ans: 1 },
+                { q: "Contoh pengamalan sila ke-4 Pancasila di kelas adalah...", options: ["Bermain sendiri","Memaksakan pendapat","Musyawarah memilih ketua kelas","Menyuruh teman"], ans: 2 },
+                { q: "Persatuan Indonesia adalah bunyi sila ke-...?", options: ["Satu","Dua","Tiga","Empat"], ans: 2 },
+                { q: "Sikap adil terhadap teman dan guru adalah pengamalan sila ke-...?", options: ["Satu","Dua","Tiga","Lima"], ans: 3 },
+                { q: "Musyawarah untuk mufakat adalah ciri khas sila ke-...?", options: ["Satu","Dua","Tiga","Empat"], ans: 3 },
+                { q: "Kita tidak boleh membeda-bedakan teman berdasarkan suku dan agama, ini sesuai sila ke-...?", options: ["Satu","Dua","Tiga","Empat"], ans: 2 },
+                { q: "Ketuhanan Yang Maha Esa dilambangkan dengan...", options: ["Bintang","Rantai","Pohon Beringin","Kepala Banteng"], ans: 0 },
+                { q: "Sila Keadilan sosial bagi seluruh rakyat Indonesia adalah sila ke-...?", options: ["Tiga","Empat","Lima","Satu"], ans: 2 },
+                { q: "Mengikuti upacara bendera dengan khidmat adalah contoh sikap cinta...", options: ["Sekolah","Guru","Tanah Air","Teman"], ans: 2 },
+                { q: "Pancasila adalah dasar negara...", options: ["Malaysia","Singapura","Indonesia","Thailand"], ans: 2 },
+                { q: "Apa makna Bhinneka Tunggal Ika?", options: ["Bersatu kita teguh","Berbeda-beda tetapi tetap satu","Pecah belah","Hidup sendiri"], ans: 1 },
+                { q: "Memberi sumbangan kepada korban bencana adalah contoh pengamalan sila ke-...?", options: ["Satu","Dua","Tiga","Empat"], ans: 1 },
+                { q: "Saling menghormati antar umat beragama adalah pengamalan sila ke-...?", options: ["Satu","Dua","Tiga","Empat"], ans: 0 }
+            ]
+        }
+    };
+
+    // Pad any short chapter to 15 questions
+    Object.keys(GAME_DATA).forEach(sub => {
+        Object.keys(GAME_DATA[sub]).forEach(ch => {
+            while (GAME_DATA[sub][ch].length < 15) {
+                GAME_DATA[sub][ch].push({ q: "Contoh Soal...", options: ["A","B","C","D"], ans: 0 });
+            }
+        });
+    });
+
+    // ============================================================
+    // GAME STATE
+    // ============================================================
+    const state = {
+        isPlaying: false,
+        currentSubject: '',
+        currentChapter: '',
+        mode: 2,
+        players: {}
+    };
+
+    const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
+    const PLAYER_COLORS = ['#f43f5e', '#3b82f6', '#22c55e', '#f59e0b'];
+
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const startBtn = document.getElementById('btn-start');
+    const subjectSelect = document.getElementById('subject-select');
+    const chapterSelect = document.getElementById('chapter-select');
+    const playersInputsDiv = document.getElementById('players-inputs');
+
+    // ============================================================
+    // SPEECH
+    // ============================================================
+    function speakText(text) {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'id-ID';
+            const voices = window.speechSynthesis.getVoices();
+            const femaleVoice = voices.find(v => v.lang === 'id-ID' && v.name.includes('Google'));
+            if (femaleVoice) utterance.voice = femaleVoice;
+            utterance.rate = 0.9;
+            window.speechSynthesis.speak(utterance);
+        }
+    }
+
+    // ============================================================
+    // NAVIGATION
+    // ============================================================
+    function goToDashboard() {
+        document.getElementById('registration-section').classList.add('hidden');
+        document.getElementById('dashboard-section').classList.remove('hidden');
+        speakText("Selamat datang di Kuis Layang-Layang Kelas 4. Silakan memilih jumlah pemain.");
+    }
+
+    function backToDashboard() {
+        goToDashboard();
+    }
+
+    function goToRegistration(mode) {
+        state.mode = mode;
+        document.getElementById('dashboard-section').classList.add('hidden');
+        document.getElementById('registration-section').classList.remove('hidden');
+        document.getElementById('reg-title').innerText = `Identitas Pemain (${mode} Pemain)`;
+
+        speakText("Lengkapi identitas pemain sebelum memulai.");
+
+        playersInputsDiv.innerHTML = '';
+        playersInputsDiv.style.gridTemplateColumns = (mode === 4) ? '1fr 1fr' : '1fr';
+
+        for (let i = 1; i <= mode; i++) {
+            const color = PLAYER_COLORS[i - 1];
+            const div = document.createElement('div');
+            div.className = 'form-group player-field-wrap';
+            div.innerHTML = `
+                <label style="color: ${color};">🎮 Pemain ${i}</label>
+                <div style="position:relative;">
+                    <span class="player-color-dot" style="background:${color};"></span>
+                    <input type="text" class="player-input" id="p${i}-name-input" placeholder="Nama Pemain ${i}" required style="padding-left: 26px;">
+                </div>
+            `;
+            playersInputsDiv.appendChild(div);
+
+            state.players[`p${i}`] = {
+                id: `p${i}`,
+                name: '',
+                score: 0,
+                currentQIndex: 0,
+                questions: [],
+                color: color,
+                clouds: [],
+                timer: CONFIG.timePerQuestion,
+                timerInterval: null
+            };
+        }
+
+        const allInputs = document.querySelectorAll('input');
+        allInputs.forEach(inp => inp.addEventListener('input', validateForm));
+    }
+
+    function goBackFromLayang() {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+        }
+        let stack = JSON.parse(sessionStorage.getItem('navStack') || '[]');
+        if (stack.length > 0) {
+            const prevPage = stack.pop();
+            sessionStorage.setItem('navStack', JSON.stringify(stack));
+            window.location.href = prevPage;
+        } else {
+            const returnPage = sessionStorage.getItem('returnPage');
+            if (returnPage) {
+                sessionStorage.removeItem('returnPage');
+                window.location.href = returnPage;
+            } else {
+                window.location.href = 'rumahkelas4.html';
+            }
+        }
+    }
+
+    // ============================================================
+    // INIT
+    // ============================================================
+    function init() {
+        document.getElementById('player-form').addEventListener('submit', startGame);
+        subjectSelect.addEventListener('change', updateChapterOptions);
+        updateChapterOptions();
+        window.addEventListener('resize', () => {
+            if (state.isPlaying) resizeCanvas();
+        });
+        
+        // Hentikan suara jika pengguna keluar dari halaman (tutup tab atau pindah halaman)
+        window.addEventListener('beforeunload', () => {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        });
+        window.addEventListener('pagehide', () => {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        });
+
+        speakText("Selamat datang di Kuis Layang-Layang Kelas 4. Silakan memilih jumlah pemain.");
+    }
+
+    function updateChapterOptions() {
+        const selectedSubject = subjectSelect.value;
+        const chapters = Object.keys(GAME_DATA[selectedSubject] || {});
+        chapterSelect.innerHTML = '';
+        chapters.forEach(chap => {
+            const option = document.createElement('option');
+            option.value = chap;
+            option.text = chap;
+            chapterSelect.appendChild(option);
+        });
+    }
+
+    function validateForm() {
+        const inputs = document.querySelectorAll('input');
+        const allFilled = Array.from(inputs).every(i => i.value.trim() !== '');
+        startBtn.disabled = !allFilled;
+    }
+
+    function resizeCanvas() {
+        const container = document.getElementById('canvas-container');
+        canvas.width = container.clientWidth;
+        canvas.height = container.clientHeight;
+        if (state.isPlaying) draw();
+    }
+
+    function generateClouds() {
+        const clouds = [];
+        for (let i = 0; i < 6; i++) {
+            clouds.push({
+                x: Math.random() * 100,
+                y: Math.random() * 900,
+                size: 12 + Math.random() * 22,
+                speed: 0.2 + Math.random() * 0.3
+            });
+        }
+        return clouds;
+    }
+
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    // ============================================================
+    // START GAME
+    // ============================================================
+    function startGame() {
+        const activePlayers = Object.keys(state.players);
+
+        let welcomeMsg = "Selamat datang ";
+        activePlayers.forEach((id, index) => {
+            const name = document.getElementById(`${id}-name-input`).value;
+            state.players[id].name = name;
+            state.players[id].clouds = generateClouds();
+            document.getElementById(`${id}-panel`).classList.remove('hidden');
+            document.getElementById(`${id}-display-name`).innerText = name;
+            document.querySelector(`#${id}-panel .p-avatar`).innerText = name.charAt(0).toUpperCase();
+
+            welcomeMsg += name;
+            if (index < activePlayers.length - 2) welcomeMsg += ", ";
+            else if (index === activePlayers.length - 2) welcomeMsg += " dan ";
+        });
+        welcomeMsg += ". Selamat bertanding!";
+        speakText(welcomeMsg);
+
+        if (state.mode === 2) {
+            document.getElementById('p3-panel').classList.add('hidden');
+            document.getElementById('p4-panel').classList.add('hidden');
+            delete state.players.p3;
+            delete state.players.p4;
+        }
+
+        state.currentSubject = document.getElementById('subject-select').value;
+        state.currentChapter = document.getElementById('chapter-select').value;
+
+        const baseQuestions = GAME_DATA[state.currentSubject][state.currentChapter];
+        if (!baseQuestions || baseQuestions.length === 0) {
+            alert("Maaf, soal belum tersedia.");
+            return;
+        }
+
+        Object.keys(state.players).forEach(id => {
+            state.players[id].questions = shuffleArray([...baseQuestions]);
+            startQuestion(id);
+        });
+
+        // Update game header
+        document.getElementById('gh-title').innerText = `${state.currentSubject} — ${state.mode} Pemain`;
+        document.getElementById('gh-sub').innerText = state.currentChapter;
+
+        document.getElementById('registration-section').classList.add('hidden');
+        document.getElementById('gameplay-section').classList.remove('hidden');
+
+        state.isPlaying = true;
+        setTimeout(() => {
+            resizeCanvas();
+            draw();
+            requestAnimationFrame(animLoop);
+        }, 100);
+    }
+
+    function animLoop() {
+        if (state.isPlaying) {
+            draw();
+            requestAnimationFrame(animLoop);
+        }
+    }
+
+    // ============================================================
+    // QUESTION MANAGEMENT
+    // ============================================================
+    function startQuestion(playerId) {
+        const player = state.players[playerId];
+        clearInterval(player.timerInterval);
+        player.timer = CONFIG.timePerQuestion;
+        updateTimerDisplay(playerId);
+
+        if (player.currentQIndex >= CONFIG.totalQuestionsGame || player.currentQIndex >= player.questions.length) {
+            document.getElementById(`${playerId}-panel`).classList.add('finished');
+            document.getElementById(`${playerId}-question`).innerHTML = "🎉 SELESAI! Hebat sekali!";
+            document.getElementById(`${playerId}-options`).innerHTML = "";
+            checkEndGame();
+            return;
+        }
+
+        const qData = player.questions[player.currentQIndex];
+        const qNum = player.currentQIndex + 1;
+
+        const topicHTML = `<span class="topic-label">${state.currentSubject} • ${qNum}/${CONFIG.totalQuestionsGame}</span>`;
+        document.getElementById(`${playerId}-question`).innerHTML = `${topicHTML}${qData.q}`;
+
+        // Update progress bar (use first player as reference)
+        const firstId = Object.keys(state.players)[0];
+        if (playerId === firstId) {
+            const progress = (state.players[firstId].currentQIndex / CONFIG.totalQuestionsGame) * 100;
+            document.getElementById('prog-bar').style.width = progress + '%';
+            document.getElementById('gh-q-count').innerText = `${qNum}/${CONFIG.totalQuestionsGame}`;
+        }
+
+        const optionsContainer = document.getElementById(`${playerId}-options`);
+        optionsContainer.innerHTML = '';
+
+        qData.options.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerHTML = `<span class="option-letter">${OPTION_LETTERS[idx]}</span>${opt}`;
+            btn.onclick = () => checkAnswer(playerId, idx, btn);
+            optionsContainer.appendChild(btn);
+        });
+
+        document.getElementById(`${playerId}-score-val`).innerText = player.score;
+
+        player.timerInterval = setInterval(() => {
+            player.timer--;
+            updateTimerDisplay(playerId);
+            if (player.timer <= 0) {
+                clearInterval(player.timerInterval);
+                handleTimeout(playerId);
+            }
+        }, 1000);
+    }
+
+    function updateTimerDisplay(playerId) {
+        const timerEl = document.getElementById(`${playerId}-timer`);
+        timerEl.innerText = state.players[playerId].timer;
+        if (state.players[playerId].timer <= 10) {
+            timerEl.classList.add('warning');
+        } else {
+            timerEl.classList.remove('warning');
+        }
+    }
+
+    function handleTimeout(playerId) {
+        const player = state.players[playerId];
+        const qData = player.questions[player.currentQIndex];
+        const allOpts = document.getElementById(`${playerId}-options`).children;
+        if (allOpts[qData.ans]) allOpts[qData.ans].classList.add('correct');
+        for (let btn of allOpts) btn.style.pointerEvents = 'none';
+        player.currentQIndex++;
+        setTimeout(() => startQuestion(playerId), 1500);
+    }
+
+    function checkAnswer(playerId, selectedIdx, btnElement) {
+        const player = state.players[playerId];
+        const qData = player.questions[player.currentQIndex];
+
+        clearInterval(player.timerInterval);
+        window.speechSynthesis.cancel();
+
+        const allOpts = document.getElementById(`${playerId}-options`).children;
+        for (let btn of allOpts) btn.style.pointerEvents = 'none';
+
+        if (selectedIdx === qData.ans) {
+            btnElement.classList.add('correct');
+            player.score++;
+            // Small celebration on correct
+            spawnMiniStar();
+        } else {
+            btnElement.classList.add('wrong');
+            if (allOpts[qData.ans]) allOpts[qData.ans].classList.add('correct');
+        }
+
+        document.getElementById(`${playerId}-score-val`).innerText = player.score;
+        player.currentQIndex++;
+        setTimeout(() => startQuestion(playerId), 1000);
+    }
+
+    // Mini star burst on correct answer
+    function spawnMiniStar() {
+        const emojis = ['⭐','✨','🌟','💫'];
+        const star = document.createElement('div');
+        star.className = 'celebration-star';
+        star.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        star.style.left = (10 + Math.random() * 80) + '%';
+        star.style.top = (10 + Math.random() * 40) + '%';
+        document.body.appendChild(star);
+        setTimeout(() => star.remove(), 2000);
+    }
+
+    function checkEndGame() {
+        const allDone = Object.values(state.players).every(p =>
+            p.currentQIndex >= CONFIG.totalQuestionsGame || p.currentQIndex >= p.questions.length
+        );
+        if (allDone) endGame();
+    }
+
+    // ============================================================
+    // CANVAS DRAWING
+    // ============================================================
+    function draw() {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const playerCount = Object.keys(state.players).length;
+        const colW = w / playerCount;
+        const playerIds = Object.keys(state.players);
+
+        playerIds.forEach((id, index) => {
+            drawPlayerVisuals(state.players[id], index * colW, 0, colW, h);
+            if (index < playerCount - 1) {
+                ctx.beginPath();
+                ctx.moveTo((index + 1) * colW, 0);
+                ctx.lineTo((index + 1) * colW, h);
+                ctx.strokeStyle = "rgba(255,255,255,0.3)";
+                ctx.lineWidth = 2;
+                ctx.setLineDash([6, 4]);
+                ctx.stroke();
+                ctx.setLineDash([]);
+            }
+        });
+    }
+
+    function drawPlayerVisuals(player, x, y, w, h) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x, y, w, h);
+        ctx.clip();
+
+        // Sky gradient
+        const skyGrad = ctx.createLinearGradient(x, y, x, h);
+        skyGrad.addColorStop(0, '#0ea5e9');
+        skyGrad.addColorStop(0.6, '#7dd3fc');
+        skyGrad.addColorStop(1, '#bae6fd');
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(x, y, w, h);
+
+        // Animated clouds
+        const cloudOffset = (Date.now() / 8000) * h;
+        ctx.fillStyle = "rgba(255, 255, 255, 0.65)";
+        player.clouds.forEach(cloud => {
+            let cloudY = ((cloud.y + cloudOffset * cloud.speed) % (h + 200)) - 100;
+            let cloudX = x + (cloud.x / 100) * w;
+            ctx.beginPath();
+            ctx.arc(cloudX, cloudY, cloud.size, 0, Math.PI * 2);
+            ctx.arc(cloudX + cloud.size * 0.8, cloudY + cloud.size * 0.4, cloud.size * 0.7, 0, Math.PI * 2);
+            ctx.arc(cloudX - cloud.size * 0.8, cloudY + cloud.size * 0.4, cloud.size * 0.7, 0, Math.PI * 2);
+            ctx.fill();
+        });
+
+        // Ground with gradient
+        const groundGrad = ctx.createLinearGradient(x, h * 0.82, x, h);
+        groundGrad.addColorStop(0, '#4ade80');
+        groundGrad.addColorStop(0.4, '#22c55e');
+        groundGrad.addColorStop(1, '#16a34a');
+        ctx.fillStyle = groundGrad;
+        ctx.beginPath();
+        ctx.moveTo(x, h * 0.84);
+        for (let xi = x; xi <= x + w; xi += 8) {
+            ctx.lineTo(xi, h * 0.84 + Math.sin((xi + Date.now() / 500) * 0.1) * 2);
+        }
+        ctx.lineTo(x + w, h);
+        ctx.lineTo(x, h);
+        ctx.closePath();
+        ctx.fill();
+
+        // Child figure (With Body)
+        const childX = x + w / 2;
+        const groundY = h * 0.84;
+        
+        // Draw Legs
+        ctx.strokeStyle = "#1e293b";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(childX - 4, groundY - 12);
+        ctx.lineTo(childX - 6, groundY - 2);
+        ctx.moveTo(childX + 4, groundY - 12);
+        ctx.lineTo(childX + 6, groundY - 2);
+        ctx.stroke();
+
+        // Draw Shirt (Body)
+        ctx.fillStyle = player.color;
+        const shirtW = 16;
+        const shirtH = 18;
+        ctx.beginPath();
+        ctx.roundRect(childX - shirtW/2, groundY - 28, shirtW, shirtH, 4);
+        ctx.fill();
+
+        // Draw Arms
+        ctx.strokeStyle = "#1e293b";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        // Left arm
+        ctx.moveTo(childX - shirtW/2, groundY - 26);
+        ctx.lineTo(childX - shirtW/2 - 6, groundY - 18);
+        // Right arm (holding string)
+        ctx.moveTo(childX + shirtW/2, groundY - 26);
+        ctx.lineTo(childX + shirtW/2 + 4, groundY - 28);
+        ctx.stroke();
+
+        // Head (Emoji)
+        ctx.font = `${Math.min(w * 0.12, 28)}px Arial`;
+        ctx.textAlign = "center";
+        ctx.fillText("🧒", childX, groundY - 26);
+
+        // Kite position
+        const maxQuestions = CONFIG.totalQuestionsGame;
+        const progressRatio = Math.min(player.score / maxQuestions, 1);
+        const maxHeight = h * 0.72;
+        const kiteY = groundY - 55 - (progressRatio * maxHeight);
+        const time = Date.now() / 600;
+        const swayX = Math.sin(time) * 12;
+        const swayY = Math.cos(time * 0.7) * 5;
+        const kiteX = childX + swayX;
+        const kiteActualY = kiteY + swayY;
+
+        // String
+        ctx.beginPath();
+        ctx.moveTo(childX, groundY - 28);
+        ctx.bezierCurveTo(
+            childX + swayX * 0.3, groundY - 28 - (kiteActualY - groundY + 28) * 0.5,
+            kiteX - swayX * 0.2, kiteActualY + 30,
+            kiteX, kiteActualY + 22
+        );
+        ctx.strokeStyle = "rgba(71, 85, 105, 0.7)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Kite body
+        const ks = Math.min(w * 0.1, 22); // kite size
+        ctx.save();
+        ctx.translate(kiteX, kiteActualY);
+
+        // Kite shadow
+        ctx.fillStyle = "rgba(0,0,0,0.15)";
+        ctx.beginPath();
+        ctx.moveTo(3, -ks + 3);
+        ctx.lineTo(ks * 0.65 + 3, 3);
+        ctx.lineTo(3, ks * 1.4 + 3);
+        ctx.lineTo(-ks * 0.65 + 3, 3);
+        ctx.closePath();
+        ctx.fill();
+
+        // Kite main body
+        ctx.fillStyle = player.color;
+        ctx.beginPath();
+        ctx.moveTo(0, -ks);
+        ctx.lineTo(ks * 0.65, 0);
+        ctx.lineTo(0, ks * 1.4);
+        ctx.lineTo(-ks * 0.65, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        // Kite cross lines
+        ctx.strokeStyle = "rgba(255,255,255,0.5)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(-ks * 0.65, 0);
+        ctx.lineTo(ks * 0.65, 0);
+        ctx.moveTo(0, -ks);
+        ctx.lineTo(0, ks * 1.4);
+        ctx.stroke();
+
+        // Kite border
+        ctx.strokeStyle = "rgba(255,255,255,0.8)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, -ks);
+        ctx.lineTo(ks * 0.65, 0);
+        ctx.lineTo(0, ks * 1.4);
+        ctx.lineTo(-ks * 0.65, 0);
+        ctx.closePath();
+        ctx.stroke();
+
+        // Kite tail
+        ctx.beginPath();
+        ctx.moveTo(0, ks * 1.4);
+        const tailSway = Math.sin(time * 1.5) * 8;
+        ctx.bezierCurveTo(tailSway, ks * 1.9, -tailSway, ks * 2.5, tailSway * 0.5, ks * 3);
+        ctx.strokeStyle = player.color;
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.restore();
+
+        // Score badge above kite
+        ctx.save();
+        const badge = `${player.score} ★`;
+        ctx.font = `bold ${Math.min(w * 0.07, 14)}px Nunito, sans-serif`;
+        ctx.textAlign = "center";
+        const bw = ctx.measureText(badge).width + 10;
+        const bh = 18;
+        const bx = kiteX - bw / 2;
+        const by = kiteActualY - ks - 28;
+
+        ctx.fillStyle = player.color;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, bw, bh, 6);
+        ctx.fill();
+        ctx.fillStyle = "#fff";
+        ctx.fillText(badge, kiteX, by + bh - 4);
+        ctx.restore();
+
+        // Player name at bottom overlay
+        ctx.save();
+        ctx.fillStyle = "rgba(0,0,0,0.35)";
+        ctx.fillRect(x + 2, h - 22, w - 4, 20);
+        ctx.fillStyle = "#fff";
+        ctx.font = `bold ${Math.min(w * 0.065, 12)}px Nunito, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.fillText(player.name || `Player`, x + w / 2, h - 8);
+        ctx.restore();
+
+        ctx.restore();
+    }
+
+    // ============================================================
+    // END GAME
+    // ============================================================
+    function endGame() {
+        state.isPlaying = false;
+        Object.values(state.players).forEach(p => clearInterval(p.timerInterval));
+
+        const results = Object.values(state.players).sort((a, b) => b.score - a.score);
+        const winner = results[0];
+
+        let resultText;
+        if (results.length > 1 && results[0].score === results[1].score) {
+            resultText = "🤝 Permainan Seri!";
+        } else {
+            resultText = `🎉 Selamat ${winner.name}! Kamu Menang!`;
+        }
+
+        document.getElementById('winner-display').innerText = resultText;
+
+        const scoreBoard = document.getElementById('final-scores');
+        scoreBoard.innerHTML = '';
+        const rankIcons = ['🥇', '🥈', '🥉', '4️⃣'];
+        results.forEach((p, index) => {
+            const item = document.createElement('div');
+            item.className = 'score-item';
+
+            const rankEl = document.createElement('div');
+            rankEl.className = `score-rank score-rank-${index + 1}`;
+            rankEl.innerText = rankIcons[index];
+
+            const nameEl = document.createElement('span');
+            nameEl.className = 'score-name';
+            nameEl.innerText = p.name;
+            nameEl.style.color = p.color;
+
+            const ptsEl = document.createElement('span');
+            ptsEl.className = 'score-pts';
+            ptsEl.innerText = `${p.score}/15`;
+
+            item.appendChild(rankEl);
+            item.appendChild(nameEl);
+            item.appendChild(ptsEl);
+            scoreBoard.appendChild(item);
+
+            // Send data
+            const rankStatus = (index === 0) ? "MENANG" : "KALAH";
+            const rankTitle = (results.length > 1 && results[0].score === results[1].score && index <= 1) ? "SERI" : rankStatus;
+            sendData(p, rankTitle, `Juara ${index + 1}`);
+        });
+
+        // Celebration stars
+        for (let i = 0; i < 12; i++) {
+            setTimeout(() => spawnMiniStar(), i * 150);
+        }
+
+        document.getElementById('gameplay-section').classList.add('hidden');
+        document.getElementById('result-section').classList.remove('hidden');
+
+        speakText(resultText);
+    }
+
+    // ============================================================
+    // DATA SUBMISSION
+    // ============================================================
+    function sendData(player, status, rank) {
+        if (!CONFIG.appScriptUrl) return;
+
+        const totalSoal = CONFIG.totalQuestionsGame;
+        const benar = player.score;
+        const salah = totalSoal - benar;
+        const school = document.getElementById('school-input').value;
+        const city = document.getElementById('city-input').value;
+
+        const data = {
+            Timestamp: new Date().toISOString(),
+            Nama: player.name,
+            Sekolah: school,
+            Kota: city,
+            Jenis_Permainan: `Kuis Layangan ${state.currentSubject} ${state.currentChapter}`,
+            Level: player.score,
+            Status: status,
+            Waktu: "-",
+            Benar: benar,
+            Salah: salah,
+            Juara: rank
+        };
+
+        fetch(CONFIG.appScriptUrl, {
+            method: 'POST', mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        }).catch(e => console.log(e));
+    }
+
+    // ============================================================
+    // PARTICLE BACKGROUND
+    // ============================================================
+    function createParticles() {
+        const container = document.getElementById('particles');
+        const colors = ['#fcd34d','#a78bfa','#60a5fa','#34d399','#f472b6'];
+        for (let i = 0; i < 8; i++) {
+            const el = document.createElement('div');
+            el.className = 'particle';
+            const size = 20 + Math.random() * 40;
+            el.style.cssText = `
+                width:${size}px; height:${size}px;
+                left:${Math.random()*100}%;
+                background:${colors[Math.floor(Math.random()*colors.length)]};
+                animation-duration:${12 + Math.random()*20}s;
+                animation-delay:-${Math.random()*20}s;
+            `;
+            container.appendChild(el);
+        }
+    }
+
+    // ============================================================
+    // START
+    // ============================================================
+    createParticles();
+    init();
+</script>
+</body>
+</html>

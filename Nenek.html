@@ -1,0 +1,3134 @@
+<!DOCTYPE html>
+<html class="light" lang="id">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>IFP - Belajar Matematika</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#f48c25",
+            "background-light": "#f8f7f5",
+            "background-dark": "#221910",
+          },
+          fontFamily: {
+            "display": ["Lexend", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+        html, body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', 'Quicksand', 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .game-container {
+            width: 100%;
+            height: 100vh;
+            min-height: 600px;
+            position: relative;
+            display: none;
+            flex-direction: column;
+        }
+
+        .game-header {
+            background: linear-gradient(180deg, #1a1a3e, #0d0d25);
+            padding: 5px 10px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(138, 43, 226, 0.3),
+                        0 2px 10px rgba(0, 0, 0, 0.5),
+                        inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: visible;
+            min-height: auto;
+            border-bottom: 1px solid rgba(138, 43, 226, 0.4);
+        }
+
+        .game-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #e0d0ff;
+            margin: 0;
+            text-shadow: 0 0 20px rgba(138, 43, 226, 0.8),
+                        0 2px 4px rgba(0, 0, 0, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .instruction {
+            font-size: 9px;
+            color: #a0a0c0;
+            margin: 3px 0 0 0;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .back-to-dashboard-btn {
+            background: linear-gradient(135deg, #4a2c6a, #2d1b4e);
+            color: #e0d0ff;
+            border: 1px solid rgba(138, 43, 226, 0.5);
+            padding: 3px 6px;
+            font-size: 9px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(138, 43, 226, 0.3),
+                        0 0 20px rgba(138, 43, 226, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            z-index: 15;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            animation: pulse 2s infinite;
+            min-height: 18px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            }
+            50% {
+                box-shadow: 0 4px 20px rgba(102, 126, 234, 0.7);
+            }
+        }
+
+        .back-to-dashboard-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+
+        .back-to-dashboard-btn:active {
+            transform: translateY(0);
+        }
+
+        .back-to-dashboard-btn .btn-icon {
+            font-size: 11px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            50% {
+                transform: translateX(-3px);
+            }
+        }
+
+
+        .game-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #4a148c;
+            margin: 0;
+        }
+
+        .instruction {
+            font-size: 10px;
+            color: #666;
+            margin: 3px 0 0 0;
+        }
+
+        .level-buttons {
+            position: absolute;
+            left: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            z-index: 15;
+            max-height: calc(100% - 20px);
+        }
+
+        .level-buttons-row {
+            display: flex;
+            gap: 4px;
+        }
+
+        .level-btn {
+            background: linear-gradient(135deg, #4a2c6a, #2d1b4e);
+            color: #e0d0ff;
+            border: 1px solid rgba(138, 43, 226, 0.5);
+            padding: 3px 6px;
+            font-size: 9px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 10px rgba(138, 43, 226, 0.3),
+                        0 0 15px rgba(138, 43, 226, 0.2);
+            min-height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-shadow: 0 0 8px rgba(138, 43, 226, 0.5);
+        }
+
+        .level-btn:hover {
+            background: linear-gradient(135deg, #6a3c8a, #4a2c6a);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(138, 43, 226, 0.5),
+                        0 0 25px rgba(138, 43, 226, 0.3);
+        }
+
+        .level-btn.active {
+            background: #27ae60;
+            border-color: #229954;
+            box-shadow: 0 0 10px rgba(39, 174, 96, 0.5);
+        }
+
+@media (max-width: 768px) {
+            .play-area {
+                flex: 1 1 auto;
+                min-height: 250px;
+                height: auto;
+                padding: 8px 0;
+            }
+
+            .landscape {
+                padding: 8px 6px 6px 6px;
+                min-height: 180px;
+            }
+
+            .track {
+                height: 40px;
+                margin: 3px 0;
+            }
+
+            .witch {
+                width: 50px;
+                height: 50px;
+                left: 10px;
+            }
+            
+            .level-btn {
+                padding: 3px 8px;
+                font-size: 10px;
+                min-height: 22px;
+            }
+
+            .level-buttons-row {
+                gap: 3px;
+            }
+
+            .back-to-dashboard-btn {
+                padding: 3px 8px;
+                font-size: 10px;
+                min-height: 22px;
+            }
+
+            .back-to-dashboard-btn .btn-icon {
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .level-buttons {
+                left: 3px;
+                gap: 2px;
+            }
+            
+            .level-btn {
+                padding: 2px 6px;
+                font-size: 9px;
+                min-height: 20px;
+            }
+
+            .level-buttons-row {
+                gap: 2px;
+            }
+
+            .back-to-dashboard-btn {
+                padding: 2px 6px;
+                font-size: 9px;
+                min-height: 20px;
+            }
+
+            .back-to-dashboard-btn .btn-icon {
+                font-size: 10px;
+            }
+        }
+
+        .game-area {
+            flex: 1;
+            position: relative;
+            background: linear-gradient(180deg, 
+                #0a0a1a 0%, 
+                #1a1a3e 20%, 
+                #2d1b4e 60%, 
+                #4a2c6a 85%, 
+                #6b3d7a 100%
+            );
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: inset 0 0 100px rgba(138, 43, 226, 0.15),
+                        inset 0 0 50px rgba(75, 0, 130, 0.1);
+        }
+
+        .game-area .play-area {
+            flex: 1 1 auto;
+            min-height: 450px;
+        }
+
+        .game-area .landscape {
+            flex-shrink: 0;
+            flex-grow: 0;
+            min-height: 100px;
+        }
+
+        .play-area {
+            position: relative;
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 0;
+            overflow: hidden;
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 400px;
+            height: auto;
+        }
+
+        .sky-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg,
+                #0d0d1f 0%,
+                #1a1a3a 30%,
+                #2a1a4a 60%,
+                #3d2a5f 80%,
+                #4a2c6a 100%
+            );
+            background-size: 200% 200%;
+            opacity: 0.95;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .stars-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .star-bg {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .moon-glow {
+            position: absolute;
+            top: 10%;
+            right: 15%;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, rgba(255, 250, 220, 0.4) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 1;
+            animation: moonPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes moonPulse {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 0.9; transform: scale(1.1); }
+        }
+
+        .clouds-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(147, 112, 219, 0.25);
+            border-radius: 50px;
+            opacity: 0.5;
+            filter: blur(8px);
+        }
+
+        .cloud:before,
+        .cloud:after {
+            content: '';
+            position: absolute;
+            background: rgba(147, 112, 219, 0.2);
+            border-radius: 50px;
+        }
+
+        .cloud:before {
+            width: 40px;
+            height: 25px;
+            top: -12px;
+            left: 10px;
+        }
+
+        .cloud:after {
+            width: 50px;
+            height: 30px;
+            top: -18px;
+            right: 10px;
+        }
+
+        .cloud1 {
+            width: 60px;
+            height: 30px;
+            top: 15%;
+            animation: moveCloud1 35s linear infinite;
+        }
+
+        .cloud2 {
+            width: 70px;
+            height: 35px;
+            top: 40%;
+            animation: moveCloud2 40s linear infinite;
+        }
+
+        .cloud3 {
+            width: 49px;
+            height: 25px;
+            top: 60%;
+            animation: moveCloud3 35s linear infinite;
+        }
+
+        .cloud4 {
+            width: 63px;
+            height: 32px;
+            top: 15%;
+            animation: moveCloud4 45s linear infinite;
+        }
+
+        .cloud5 {
+            width: 60px;
+            height: 29px;
+            top: 70%;
+            animation: moveCloud5 38s linear infinite;
+        }
+
+        .cloud6 {
+            width: 53px;
+            height: 27px;
+            top: 25%;
+            animation: moveCloud6 42s linear infinite;
+            animation-delay: 15s;
+        }
+
+        .cloud7 {
+            width: 67px;
+            height: 34px;
+            top: 50%;
+            animation: moveCloud7 33s linear infinite;
+            animation-delay: 20s;
+        }
+
+        .cloud8 {
+            width: 46px;
+            height: 22px;
+            top: 65%;
+            animation: moveCloud8 47s linear infinite;
+            animation-delay: 25s;
+        }
+
+        .cloud9 {
+            width: 62px;
+            height: 31px;
+            top: 10%;
+            animation: moveCloud9 36s linear infinite;
+            animation-delay: 30s;
+        }
+
+        .cloud10 {
+            width: 50px;
+            height: 25px;
+            top: 75%;
+            animation: moveCloud10 44s linear infinite;
+            animation-delay: 35s;
+        }
+
+        @keyframes moveCloud1 {
+            0% {
+                left: 100%;
+            }
+            100% {
+                left: -100px;
+            }
+        }
+
+        @keyframes moveCloud2 {
+            0% {
+                left: 100%;
+            }
+            100% {
+                left: -120px;
+            }
+        }
+
+        @keyframes moveCloud3 {
+            0% {
+                left: 100%;
+            }
+            100% {
+                left: -90px;
+            }
+        }
+
+        @keyframes moveCloud4 {
+            0% {
+                left: 100%;
+            }
+            100% {
+                left: -110px;
+            }
+        }
+
+        @keyframes moveCloud5 {
+            0% {
+                left: 100%;
+            }
+            100% {
+                left: -95px;
+            }
+        }
+
+        @keyframes moveCloud6 {
+            0% {
+                left: 100%;
+            }
+            100% {
+                left: -100px;
+            }
+        }
+
+        @keyframes moveCloud7 {
+            0% {
+                left: 100%;
+            }
+            100% {
+                left: -110px;
+            }
+        }
+
+        @keyframes moveCloud8 {
+            0% {
+                left: 100%;
+            }
+            100% {
+                left: -85px;
+            }
+        }
+
+        @keyframes moveCloud9 {
+            0% {
+                left: 100%;
+            }
+            100% {
+                left: -105px;
+            }
+        }
+
+        @keyframes moveCloud10 {
+            0% {
+                left: 100%;
+            }
+            100% {
+                left: -92px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cloud {
+                opacity: 0.5;
+            }
+
+            .cloud1, .cloud2, .cloud3, .cloud4, .cloud5,
+            .cloud6, .cloud7, .cloud8, .cloud9, .cloud10 {
+                width: 60px;
+                height: 30px;
+            }
+
+            .cloud:before {
+                width: 35px;
+                height: 35px;
+                top: -18px;
+            }
+
+            .cloud:after {
+                width: 40px;
+                height: 40px;
+                top: -25px;
+            }
+        }
+
+        .race-tracks {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            padding: 10px 15px;
+            box-sizing: border-box;
+            position: relative;
+            z-index: 5;
+            background: transparent;
+            border-radius: 10px;
+        }
+
+        .track {
+            position: relative;
+            height: 55px;
+            background: transparent;
+            border: none;
+            border-radius: 21px;
+            margin: 4px 0;
+            overflow: visible;
+        }
+
+        .track::before {
+            display: none;
+        }
+
+        .track::after {
+            display: none;
+        }
+
+        .finish-line {
+            display: none;
+        }
+
+        .landscape {
+            position: relative;
+            width: 100%;
+            flex: 0 0 auto;
+            background: linear-gradient(180deg, 
+                #2d1b4e 0%, 
+                #4a2c6a 30%,
+                #6b3d7a 60%, 
+                #8b4d8a 80%,
+                #a85d9a 100%
+            );
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 12px 8px 8px 8px;
+            box-sizing: border-box;
+            box-shadow: 0 -5px 30px rgba(138, 43, 226, 0.3),
+                        inset 0 5px 30px rgba(255, 255, 255, 0.05);
+        }
+
+        .landscape::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.5), rgba(255, 215, 0, 0.8), rgba(255, 215, 0, 0.5), transparent);
+            animation: landscapeGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes landscapeGlow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+
+
+        .witch {
+            position: absolute;
+            left: 18px;
+            width: 70px;
+            height: 70px;
+            background: url('https://iili.io/f9W5kp1.png') center/contain no-repeat;
+            background-size: contain;
+            background-position: center center;
+            background-repeat: no-repeat;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+            image-rendering: pixelated;
+            z-index: 10;
+            transition: left 0.8s ease-in-out;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .witch::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* ========== WITCH PLAYER 1 - RED (API/FIRE) ========== */
+        .witch-player1 {
+            animation: flyP1 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 15px rgba(231, 76, 60, 0.8));
+        }
+
+        .witch-player1::before {
+            background: radial-gradient(circle, rgba(231, 76, 60, 0.6) 0%, rgba(255, 100, 50, 0.3) 40%, transparent 70%);
+            animation: auraP1 1.5s ease-in-out infinite;
+        }
+
+        @keyframes auraP1 {
+            0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(0.9); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+        }
+
+        @keyframes flyP1 {
+            0%, 100% { transform: translateY(-50%) translateX(0px) translateY(0); }
+            25% { transform: translateY(-50%) translateX(4px) translateY(-5px); }
+            50% { transform: translateY(-50%) translateX(8px) translateY(0); }
+            75% { transform: translateY(-50%) translateX(4px) translateY(5px); }
+        }
+
+        /* ========== WITCH PLAYER 2 - BLUE (ES/CRYSTAL) ========== */
+        .witch-player2 {
+            animation: flyP2 2.3s ease-in-out infinite;
+            filter: drop-shadow(0 0 15px rgba(52, 152, 219, 0.8));
+        }
+
+        .witch-player2::before {
+            background: radial-gradient(circle, rgba(52, 152, 219, 0.6) 0%, rgba(100, 200, 255, 0.3) 40%, transparent 70%);
+            animation: auraP2 2s ease-in-out infinite;
+        }
+
+        @keyframes auraP2 {
+            0%, 100% { opacity: 0.4; transform: translate(-50%, -50%) scale(0.85) rotate(0deg); }
+            50% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.15) rotate(10deg); }
+        }
+
+        @keyframes flyP2 {
+            0%, 100% { transform: translateY(-50%) translateX(0px) translateY(0); }
+            33% { transform: translateY(-50%) translateX(5px) translateY(-3px); }
+            66% { transform: translateY(-50%) translateX(2px) translateY(4px); }
+        }
+
+        /* ========== WITCH PLAYER 3 - GOLD (SPARKLE) ========== */
+        .witch-player3 {
+            animation: flyP3 1.8s ease-in-out infinite;
+            filter: drop-shadow(0 0 15px rgba(243, 156, 18, 0.8));
+        }
+
+        .witch-player3::before {
+            background: radial-gradient(circle, rgba(243, 156, 18, 0.6) 0%, rgba(255, 215, 0, 0.3) 40%, transparent 70%);
+            animation: auraP3 1.2s ease-in-out infinite;
+        }
+
+        @keyframes auraP3 {
+            0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(0.95); }
+            25% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+            50% { opacity: 0.7; transform: translate(-50%, -50%) scale(1.2); }
+            75% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+        }
+
+        @keyframes flyP3 {
+            0%, 100% { transform: translateY(-50%) translateX(0px) translateY(0); }
+            20% { transform: translateY(-50%) translateX(3px) translateY(-6px); }
+            40% { transform: translateY(-50%) translateX(7px) translateY(0); }
+            60% { transform: translateY(-50%) translateX(10px) translateY(-4px); }
+            80% { transform: translateY(-50%) translateX(5px) translateY(2px); }
+        }
+
+        /* ========== WITCH PLAYER 4 - PURPLE (MAGIC) ========== */
+        .witch-player4 {
+            animation: flyP4 2.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 15px rgba(155, 89, 182, 0.8));
+        }
+
+        .witch-player4::before {
+            background: radial-gradient(circle, rgba(155, 89, 182, 0.6) 0%, rgba(200, 100, 255, 0.3) 40%, transparent 70%);
+            animation: auraP4 2.5s ease-in-out infinite;
+        }
+
+        @keyframes auraP4 {
+            0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(0.8); }
+            50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.3); }
+        }
+
+        @keyframes flyP4 {
+            0%, 100% { transform: translateY(-50%) translateX(0px) translateY(0); }
+            50% { transform: translateY(-50%) translateX(5px) translateY(-2px); }
+        }
+
+        @keyframes fly {
+            0%, 100% { transform: translateY(-50%) translateX(0px) translateY(0); }
+            25% { transform: translateY(-50%) translateX(3px) translateY(-3px); }
+            50% { transform: translateY(-50%) translateX(6px) translateY(0); }
+            75% { transform: translateY(-50%) translateX(3px) translateY(3px); }
+        }
+
+
+
+        .calculators-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 12px;
+            box-sizing: border-box;
+        }
+
+        .calculator {
+            background: linear-gradient(145deg, #1e2742, #151d32);
+            padding: 3px;
+            padding-top: 45px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4),
+                        0 0 15px rgba(100, 100, 255, 0.1),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            z-index: 10;
+            min-width: 0;
+            max-width: 100%;
+            width: 100%;
+            position: relative;
+            box-sizing: border-box;
+            backdrop-filter: blur(5px);
+        }
+
+        .calculator::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        }
+
+        .question-display {
+            background: linear-gradient(135deg, #1a1a2e, #252545);
+            color: #e0d0ff;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 4px;
+            margin-bottom: 4px;
+            border-radius: 4px;
+            text-align: center;
+            border: 2px solid rgba(138, 43, 226, 0.5);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2),
+                        inset 0 0 10px rgba(138, 43, 226, 0.1);
+            text-shadow: 0 0 10px rgba(138, 43, 226, 0.5);
+        }
+
+        .player1-calc {
+            border: 2px solid rgba(231, 76, 60, 0.6);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4),
+                        0 0 15px rgba(231, 76, 60, 0.2);
+        }
+
+        .player2-calc {
+            border: 2px solid rgba(52, 152, 219, 0.6);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4),
+                        0 0 15px rgba(52, 152, 219, 0.2);
+        }
+
+        .player3-calc {
+            border: 2px solid rgba(243, 156, 18, 0.6);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4),
+                        0 0 15px rgba(243, 156, 18, 0.2);
+        }
+
+        .player4-calc {
+            border: 2px solid rgba(155, 89, 182, 0.6);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4),
+                        0 0 15px rgba(155, 89, 182, 0.2);
+        }
+
+        .calc-header {
+            text-align: center;
+            color: #fff;
+            font-size: 9px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .player1-header {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            box-shadow: 0 2px 10px rgba(231, 76, 60, 0.4);
+        }
+
+        .player2-header {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            box-shadow: 0 2px 10px rgba(52, 152, 219, 0.4);
+        }
+
+        .player3-header {
+            background: linear-gradient(135deg, #f39c12, #d68910);
+            box-shadow: 0 2px 10px rgba(243, 156, 18, 0.4);
+        }
+
+        .player4-header {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            box-shadow: 0 2px 10px rgba(155, 89, 182, 0.4);
+        }
+
+        .calc-display {
+            background: linear-gradient(135deg, #0a0a15, #151528);
+            color: #00ff88;
+            font-size: 12px;
+            font-family: 'Courier New', monospace;
+            padding: 4px 6px;
+            margin-bottom: 3px;
+            border-radius: 4px;
+            text-align: right;
+            min-height: 18px;
+            border: 1px solid rgba(100, 100, 255, 0.2);
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3),
+                        0 0 10px rgba(0, 255, 136, 0.1);
+            text-shadow: 0 0 8px rgba(0, 255, 136, 0.5);
+        }
+
+        .calc-buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 3px;
+            margin-bottom: 5px;
+        }
+
+        .calc-btn {
+            background: linear-gradient(135deg, #3a4a6b, #2a3a5b);
+            color: #a0b0d0;
+            border: 1px solid rgba(100, 120, 180, 0.3);
+            padding: 4px 3px;
+            font-size: 8px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .calc-btn:hover {
+            background: linear-gradient(135deg, #4a5a7b, #3a4a6b);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(60, 80, 150, 0.4),
+                        0 0 10px rgba(100, 120, 200, 0.3);
+        }
+
+        .calc-btn:active {
+            transform: translateY(0);
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 4px;
+            margin-top: 4px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #27ae60, #1e8449);
+            color: white;
+            border: none;
+            padding: 4px 4px;
+            font-size: 8px;
+            font-weight: bold;
+            border-radius: 4px;
+            box-shadow: 0 2px 10px rgba(39, 174, 96, 0.4),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            flex: 1;
+            transition: all 0.2s;
+            min-height: 18px;
+        }
+
+        .submit-btn:hover {
+            background: #229954;
+        }
+
+        .clear-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 4px 4px;
+            font-size: 8px;
+            font-weight: bold;
+            border-radius: 3px;
+            cursor: pointer;
+            flex: 1;
+            transition: all 0.2s;
+            min-height: 18px;
+        }
+
+        .clear-btn:hover {
+            background: #c0392b;
+        }
+
+        .score-board {
+            position: absolute;
+            top: 2px;
+            right: 5px;
+            background: linear-gradient(135deg, rgba(30, 30, 60, 0.9), rgba(20, 20, 45, 0.95));
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-size: 6px;
+            font-weight: bold;
+            color: #e0d0ff;
+            box-shadow: 0 1px 10px rgba(138, 43, 226, 0.3),
+                        0 0 20px rgba(138, 43, 226, 0.2),
+                        inset 0 0 10px rgba(138, 43, 226, 0.1);
+            text-align: left;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 1px 3px;
+            min-width: 100px;
+            z-index: 20;
+            overflow: visible;
+            width: auto;
+            line-height: 1.1;
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            text-shadow: 0 0 8px rgba(138, 43, 226, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .score-board {
+                right: 8px;
+                font-size: 9px;
+                padding: 4px 8px;
+                min-width: 130px;
+                gap: 1px 4px;
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .score-board {
+                right: 5px;
+                font-size: 7px;
+                padding: 3px 6px;
+                min-width: 110px;
+                gap: 1px 3px;
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: 1fr 1fr;
+            }
+        }
+
+
+
+        .feedback {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #1a1a2e, #252545);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(138, 43, 226, 0.4),
+                        0 0 30px rgba(138, 43, 226, 0.2);
+            z-index: 25;
+            display: none;
+            white-space: nowrap;
+            border: 2px solid rgba(100, 100, 255, 0.3);
+        }
+
+        .feedback.correct {
+            color: #00ff88;
+            border: 2px solid #00ff88;
+            box-shadow: 0 4px 30px rgba(0, 255, 136, 0.5),
+                        0 0 40px rgba(0, 255, 136, 0.3);
+            text-shadow: 0 0 15px rgba(0, 255, 136, 0.8);
+            animation: glowCorrect 0.5s ease-out;
+        }
+
+        .feedback.incorrect {
+            color: #ff6b6b;
+            border: 2px solid #ff6b6b;
+            box-shadow: 0 4px 30px rgba(255, 107, 107, 0.5),
+                        0 0 40px rgba(255, 107, 107, 0.3);
+            text-shadow: 0 0 15px rgba(255, 107, 107, 0.8);
+            animation: shake 0.5s ease-out;
+        }
+
+        @keyframes glowCorrect {
+            0% { transform: translateX(-50%) scale(0.8); opacity: 0; }
+            50% { transform: translateX(-50%) scale(1.1); }
+            100% { transform: translateX(-50%) scale(1); opacity: 1; }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(-50%); }
+            20%, 60% { transform: translateX(-50%) translateX(-5px); }
+            40%, 80% { transform: translateX(-50%) translateX(5px); }
+        }
+
+        .winner-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #2d1b4e 0%, #4a2c6a 50%, #6b3d7a 100%);
+            color: white;
+            padding: 25px 35px;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 10px 50px rgba(138, 43, 226, 0.5),
+                        0 0 100px rgba(138, 43, 226, 0.3),
+                        0 20px 40px rgba(0, 0, 0, 0.5),
+                        inset 0 0 50px rgba(255, 255, 255, 0.05);
+            z-index: 1000;
+            display: none;
+            min-width: 250px;
+            max-width: 90%;
+            animation: winnerPulse 0.5s ease-in-out;
+            border: 2px solid rgba(255, 215, 0, 0.5);
+        }
+
+        .winner-popup.show {
+            display: block;
+        }
+
+        @keyframes winnerPulse {
+            0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        .winner-popup::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, #ffd700, #ff6b6b, #ffd700, #6b3d7a);
+            border-radius: 18px;
+            z-index: -1;
+            animation: borderGlow 3s linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes borderGlow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        .winner-popup .winner-title {
+            font-size: 26px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.8),
+                        0 2px 4px rgba(0,0,0,0.5);
+            background: linear-gradient(45deg, #ffd700, #ffec8b, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .winner-popup .winner-name {
+            font-size: 22px;
+            margin: 10px 0;
+            color: #ffd700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.8),
+                        0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .winner-popup .winner-stats {
+            font-size: 13px;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, #4a2c6a, #2d1b4e);
+            color: #e0d0ff;
+            border: 2px solid rgba(138, 43, 226, 0.5);
+            padding: 10px 25px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 20px rgba(138, 43, 226, 0.4),
+                        0 0 30px rgba(138, 43, 226, 0.2);
+            text-shadow: 0 0 10px rgba(138, 43, 226, 0.5);
+        }
+
+        .restart-btn:hover {
+            background: linear-gradient(135deg, #6a3c8a, #4a2c6a);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(138, 43, 226, 0.6),
+                        0 0 40px rgba(138, 43, 226, 0.3);
+        }
+
+        .restart-btn:active {
+            transform: translateY(0);
+        }
+
+        @media (min-width: 769px) {
+            .sky-background {
+                background: linear-gradient(180deg,
+                    #0d0d1f 0%,
+                    #1a1a3a 30%,
+                    #2a1a4a 60%,
+                    #3d2a5f 80%,
+                    #4a2c6a 100%
+                );
+                background-size: 200% 200%;
+                opacity: 0.95;
+                -webkit-backface-visibility: hidden;
+                backface-visibility: hidden;
+                transform: translateZ(0);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .sky-background {
+                background: url('https://img.freepik.com/premium-vector/vector-illustration-seamless-background-stone-statue-pyramid-emerald-mountains_284645-880.jpg?w=740') center center/cover no-repeat;
+                background-size: cover;
+                opacity: 0.9;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .winner-popup {
+                padding: 20px 25px;
+                font-size: 18px;
+                min-width: 250px;
+            }
+
+            .winner-popup .winner-title {
+                font-size: 24px;
+                margin-bottom: 10px;
+            }
+
+            .winner-popup .winner-name {
+                font-size: 20px;
+                margin: 8px 0;
+            }
+
+            .winner-popup .winner-stats {
+                font-size: 14px;
+                margin-top: 10px;
+            }
+
+            .restart-btn {
+                padding: 10px 25px;
+                font-size: 16px;
+                margin-top: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .winner-popup {
+                padding: 15px 20px;
+                font-size: 16px;
+                min-width: 200px;
+            }
+
+            .winner-popup .winner-title {
+                font-size: 20px;
+                margin-bottom: 8px;
+            }
+
+            .winner-popup .winner-name {
+                font-size: 18px;
+                margin: 6px 0;
+            }
+
+            .winner-popup .winner-stats {
+                font-size: 12px;
+                margin-top: 8px;
+            }
+
+            .restart-btn {
+                padding: 8px 20px;
+                font-size: 14px;
+                margin-top: 12px;
+            }
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            color: #ffd700;
+            font-size: 20px;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        @media (max-width: 768px) {
+            .calculators-container {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 6px;
+                padding: 0 8px;
+            }
+
+            .calculator {
+                min-width: 0;
+                max-width: 100%;
+                width: 100%;
+                padding: 6px;
+            }
+
+            .calc-buttons {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 2px;
+            }
+
+            .calc-btn {
+                padding: 4px 2px;
+                font-size: 9px;
+                min-height: 20px;
+            }
+
+            .action-buttons {
+                gap: 3px;
+                margin-top: 4px;
+            }
+
+            .submit-btn, .clear-btn {
+                font-size: 8px;
+                padding: 4px 4px;
+                min-height: 18px;
+            }
+
+            .question-display {
+                font-size: 10px;
+                padding: 5px;
+            }
+
+            .calc-display {
+                font-size: 12px;
+                padding: 5px;
+                min-height: 20px;
+            }
+            
+            .calc-header {
+                font-size: 8px;
+                padding: 3px;
+                width: 100%;
+                box-sizing: border-box;
+            }
+            
+            .feedback {
+                top: 5px;
+                padding: 4px;
+                font-size: 9px;
+                border-radius: 6px;
+                border-width: 2px;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+                white-space: nowrap;
+                z-index: 30;
+                box-sizing: border-box;
+                display: block;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .witch {
+                font-size: 40px;
+                left: 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .play-area {
+                flex: 1 1 auto;
+                min-height: 200px;
+                height: auto;
+                padding: 6px 0;
+            }
+
+            .landscape {
+                min-height: 160px;
+                padding: 8px 5px 5px 5px;
+            }
+
+            .track {
+                height: 35px;
+                margin: 2px 0;
+            }
+
+            .witch {
+                width: 45px;
+                height: 45px;
+                left: 8px;
+            }
+
+            .calculators-container {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 4px;
+                padding: 0 5px;
+            }
+
+            .calculator {
+                min-width: 0;
+                max-width: 100%;
+                width: 100%;
+                padding: 4px;
+            }
+
+            .calc-buttons {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 1px;
+            }
+
+            .calc-btn {
+                padding: 3px 1px;
+                font-size: 8px;
+                min-height: 18px;
+            }
+
+            .action-buttons {
+                gap: 2px;
+                margin-top: 2px;
+            }
+
+            .submit-btn, .clear-btn {
+                font-size: 7px;
+                padding: 3px 3px;
+                min-height: 16px;
+            }
+
+            .question-display {
+                font-size: 9px;
+                padding: 4px;
+            }
+
+            .calc-display {
+                font-size: 11px;
+                padding: 4px;
+                min-height: 18px;
+            }
+            
+            .calc-header {
+                font-size: 7px;
+                padding: 2px;
+                width: 100%;
+                box-sizing: border-box;
+            }
+            
+            .feedback {
+                top: 5px;
+                padding: 3px;
+                font-size: 8px;
+                border-radius: 5px;
+                border-width: 2px;
+                box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+                white-space: nowrap;
+                z-index: 30;
+                box-sizing: border-box;
+                display: block;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+
+        /* ===== RESPONSIVE DESIGN UNTUK LAPTOP, TABLET, DAN WEB ===== */
+
+        /* Tablet (768px - 1024px) */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .play-area {
+                flex: 1 1 auto;
+                min-height: 300px;
+                height: auto;
+                padding: 10px 0;
+            }
+
+            .landscape {
+                min-height: 150px;
+                padding: 10px 8px 8px 8px;
+            }
+            
+            .track {
+                height: 38px;
+                margin: 3px 0;
+            }
+            
+            .witch {
+                width: 50px;
+                height: 50px;
+                left: 12px;
+            }
+            
+            .calculators-container {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 6px;
+                padding: 0 8px;
+                max-width: 1000px;
+            }
+            
+            .calculator {
+                min-width: 0;
+                max-width: 100%;
+                padding: 5px;
+            }
+            
+            .calc-buttons {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 2px;
+            }
+            
+            .calc-btn {
+                padding: 3px 1px;
+                font-size: 8px;
+                min-height: 18px;
+            }
+            
+            .question-display {
+                font-size: 10px;
+                padding: 4px;
+            }
+            
+            .calc-display {
+                font-size: 12px;
+                padding: 4px;
+                min-height: 18px;
+            }
+            
+            .calc-header {
+                font-size: 8px;
+                padding: 3px;
+            }
+            
+            .submit-btn, .clear-btn {
+                font-size: 7px;
+                padding: 3px 3px;
+                min-height: 15px;
+            }
+            
+            .score-board {
+                right: 12px;
+                font-size: 10px;
+                padding: 5px 10px;
+                min-width: 160px;
+                gap: 2px 6px;
+            }
+            
+            .game-title {
+                font-size: 22px;
+            }
+            
+            .instruction {
+                font-size: 13px;
+            }
+            
+            .game-header {
+                padding: 8px 15px;
+            }
+            
+            .level-btn {
+                padding: 4px 9px;
+                font-size: 10px;
+                min-height: 23px;
+            }
+            
+            .back-to-dashboard-btn {
+                padding: 4px 9px;
+                font-size: 10px;
+                min-height: 23px;
+            }
+            
+            .landscape {
+                padding: 15px;
+                align-items: flex-start;
+            }
+            
+            .feedback {
+                top: -50px;
+                padding: 8px 15px;
+                font-size: 14px;
+            }
+        }
+
+        /* Laptop kecil (1025px - 1366px) */
+        @media (min-width: 1025px) and (max-width: 1366px) {
+            .play-area {
+                flex: 1 1 auto;
+                min-height: 380px;
+                height: auto;
+                padding: 10px 0;
+            }
+
+            .landscape {
+                min-height: 130px;
+                padding: 10px 8px 6px 8px;
+            }
+            
+            .track {
+                height: 40px;
+                margin: 3px 0;
+            }
+            
+            .witch {
+                width: 53px;
+                height: 53px;
+                left: 13px;
+            }
+            
+            .calculators-container {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 8px;
+                padding: 0 10px;
+                max-width: 1200px;
+            }
+            
+            .calculator {
+                padding: 5px;
+                max-width: 100%;
+            }
+            
+            .calc-btn {
+                padding: 3px 2px;
+                font-size: 9px;
+                min-height: 19px;
+            }
+            
+            .question-display {
+                font-size: 11px;
+                padding: 5px;
+            }
+            
+            .calc-display {
+                font-size: 13px;
+                padding: 5px;
+                min-height: 19px;
+            }
+            
+            .calc-header {
+                font-size: 9px;
+                padding: 4px;
+            }
+            
+            .submit-btn, .clear-btn {
+                font-size: 8px;
+                padding: 4px 4px;
+                min-height: 17px;
+            }
+            
+            .score-board {
+                right: 18px;
+                font-size: 13px;
+                padding: 10px 14px;
+                min-width: 190px;
+            }
+            
+            .landscape {
+                align-items: flex-start;
+            }
+            
+            .feedback {
+                top: -55px;
+                padding: 9px 18px;
+                font-size: 15px;
+            }
+        }
+
+        /* Laptop besar dan Desktop (1367px ke atas) */
+        @media (min-width: 1367px) {
+            .play-area {
+                flex: 1 1 auto;
+                min-height: 480px;
+                height: auto;
+                padding: 10px 0;
+            }
+
+            .landscape {
+                padding: 8px 8px 5px 8px;
+                min-height: 100px;
+            }
+
+            .track {
+                height: 50px;
+                margin: 4px 0;
+            }
+
+            .witch {
+                width: 65px;
+                height: 65px;
+                left: 15px;
+            }
+
+            .calculators-container {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 6px;
+                padding: 0 15px;
+                max-width: 100%;
+            }
+
+            .calculator {
+                padding: 4px;
+                padding-top: 40px;
+                max-width: 100%;
+            }
+
+            .calc-btn {
+                padding: 3px 2px;
+                font-size: 8px;
+                min-height: 16px;
+            }
+
+            .question-display {
+                font-size: 10px;
+                padding: 3px;
+            }
+
+            .calc-display {
+                font-size: 12px;
+                padding: 3px;
+                min-height: 16px;
+            }
+
+            .calc-header {
+                font-size: 8px;
+                padding: 3px;
+            }
+
+            .submit-btn, .clear-btn {
+                font-size: 7px;
+                padding: 3px 4px;
+                min-height: 16px;
+            }
+
+            .score-board {
+                right: 25px;
+                font-size: 14px;
+                padding: 10px 15px;
+                min-width: 200px;
+                gap: 8px 15px;
+            }
+
+            .game-title {
+                font-size: 24px;
+            }
+
+            .instruction {
+                font-size: 14px;
+            }
+
+            .game-header {
+                padding: 10px 20px;
+            }
+
+            .level-btn {
+                padding: 4px 10px;
+                font-size: 10px;
+                min-height: 22px;
+            }
+
+            .back-to-dashboard-btn {
+                padding: 4px 10px;
+                font-size: 10px;
+                min-height: 22px;
+            }
+
+            .feedback {
+                top: -40px;
+                padding: 8px 15px;
+                font-size: 14px;
+            }
+        }
+
+        /* Perbaikan untuk layar lebar (1920px+) */
+        @media (min-width: 1920px) {
+            .play-area {
+                flex: 1 1 auto;
+                min-height: 520px;
+                height: auto;
+            }
+
+            .landscape {
+                padding: 8px 12px 5px 12px;
+                min-height: 90px;
+            }
+
+            .track {
+                height: 55px;
+            }
+
+            .witch {
+                width: 70px;
+                height: 70px;
+            }
+
+            .calculators-container {
+                grid-template-columns: repeat(4, 1fr);
+                max-width: 100%;
+                gap: 8px;
+                padding: 0 18px;
+            }
+
+            .calculator {
+                max-width: 100%;
+                padding: 5px;
+                padding-top: 45px;
+            }
+
+            .calc-btn {
+                padding: 4px 2px;
+                font-size: 9px;
+                min-height: 18px;
+            }
+
+            .question-display {
+                font-size: 11px;
+                padding: 4px;
+            }
+
+            .calc-display {
+                font-size: 13px;
+                padding: 4px;
+                min-height: 18px;
+            }
+
+            .calc-header {
+                font-size: 9px;
+                padding: 4px;
+            }
+
+            .submit-btn, .clear-btn {
+                font-size: 8px;
+                padding: 4px 5px;
+                min-height: 18px;
+            }
+
+            .score-board {
+                right: 30px;
+                font-size: 15px;
+                padding: 12px 18px;
+                min-width: 220px;
+            }
+        }
+
+        /* Perbaikan khusus untuk layar 75-85 inci (4K dan lebih besar) */
+        @media (min-width: 2560px) {
+            .game-container {
+                min-height: 100vh;
+                height: auto;
+                max-height: 100vh;
+            }
+            
+            .game-area {
+                overflow-y: auto;
+                overflow-x: hidden;
+                flex: 1;
+                min-height: 0;
+            }
+            
+            .play-area {
+                height: 220px;
+                padding: 10px 0;
+            }
+            
+            .landscape {
+                padding: 20px;
+                min-height: 220px;
+                overflow: visible;
+                align-items: flex-start;
+                flex-shrink: 0;
+            }
+            
+            .calculators-container {
+                grid-template-columns: repeat(4, 1fr);
+                max-width: 2000px;
+                gap: 15px;
+                padding: 0 30px;
+                margin: 0 auto;
+            }
+            
+            .calculator {
+                max-width: 100%;
+                padding: 10px;
+                min-height: auto;
+                height: auto;
+                overflow: visible;
+            }
+            
+            .calc-btn {
+                padding: 6px 3px;
+                font-size: 12px;
+                min-height: 26px;
+            }
+            
+            .question-display {
+                font-size: 14px;
+                padding: 8px;
+                margin-bottom: 6px;
+            }
+            
+            .calc-display {
+                font-size: 16px;
+                padding: 7px;
+                min-height: 26px;
+                margin-bottom: 6px;
+            }
+            
+            .calc-header {
+                font-size: 11px;
+                padding: 6px;
+                margin-bottom: 6px;
+            }
+            
+            .calc-buttons {
+                gap: 3px;
+                margin-bottom: 6px;
+            }
+            
+            .action-buttons {
+                gap: 4px;
+                margin-top: 5px;
+            }
+            
+            .submit-btn, .clear-btn {
+                font-size: 10px;
+                padding: 6px 8px;
+                min-height: 24px;
+            }
+        }
+
+        /* Perbaikan untuk layar sangat besar (3840px+ / 4K) */
+        @media (min-width: 3840px) {
+            .game-container {
+                min-height: 100vh;
+                height: auto;
+                max-height: 100vh;
+            }
+            
+            .game-area {
+                overflow-y: auto;
+                overflow-x: hidden;
+                flex: 1;
+                min-height: 0;
+            }
+            
+            .play-area {
+                height: 240px;
+                padding: 12px 0;
+            }
+            
+            .landscape {
+                padding: 25px;
+                min-height: 280px;
+                overflow: visible;
+                align-items: flex-start;
+                flex-shrink: 0;
+            }
+            
+            .calculators-container {
+                grid-template-columns: repeat(4, 1fr);
+                max-width: 2400px;
+                gap: 20px;
+                padding: 0 40px;
+                margin: 0 auto;
+            }
+            
+            .calculator {
+                max-width: 100%;
+                padding: 12px;
+                height: auto;
+                overflow: visible;
+            }
+            
+            .calc-btn {
+                padding: 8px 4px;
+                font-size: 14px;
+                min-height: 30px;
+            }
+            
+            .question-display {
+                font-size: 16px;
+                padding: 10px;
+                margin-bottom: 8px;
+            }
+            
+            .calc-display {
+                font-size: 18px;
+                padding: 9px;
+                min-height: 30px;
+                margin-bottom: 8px;
+            }
+            
+            .calc-header {
+                font-size: 13px;
+                padding: 8px;
+                margin-bottom: 8px;
+            }
+            
+            .calc-buttons {
+                gap: 4px;
+                margin-bottom: 8px;
+            }
+            
+            .action-buttons {
+                gap: 5px;
+                margin-top: 6px;
+            }
+            
+            .submit-btn, .clear-btn {
+                font-size: 12px;
+                padding: 8px 10px;
+                min-height: 28px;
+            }
+        }
+
+        /* Perbaikan untuk orientasi landscape tablet */
+        @media (min-width: 769px) and (max-width: 1024px) and (orientation: landscape) {
+            .play-area {
+                flex: 1 1 auto;
+                min-height: 250px;
+                height: auto;
+            }
+
+            .landscape {
+                min-height: 140px;
+                padding: 8px 8px 5px 8px;
+            }
+
+            .track {
+                height: 42px;
+            }
+
+            .witch {
+                width: 55px;
+                height: 55px;
+            }
+
+            .calculators-container {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 8px;
+                padding: 0 8px;
+            }
+
+            .calculator {
+                padding: 5px;
+            }
+
+            .calc-btn {
+                padding: 4px 2px;
+                font-size: 9px;
+                min-height: 18px;
+            }
+
+            .question-display {
+                font-size: 10px;
+                padding: 4px;
+            }
+
+            .calc-display {
+                font-size: 12px;
+                padding: 4px;
+                min-height: 18px;
+            }
+
+            .calc-header {
+                font-size: 8px;
+                padding: 3px;
+            }
+
+            .submit-btn, .clear-btn {
+                font-size: 8px;
+                padding: 4px 4px;
+                min-height: 16px;
+            }
+        }
+
+        /* Perbaikan untuk game-container agar tidak overflow */
+        @media (min-width: 769px) {
+            .game-container {
+                min-height: 100vh;
+                max-height: 100vh;
+                overflow: hidden;
+            }
+            
+            .game-area {
+                overflow-y: auto;
+                overflow-x: hidden;
+            }
+        }
+
+        /* Perbaikan race-tracks untuk berbagai ukuran layar */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .race-tracks {
+                padding: 8px 15px;
+            }
+        }
+
+        @media (min-width: 1025px) and (max-width: 1366px) {
+            .race-tracks {
+                padding: 10px 18px;
+            }
+        }
+
+        @media (min-width: 1367px) {
+            .race-tracks {
+                padding: 12px 25px;
+            }
+        }
+
+        .topic-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-0.5rem);
+        }
+
+        .topic-card-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 6rem;
+            height: 6rem;
+            border-radius: 9999px;
+            color: white;
+            font-size: 3rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .blob-1 {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            filter: blur(5px);
+            opacity: 0.8;
+        }
+
+        .blob-2 {
+            position: absolute;
+            bottom: 10px;
+            left: -15px;
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            filter: blur(5px);
+        }
+
+        .animated-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .animated-bg li {
+            position: absolute;
+            display: block;
+            list-style: none;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            animation: animate 25s linear infinite;
+            bottom: -150px;
+            border-radius: 0.5rem;
+        }
+
+        .animated-bg li:nth-child(1) { left: 25%; width: 80px; height: 80px; animation-delay: 0s; background-color: rgba(74, 144, 226, 0.3); }
+        .animated-bg li:nth-child(2) { left: 10%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 12s; background-color: rgba(245, 166, 35, 0.3); }
+        .animated-bg li:nth-child(3) { left: 70%; width: 20px; height: 20px; animation-delay: 4s; background-color: rgba(189, 16, 224, 0.3); }
+        .animated-bg li:nth-child(4) { left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 18s; background-color: rgba(80, 227, 194, 0.3); }
+        .animated-bg li:nth-child(5) { left: 65%; width: 20px; height: 20px; animation-delay: 0s; background-color: rgba(74, 144, 226, 0.3); }
+        .animated-bg li:nth-child(6) { left: 75%; width: 110px; height: 110px; animation-delay: 3s; background-color: rgba(245, 166, 35, 0.3); }
+        .animated-bg li:nth-child(7) { left: 35%; width: 150px; height: 150px; animation-delay: 7s; background-color: rgba(189, 16, 224, 0.3); }
+        .animated-bg li:nth-child(8) { left: 50%; width: 25px; height: 25px; animation-delay: 15s; animation-duration: 45s; background-color: rgba(80, 227, 194, 0.3); }
+        .animated-bg li:nth-child(9) { left: 20%; width: 15px; height: 15px; animation-delay: 2s; animation-duration: 35s; background-color: rgba(74, 144, 226, 0.3); }
+        .animated-bg li:nth-child(10) { left: 85%; width: 150px; height: 150px; animation-delay: 0s; animation-duration: 11s; background-color: rgba(245, 166, 35, 0.3); }
+
+        @keyframes animate {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-1000px) rotate(720deg); opacity: 0; }
+        }
+
+        .dark .animated-bg li {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .dark .animated-bg li:nth-child(1) { background-color: rgba(74, 144, 226, 0.1); }
+        .dark .animated-bg li:nth-child(2) { background-color: rgba(245, 166, 35, 0.1); }
+        .dark .animated-bg li:nth-child(3) { background-color: rgba(189, 16, 224, 0.1); }
+        .dark .animated-bg li:nth-child(4) { background-color: rgba(80, 227, 194, 0.1); }
+        .dark .animated-bg li:nth-child(5) { background-color: rgba(74, 144, 226, 0.1); }
+        .dark .animated-bg li:nth-child(6) { background-color: rgba(245, 166, 35, 0.1); }
+        .dark .animated-bg li:nth-child(7) { background-color: rgba(189, 16, 224, 0.1); }
+        .dark .animated-bg li:nth-child(8) { background-color: rgba(80, 227, 194, 0.1); }
+        .dark .animated-bg li:nth-child(9) { background-color: rgba(74, 144, 226, 0.1); }
+        .dark .animated-bg li:nth-child(10) { background-color: rgba(245, 166, 35, 0.1); }
+
+        .dashboard-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2000;
+            transition: opacity 0.3s ease;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .dashboard-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ <script src="loading-overlay.js"></script>
+</head>
+ <body>
+  <div class="dashboard-overlay" id="dashboardOverlay">
+   <div class="relative flex min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden overflow-y-auto">
+    <ul class="animated-bg">
+     <li></li>
+     <li></li>
+     <li></li>
+     <li></li>
+     <li></li>
+     <li></li>
+     <li></li>
+     <li></li>
+     <li></li>
+     <li></li>
+    </ul>
+    <div class="layout-container flex min-h-full grow flex-col z-10">
+     <div class="px-4 sm:px-8 md:px-20 lg:px-40 flex flex-1 justify-center py-5">
+      <div class="layout-content-container flex flex-col w-full max-w-5xl flex-1">
+       <header class="flex items-center justify-between whitespace-nowrap px-4 sm:px-6 py-4">
+        <div class="flex items-center gap-4 text-gray-800 dark:text-gray-100">
+         <div class="size-8 text-primary">
+          <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+           <path clip-rule="evenodd" d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z" fill="currentColor" fill-rule="evenodd"></path>
+          </svg>
+         </div>
+         <h2 class="text-2xl font-bold leading-tight tracking-[-0.015em] text-white">IFP Matematika</h2>
+        </div>
+        <div class="flex flex-1 justify-end">
+         <button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 bg-white dark:bg-gray-800/50 dark:hover:bg-gray-800/80 shadow-md text-gray-700 dark:text-gray-200 gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 hover:bg-gray-50 transition-colors px-4" onclick="goBackToGame()">
+          <span class="material-symbols-outlined text-xl">arrow_back</span>
+          <span>Kembali</span>
+         </button>
+        </div>
+       </header>
+       <main class="flex flex-col flex-1 py-10 px-4 sm:px-6">
+        <div class="text-center mb-12">
+         <h1 class="text-4xl md:text-5xl font-bold text-white mb-3">Selamat Datang Di Wampi Matematika SiLebah EDU</h1>
+         <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">Pilih topik yang kamu suka dan mulailah belajar sambil bermain.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+         <div class="topic-card overflow-hidden" style="background-color: #4A90E2;" onclick="selectOperation('addition')">
+          <div class="blob-1"></div>
+          <div class="blob-2"></div>
+          <div class="topic-card-icon" style="background-color: #357ABD;">
+           <span class="material-symbols-outlined">add</span>
+          </div>
+          <div>
+           <h3 class="text-xl font-semibold leading-normal text-white">Penjumlahan</h3>
+          </div>
+         </div>
+         <div class="topic-card overflow-hidden" style="background-color: #F5A623;" onclick="selectOperation('subtraction')">
+          <div class="blob-1"></div>
+          <div class="blob-2"></div>
+          <div class="topic-card-icon" style="background-color: #D9820B;">
+           <span class="material-symbols-outlined">remove</span>
+          </div>
+          <div>
+           <h3 class="text-xl font-semibold leading-normal text-white">Pengurangan</h3>
+          </div>
+         </div>
+         <div class="topic-card overflow-hidden" style="background-color: #BD10E0;" onclick="selectOperation('multiplication')">
+          <div class="blob-1"></div>
+          <div class="blob-2"></div>
+          <div class="topic-card-icon" style="background-color: #9F0BC1;">
+           <span class="material-symbols-outlined">close</span>
+          </div>
+          <div>
+           <h3 class="text-xl font-semibold leading-normal text-white">Perkalian</h3>
+          </div>
+         </div>
+         <div class="topic-card overflow-hidden" style="background-color: #50E3C2;" onclick="selectOperation('division')">
+          <div class="blob-1"></div>
+          <div class="blob-2"></div>
+          <div class="topic-card-icon" style="background-color: #3CBBA1;">
+           <span class="font-bold text-4xl">÷</span>
+          </div>
+          <div>
+           <h3 class="text-xl font-semibold leading-normal text-white">Pembagian</h3>
+          </div>
+         </div>
+        </div>
+       </main>
+       <footer class="flex flex-col gap-6 px-5 py-10 text-center @container mt-16">
+        <p class="text-gray-500 dark:text-gray-400 text-xs font-normal leading-normal">© 2025 Media Pembelajaran IFP<br>Created By Fudak Winduko</p>
+       </footer>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="game-container">
+   <div class="game-header">
+    <div class="level-buttons">
+     <div class="level-buttons-row">
+      <button class="level-btn active" id="levelBtn1" onclick="setDifficulty('easy')">L1</button>
+      <button class="level-btn" id="levelBtn2" onclick="setDifficulty('medium')">L2</button>
+      <button class="level-btn" id="levelBtn3" onclick="setDifficulty('hard')">L3</button>
+     </div>
+     <button class="back-to-dashboard-btn" onclick="backToDashboard()" title="Kembali ke Dashboard">
+      <span class="btn-icon">🏠</span>
+      <span>Kembali</span>
+     </button>
+    </div>
+    <h1 class="game-title" id="gameTitle">Wampi Nenek Sihir</h1>
+    <p class="instruction" id="instructionText">Klik angka untuk menjawab soal!</p>
+    <div class="score-board" id="scoreBoard">
+     <div>
+      🔴 Pemain 1: <span id="score1">0</span>
+     </div>
+     <div>
+      🔵 Pemain 2: <span id="score2">0</span>
+     </div>
+     <div>
+      🟠 Pemain 3: <span id="score3">0</span>
+     </div>
+     <div>
+      🟣 Pemain 4: <span id="score4">0</span>
+     </div>
+    </div>
+   </div>
+<div class="game-area">
+     <div class="stars" id="stars"></div>
+     <div class="play-area">
+      <div class="sky-background"></div>
+      <div class="moon-glow"></div>
+      <div class="clouds-container">
+      <div class="cloud cloud1"></div>
+      <div class="cloud cloud2"></div>
+      <div class="cloud cloud3"></div>
+      <div class="cloud cloud4"></div>
+      <div class="cloud cloud5"></div>
+      <div class="cloud cloud6"></div>
+      <div class="cloud cloud7"></div>
+      <div class="cloud cloud8"></div>
+      <div class="cloud cloud9"></div>
+      <div class="cloud cloud10"></div>
+     </div>
+     <div class="race-tracks">
+      <div class="track track-player1">
+       <div class="witch witch-player1" id="witch1"></div>
+       <div class="finish-line"></div>
+      </div>
+      <div class="track track-player2">
+       <div class="witch witch-player2" id="witch2"></div>
+       <div class="finish-line"></div>
+      </div>
+      <div class="track track-player3">
+       <div class="witch witch-player3" id="witch3"></div>
+       <div class="finish-line"></div>
+      </div>
+      <div class="track track-player4">
+       <div class="witch witch-player4" id="witch4"></div>
+       <div class="finish-line"></div>
+      </div>
+     </div>
+    </div>
+    <div class="landscape">
+     <div class="calculators-container">
+      <div class="calculator player1-calc">
+       <div class="feedback" id="feedback1"></div>
+       <div class="calc-header player1-header">
+        🔴 Pemain 1
+       </div>
+       <div class="question-display" id="question1">
+        1 + 1 = ?
+       </div>
+       <div class="calc-display" id="display1">
+        0
+       </div>
+       <div class="calc-buttons"><button class="calc-btn" onclick="inputNumber(1, 1)">1</button> <button class="calc-btn" onclick="inputNumber(2, 1)">2</button> <button class="calc-btn" onclick="inputNumber(3, 1)">3</button> <button class="calc-btn" onclick="inputNumber(4, 1)">4</button> <button class="calc-btn" onclick="inputNumber(5, 1)">5</button> <button class="calc-btn" onclick="inputNumber(6, 1)">6</button> <button class="calc-btn" onclick="inputNumber(7, 1)">7</button> <button class="calc-btn" onclick="inputNumber(8, 1)">8</button> <button class="calc-btn" onclick="inputNumber(9, 1)">9</button> <button class="calc-btn" onclick="inputNumber(0, 1)">0</button>
+       </div>
+       <div class="action-buttons"><button class="submit-btn" onclick="submitAnswer(1)">Submit</button> <button class="clear-btn" onclick="clearDisplay(1, true)">Hapus</button>
+       </div>
+      </div>
+      <div class="calculator player2-calc">
+       <div class="feedback" id="feedback2"></div>
+       <div class="calc-header player2-header">
+        🔵 Pemain 2
+       </div>
+       <div class="question-display" id="question2">
+        2 + 1 = ?
+       </div>
+       <div class="calc-display" id="display2">
+        0
+       </div>
+       <div class="calc-buttons"><button class="calc-btn" onclick="inputNumber(1, 2)">1</button> <button class="calc-btn" onclick="inputNumber(2, 2)">2</button> <button class="calc-btn" onclick="inputNumber(3, 2)">3</button> <button class="calc-btn" onclick="inputNumber(4, 2)">4</button> <button class="calc-btn" onclick="inputNumber(5, 2)">5</button> <button class="calc-btn" onclick="inputNumber(6, 2)">6</button> <button class="calc-btn" onclick="inputNumber(7, 2)">7</button> <button class="calc-btn" onclick="inputNumber(8, 2)">8</button> <button class="calc-btn" onclick="inputNumber(9, 2)">9</button> <button class="calc-btn" onclick="inputNumber(0, 2)">0</button>
+       </div>
+       <div class="action-buttons"><button class="submit-btn" onclick="submitAnswer(2)">Submit</button> <button class="clear-btn" onclick="clearDisplay(2, true)">Hapus</button>
+       </div>
+      </div>
+      <div class="calculator player3-calc">
+       <div class="feedback" id="feedback3"></div>
+       <div class="calc-header player3-header">
+        🟠 Pemain 3
+       </div>
+       <div class="question-display" id="question3">
+        1 + 2 = ?
+       </div>
+       <div class="calc-display" id="display3">
+        0
+       </div>
+       <div class="calc-buttons"><button class="calc-btn" onclick="inputNumber(1, 3)">1</button> <button class="calc-btn" onclick="inputNumber(2, 3)">2</button> <button class="calc-btn" onclick="inputNumber(3, 3)">3</button> <button class="calc-btn" onclick="inputNumber(4, 3)">4</button> <button class="calc-btn" onclick="inputNumber(5, 3)">5</button> <button class="calc-btn" onclick="inputNumber(6, 3)">6</button> <button class="calc-btn" onclick="inputNumber(7, 3)">7</button> <button class="calc-btn" onclick="inputNumber(8, 3)">8</button> <button class="calc-btn" onclick="inputNumber(9, 3)">9</button> <button class="calc-btn" onclick="inputNumber(0, 3)">0</button>
+       </div>
+       <div class="action-buttons"><button class="submit-btn" onclick="submitAnswer(3)">Submit</button> <button class="clear-btn" onclick="clearDisplay(3, true)">Hapus</button>
+       </div>
+      </div>
+      <div class="calculator player4-calc">
+       <div class="feedback" id="feedback4"></div>
+       <div class="calc-header player4-header">
+        🟣 Pemain 4
+       </div>
+       <div class="question-display" id="question4">
+        2 + 2 = ?
+       </div>
+       <div class="calc-display" id="display4">
+        0
+       </div>
+       <div class="calc-buttons"><button class="calc-btn" onclick="inputNumber(1, 4)">1</button> <button class="calc-btn" onclick="inputNumber(2, 4)">2</button> <button class="calc-btn" onclick="inputNumber(3, 4)">3</button> <button class="calc-btn" onclick="inputNumber(4, 4)">4</button> <button class="calc-btn" onclick="inputNumber(5, 4)">5</button> <button class="calc-btn" onclick="inputNumber(6, 4)">6</button> <button class="calc-btn" onclick="inputNumber(7, 4)">7</button> <button class="calc-btn" onclick="inputNumber(8, 4)">8</button> <button class="calc-btn" onclick="inputNumber(9, 4)">9</button> <button class="calc-btn" onclick="inputNumber(0, 4)">0</button>
+       </div>
+       <div class="action-buttons"><button class="submit-btn" onclick="submitAnswer(4)">Submit</button> <button class="clear-btn" onclick="clearDisplay(4, true)">Hapus</button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="winner-popup" id="winnerPopup">
+   <div class="winner-title">🏆 PEMENANG! 🏆</div>
+   <div class="winner-name" id="winnerName"></div>
+   <div class="winner-stats" id="winnerStats"></div>
+   <button class="restart-btn" onclick="resetGame()">🔄 Ulangi</button>
+  </div>
+  <script>
+        let playerAnswers = { player1: '', player2: '', player3: '', player4: '' };
+        let correctAnswers = { player1: 0, player2: 0, player3: 0, player4: 0 };
+        let scores = { player1: 0, player2: 0, player3: 0, player4: 0 };
+        let correctCounts = { player1: 0, player2: 0, player3: 0, player4: 0 };
+        let finishedPlayers = { player1: false, player2: false, player3: false, player4: false };
+        let currentQuestions = { 
+            player1: { num1: 0, num2: 0 }, 
+            player2: { num1: 0, num2: 0 }, 
+            player3: { num1: 0, num2: 0 }, 
+            player4: { num1: 0, num2: 0 } 
+        };
+        let witchPositions = { player1: 20, player2: 20, player3: 20, player4: 20 };
+        let gameActive = true;
+
+        const defaultConfig = {
+            game_title: "Wampi Nenek Sihir Penjumlahan",
+            instruction_text: "Klik angka untuk menjawab soal!"
+        };
+
+        // Soal Penjumlahan
+        const easyAdditionQuestions = [
+            { num1: 1, num2: 1, answer: 2 },   { num1: 2, num2: 1, answer: 3 },   { num1: 1, num2: 2, answer: 3 },
+            { num1: 2, num2: 2, answer: 4 },   { num1: 3, num2: 1, answer: 4 },   { num1: 1, num2: 3, answer: 4 },
+            { num1: 2, num2: 3, answer: 5 },   { num1: 3, num2: 2, answer: 5 },   { num1: 4, num2: 1, answer: 5 },
+            { num1: 1, num2: 4, answer: 5 },   { num1: 3, num2: 3, answer: 6 },   { num1: 4, num2: 2, answer: 6 },
+            { num1: 2, num2: 4, answer: 6 },   { num1: 5, num2: 1, answer: 6 },   { num1: 1, num2: 5, answer: 6 },
+            { num1: 3, num2: 4, answer: 7 },   { num1: 4, num2: 3, answer: 7 },   { num1: 5, num2: 2, answer: 7 },
+            { num1: 2, num2: 5, answer: 7 },   { num1: 4, num2: 4, answer: 8 }
+        ];
+
+        const mediumAdditionQuestions = [
+            { num1: 5, num2: 5, answer: 10 },   { num1: 6, num2: 4, answer: 10 },   { num1: 7, num2: 3, answer: 10 },
+            { num1: 8, num2: 2, answer: 10 },   { num1: 9, num2: 1, answer: 10 },   { num1: 4, num2: 6, answer: 10 },
+            { num1: 3, num2: 7, answer: 10 },   { num1: 2, num2: 8, answer: 10 },   { num1: 1, num2: 9, answer: 10 },
+            { num1: 5, num2: 6, answer: 11 },   { num1: 6, num2: 5, answer: 11 },   { num1: 7, num2: 4, answer: 11 },
+            { num1: 8, num2: 3, answer: 11 },   { num1: 9, num2: 2, answer: 11 },   { num1: 5, num2: 7, answer: 12 },
+            { num1: 6, num2: 6, answer: 12 },   { num1: 7, num2: 5, answer: 12 },   { num1: 8, num2: 4, answer: 12 },
+            { num1: 9, num2: 3, answer: 12 },   { num1: 10, num2: 2, answer: 12 }
+        ];
+
+        const hardAdditionQuestions = [
+            { num1: 15, num2: 8, answer: 23 },   { num1: 12, num2: 9, answer: 21 },   { num1: 18, num2: 7, answer: 25 },
+            { num1: 14, num2: 11, answer: 25 },  { num1: 16, num2: 9, answer: 25 },   { num1: 13, num2: 12, answer: 25 },
+            { num1: 17, num2: 8, answer: 25 },   { num1: 19, num2: 6, answer: 25 },   { num1: 20, num2: 5, answer: 25 },
+            { num1: 11, num2: 14, answer: 25 },  { num1: 15, num2: 12, answer: 27 },  { num1: 18, num2: 9, answer: 27 },
+            { num1: 20, num2: 7, answer: 27 },   { num1: 13, num2: 14, answer: 27 },  { num1: 16, num2: 11, answer: 27 },
+            { num1: 19, num2: 8, answer: 27 },   { num1: 22, num2: 5, answer: 27 },   { num1: 14, num2: 13, answer: 27 },
+            { num1: 17, num2: 10, answer: 27 },  { num1: 25, num2: 5, answer: 30 }
+        ];
+
+        // Soal Pengurangan
+        const easySubtractionQuestions = [
+            { num1: 2, num2: 1, answer: 1 },   { num1: 3, num2: 1, answer: 2 },   { num1: 3, num2: 2, answer: 1 },
+            { num1: 4, num2: 1, answer: 3 },   { num1: 4, num2: 2, answer: 2 },   { num1: 4, num2: 3, answer: 1 },
+            { num1: 5, num2: 1, answer: 4 },   { num1: 5, num2: 2, answer: 3 },   { num1: 5, num2: 3, answer: 2 },
+            { num1: 5, num2: 4, answer: 1 },   { num1: 6, num2: 1, answer: 5 },   { num1: 6, num2: 2, answer: 4 },
+            { num1: 6, num2: 3, answer: 3 },   { num1: 6, num2: 4, answer: 2 },   { num1: 6, num2: 5, answer: 1 },
+            { num1: 7, num2: 1, answer: 6 },   { num1: 7, num2: 2, answer: 5 },   { num1: 7, num2: 3, answer: 4 },
+            { num1: 7, num2: 4, answer: 3 },   { num1: 8, num2: 1, answer: 7 }
+        ];
+
+        const mediumSubtractionQuestions = [
+            { num1: 10, num2: 1, answer: 9 },   { num1: 10, num2: 2, answer: 8 },   { num1: 10, num2: 3, answer: 7 },
+            { num1: 10, num2: 4, answer: 6 },   { num1: 10, num2: 5, answer: 5 },   { num1: 11, num2: 2, answer: 9 },
+            { num1: 11, num2: 3, answer: 8 },   { num1: 11, num2: 4, answer: 7 },   { num1: 11, num2: 5, answer: 6 },
+            { num1: 12, num2: 3, answer: 9 },   { num1: 12, num2: 4, answer: 8 },   { num1: 12, num2: 5, answer: 7 },
+            { num1: 12, num2: 6, answer: 6 },   { num1: 13, num2: 4, answer: 9 },   { num1: 13, num2: 5, answer: 8 },
+            { num1: 13, num2: 6, answer: 7 },   { num1: 14, num2: 5, answer: 9 },   { num1: 14, num2: 6, answer: 8 },
+            { num1: 14, num2: 7, answer: 7 },   { num1: 15, num2: 6, answer: 9 }
+        ];
+
+        const hardSubtractionQuestions = [
+            { num1: 20, num2: 5, answer: 15 },  { num1: 20, num2: 8, answer: 12 },  { num1: 25, num2: 7, answer: 18 },
+            { num1: 25, num2: 10, answer: 15 }, { num1: 30, num2: 8, answer: 22 },  { num1: 30, num2: 12, answer: 18 },
+            { num1: 35, num2: 9, answer: 26 },  { num1: 35, num2: 15, answer: 20 }, { num1: 40, num2: 12, answer: 28 },
+            { num1: 40, num2: 18, answer: 22 }, { num1: 45, num2: 15, answer: 30 }, { num1: 45, num2: 20, answer: 25 },
+            { num1: 50, num2: 18, answer: 32 }, { num1: 50, num2: 22, answer: 28 }, { num1: 55, num2: 20, answer: 35 },
+            { num1: 55, num2: 25, answer: 30 }, { num1: 60, num2: 22, answer: 38 }, { num1: 60, num2: 28, answer: 32 },
+            { num1: 65, num2: 25, answer: 40 }, { num1: 70, num2: 30, answer: 40 }
+        ];
+
+        // Soal Perkalian
+        const easyMultiplicationQuestions = [
+            { num1: 1, num2: 1, answer: 1 },   { num1: 1, num2: 2, answer: 2 },   { num1: 2, num2: 1, answer: 2 },
+            { num1: 2, num2: 2, answer: 4 },   { num1: 1, num2: 3, answer: 3 },   { num1: 3, num2: 1, answer: 3 },
+            { num1: 2, num2: 3, answer: 6 },   { num1: 3, num2: 2, answer: 6 },   { num1: 1, num2: 4, answer: 4 },
+            { num1: 4, num2: 1, answer: 4 },   { num1: 2, num2: 4, answer: 8 },   { num1: 4, num2: 2, answer: 8 },
+            { num1: 1, num2: 5, answer: 5 },   { num1: 5, num2: 1, answer: 5 },   { num1: 2, num2: 5, answer: 10 },
+            { num1: 5, num2: 2, answer: 10 },  { num1: 3, num2: 3, answer: 9 },   { num1: 1, num2: 6, answer: 6 },
+            { num1: 6, num2: 1, answer: 6 },   { num1: 2, num2: 6, answer: 12 }
+        ];
+
+        const mediumMultiplicationQuestions = [
+            { num1: 3, num2: 4, answer: 12 },  { num1: 4, num2: 3, answer: 12 },  { num1: 3, num2: 5, answer: 15 },
+            { num1: 5, num2: 3, answer: 15 },  { num1: 4, num2: 4, answer: 16 },  { num1: 3, num2: 6, answer: 18 },
+            { num1: 6, num2: 3, answer: 18 },  { num1: 4, num2: 5, answer: 20 },  { num1: 5, num2: 4, answer: 20 },
+            { num1: 3, num2: 7, answer: 21 },  { num1: 7, num2: 3, answer: 21 },  { num1: 4, num2: 6, answer: 24 },
+            { num1: 6, num2: 4, answer: 24 },  { num1: 5, num2: 5, answer: 25 },  { num1: 3, num2: 8, answer: 24 },
+            { num1: 8, num2: 3, answer: 24 },  { num1: 4, num2: 7, answer: 28 },  { num1: 7, num2: 4, answer: 28 },
+            { num1: 5, num2: 6, answer: 30 },  { num1: 6, num2: 5, answer: 30 }
+        ];
+
+        const hardMultiplicationQuestions = [
+            { num1: 6, num2: 6, answer: 36 },  { num1: 7, num2: 5, answer: 35 },  { num1: 5, num2: 7, answer: 35 },
+            { num1: 6, num2: 7, answer: 42 },  { num1: 7, num2: 6, answer: 42 },  { num1: 7, num2: 7, answer: 49 },
+            { num1: 8, num2: 6, answer: 48 },  { num1: 6, num2: 8, answer: 48 },  { num1: 8, num2: 7, answer: 56 },
+            { num1: 7, num2: 8, answer: 56 },  { num1: 8, num2: 8, answer: 64 },  { num1: 9, num2: 7, answer: 63 },
+            { num1: 7, num2: 9, answer: 63 },  { num1: 9, num2: 8, answer: 72 },  { num1: 8, num2: 9, answer: 72 },
+            { num1: 9, num2: 9, answer: 81 },  { num1: 10, num2: 8, answer: 80 }, { num1: 8, num2: 10, answer: 80 },
+            { num1: 10, num2: 9, answer: 90 }, { num1: 9, num2: 10, answer: 90 }
+        ];
+
+        // Soal Pembagian
+        const easyDivisionQuestions = [
+            { num1: 2, num2: 1, answer: 2 },   { num1: 2, num2: 2, answer: 1 },   { num1: 4, num2: 2, answer: 2 },
+            { num1: 4, num2: 4, answer: 1 },   { num1: 3, num2: 1, answer: 3 },   { num1: 3, num2: 3, answer: 1 },
+            { num1: 6, num2: 2, answer: 3 },   { num1: 6, num2: 3, answer: 2 },   { num1: 6, num2: 6, answer: 1 },
+            { num1: 5, num2: 1, answer: 5 },   { num1: 5, num2: 5, answer: 1 },  { num1: 8, num2: 2, answer: 4 },
+            { num1: 8, num2: 4, answer: 2 },   { num1: 8, num2: 8, answer: 1 },  { num1: 9, num2: 3, answer: 3 },
+            { num1: 9, num2: 9, answer: 1 },   { num1: 10, num2: 2, answer: 5 }, { num1: 10, num2: 5, answer: 2 },
+            { num1: 10, num2: 10, answer: 1 }, { num1: 12, num2: 3, answer: 4 }
+        ];
+
+        const mediumDivisionQuestions = [
+            { num1: 12, num2: 4, answer: 3 },   { num1: 12, num2: 6, answer: 2 },  { num1: 15, num2: 3, answer: 5 },
+            { num1: 15, num2: 5, answer: 3 },  { num1: 16, num2: 4, answer: 4 },  { num1: 16, num2: 8, answer: 2 },
+            { num1: 18, num2: 3, answer: 6 },  { num1: 18, num2: 6, answer: 3 },  { num1: 18, num2: 9, answer: 2 },
+            { num1: 20, num2: 4, answer: 5 },  { num1: 20, num2: 5, answer: 4 }, { num1: 20, num2: 10, answer: 2 },
+            { num1: 21, num2: 3, answer: 7 }, { num1: 21, num2: 7, answer: 3 },  { num1: 24, num2: 4, answer: 6 },
+            { num1: 24, num2: 6, answer: 4 },  { num1: 24, num2: 8, answer: 3 },  { num1: 25, num2: 5, answer: 5 },
+            { num1: 27, num2: 3, answer: 9 },  { num1: 27, num2: 9, answer: 3 }
+        ];
+
+        const hardDivisionQuestions = [
+            { num1: 28, num2: 4, answer: 7 },  { num1: 28, num2: 7, answer: 4 },  { num1: 30, num2: 5, answer: 6 },
+            { num1: 30, num2: 6, answer: 5 },  { num1: 32, num2: 4, answer: 8 }, { num1: 32, num2: 8, answer: 4 },
+            { num1: 35, num2: 5, answer: 7 },  { num1: 35, num2: 7, answer: 5 }, { num1: 36, num2: 4, answer: 9 },
+            { num1: 36, num2: 6, answer: 6 },  { num1: 36, num2: 9, answer: 4 }, { num1: 40, num2: 5, answer: 8 },
+            { num1: 40, num2: 8, answer: 5 },  { num1: 42, num2: 6, answer: 7 }, { num1: 42, num2: 7, answer: 6 },
+            { num1: 45, num2: 5, answer: 9 },  { num1: 45, num2: 9, answer: 5 }, { num1: 48, num2: 6, answer: 8 },
+            { num1: 48, num2: 8, answer: 6 },  { num1: 50, num2: 5, answer: 10 }
+        ];
+
+        // Mapping operasi ke soal
+        const questionSets = {
+            addition: {
+                easy: easyAdditionQuestions,
+                medium: mediumAdditionQuestions,
+                hard: hardAdditionQuestions
+            },
+            subtraction: {
+                easy: easySubtractionQuestions,
+                medium: mediumSubtractionQuestions,
+                hard: hardSubtractionQuestions
+            },
+            multiplication: {
+                easy: easyMultiplicationQuestions,
+                medium: mediumMultiplicationQuestions,
+                hard: hardMultiplicationQuestions
+            },
+            division: {
+                easy: easyDivisionQuestions,
+                medium: mediumDivisionQuestions,
+                hard: hardDivisionQuestions
+            }
+        };
+
+        // Operator symbols
+        const operationSymbols = {
+            addition: '+',
+            subtraction: '-',
+            multiplication: '×',
+            division: '÷'
+        };
+
+        // Operation names
+        const operationNames = {
+            addition: 'Penjumlahan',
+            subtraction: 'Pengurangan',
+            multiplication: 'Perkalian',
+            division: 'Pembagian'
+        };
+
+        let currentDifficulty = 'easy'; // Default: mudah
+        let currentOperation = 'addition'; // Default: penjumlahan
+        let usedQuestions = { player1: [], player2: [], player3: [], player4: [] };
+
+        function generateQuestions() {
+            const questionSet = questionSets[currentOperation][currentDifficulty];
+            
+            for (let i = 1; i <= 4; i++) {
+                const playerKey = `player${i}`;
+                
+                // Reset used questions if all have been used
+                if (usedQuestions[playerKey].length >= questionSet.length) {
+                    usedQuestions[playerKey] = [];
+                }
+                
+                // Find unused question
+                let questionIndex;
+                do {
+                    questionIndex = Math.floor(Math.random() * questionSet.length);
+                } while (usedQuestions[playerKey].includes(questionIndex));
+                
+                usedQuestions[playerKey].push(questionIndex);
+                
+                const question = questionSet[questionIndex];
+                correctAnswers[playerKey] = question.answer;
+                currentQuestions[playerKey] = { num1: question.num1, num2: question.num2 };
+                
+                const symbol = operationSymbols[currentOperation];
+                document.getElementById(`question${i}`).textContent = `${question.num1} ${symbol} ${question.num2} = ?`;
+                
+                // Hide feedback when generating new questions
+                const feedback = document.getElementById(`feedback${i}`);
+                feedback.style.display = 'none';
+            }
+
+            gameActive = true;
+        }
+
+        function setDifficulty(level) {
+            currentDifficulty = level;
+            
+            // Update active button
+            document.querySelectorAll('.level-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            if (level === 'easy') {
+                document.getElementById('levelBtn1').classList.add('active');
+            } else if (level === 'medium') {
+                document.getElementById('levelBtn2').classList.add('active');
+            } else if (level === 'hard') {
+                document.getElementById('levelBtn3').classList.add('active');
+            }
+            
+            // Reset used questions for all players
+            usedQuestions = { player1: [], player2: [], player3: [], player4: [] };
+            
+            // Generate new questions with selected difficulty
+            generateQuestions();
+        }
+
+        function selectOperation(operation) {
+            currentOperation = operation;
+            
+            // Update game title
+            const operationName = operationNames[operation];
+            document.getElementById('gameTitle').textContent = `Wampi Nenek Sihir ${operationName}`;
+            
+            // Hide dashboard
+            const dashboard = document.getElementById('dashboardOverlay');
+            dashboard.classList.add('hidden');
+            
+            // Show game container
+            const gameContainer = document.querySelector('.game-container');
+            gameContainer.style.display = 'flex';
+            
+            // Reset used questions for all players
+            usedQuestions = { player1: [], player2: [], player3: [], player4: [] };
+            
+            // Generate new questions with selected operation
+            generateQuestions();
+        }
+
+        function backToDashboard() {
+            // Hide game container
+            const gameContainer = document.querySelector('.game-container');
+            gameContainer.style.display = 'none';
+            
+            // Show dashboard overlay
+            const dashboard = document.getElementById('dashboardOverlay');
+            dashboard.classList.remove('hidden');
+        }
+        
+        function goBackToGame() {
+            let stack = JSON.parse(sessionStorage.getItem('navStack') || '[]');
+            const currentPage = window.location.pathname.split('/').pop();
+
+            // Clean stack if current page is at top to prevent loops
+            while (stack.length > 0 && stack[stack.length - 1] === currentPage) {
+                stack.pop();
+            }
+
+            if (stack.length > 0) {
+                const prevPage = stack.pop();
+                sessionStorage.setItem('navStack', JSON.stringify(stack));
+                window.location.href = prevPage;
+            } else {
+                window.location.href = 'index.html';
+            }
+        }
+
+        function inputNumber(num, player) {
+            if (!gameActive) return;
+            
+            const playerKey = `player${player}`;
+            if (playerAnswers[playerKey].length < 3) {
+                if (playerAnswers[playerKey] === '0') {
+                    playerAnswers[playerKey] = num.toString();
+                } else {
+                    playerAnswers[playerKey] += num.toString();
+                }
+                document.getElementById(`display${player}`).textContent = playerAnswers[playerKey];
+            }
+        }
+
+        function clearDisplay(player, hideFeedback = false) {
+            const playerKey = `player${player}`;
+            playerAnswers[playerKey] = '';
+            document.getElementById(`display${player}`).textContent = '0';
+            // Hide feedback only if explicitly requested (when user clicks Hapus button)
+            if (hideFeedback) {
+                const feedback = document.getElementById(`feedback${player}`);
+                feedback.style.display = 'none';
+            }
+        }
+
+        function submitAnswer(player) {
+            if (!gameActive) return;
+            
+            const playerKey = `player${player}`;
+            const feedback = document.getElementById(`feedback${player}`);
+            
+            // Hide feedback if no answer
+            if (playerAnswers[playerKey] === '') {
+                feedback.style.display = 'none';
+                return;
+            }
+            
+            const userAnswer = parseInt(playerAnswers[playerKey]);
+            const correctAnswer = correctAnswers[playerKey];
+            
+            if (userAnswer === correctAnswer) {
+                scores[playerKey] += 10;
+                correctCounts[playerKey] += 1;
+                feedback.textContent = `🎉 Benar! +10 poin`;
+                feedback.className = 'feedback correct';
+                createStars();
+                
+                // Move witch forward
+                moveWitch(player);
+                
+                // Generate new question for this player only
+                const questionSet = questionSets[currentOperation][currentDifficulty];
+                
+                // Reset used questions if all have been used
+                if (usedQuestions[playerKey].length >= questionSet.length) {
+                    usedQuestions[playerKey] = [];
+                }
+                
+                // Find unused question
+                let questionIndex;
+                do {
+                    questionIndex = Math.floor(Math.random() * questionSet.length);
+                } while (usedQuestions[playerKey].includes(questionIndex));
+                
+                usedQuestions[playerKey].push(questionIndex);
+                const question = questionSet[questionIndex];
+                correctAnswers[playerKey] = question.answer;
+                currentQuestions[playerKey] = { num1: question.num1, num2: question.num2 };
+                const symbol = operationSymbols[currentOperation];
+                document.getElementById(`question${player}`).textContent = `${question.num1} ${symbol} ${question.num2} = ?`;
+                
+                clearDisplay(player);
+                
+                // Show feedback for correct answer
+                feedback.style.display = 'block';
+                setTimeout(() => {
+                    feedback.style.display = 'none';
+                }, 1500);
+            } else {
+                feedback.textContent = `❌ Salah! Coba lagi`;
+                feedback.className = 'feedback incorrect';
+                clearDisplay(player);
+                
+                // Show feedback for incorrect answer
+                feedback.style.display = 'block';
+                setTimeout(() => {
+                    feedback.style.display = 'none';
+                }, 1500);
+            }
+            
+            updateScoreDisplay();
+        }
+
+        function clearAllDisplays() {
+            playerAnswers.player1 = '';
+            playerAnswers.player2 = '';
+            playerAnswers.player3 = '';
+            playerAnswers.player4 = '';
+            document.getElementById('display1').textContent = '0';
+            document.getElementById('display2').textContent = '0';
+            document.getElementById('display3').textContent = '0';
+            document.getElementById('display4').textContent = '0';
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('score1').textContent = scores.player1;
+            document.getElementById('score2').textContent = scores.player2;
+            document.getElementById('score3').textContent = scores.player3;
+            document.getElementById('score4').textContent = scores.player4;
+        }
+
+        function determineWinner() {
+            // Get all finished players
+            const finished = [];
+            for (let i = 1; i <= 4; i++) {
+                const playerKey = `player${i}`;
+                if (finishedPlayers[playerKey]) {
+                    finished.push({
+                        player: i,
+                        playerKey: playerKey,
+                        position: witchPositions[playerKey],
+                        score: scores[playerKey],
+                        correctCount: correctCounts[playerKey]
+                    });
+                }
+            }
+            
+            if (finished.length === 0) return null;
+            
+            // Sort by: 1. Position (most forward), 2. Score (highest), 3. Correct count (most)
+            finished.sort((a, b) => {
+                // First: position (highest = most forward)
+                if (b.position !== a.position) {
+                    return b.position - a.position;
+                }
+                // Second: score (highest)
+                if (b.score !== a.score) {
+                    return b.score - a.score;
+                }
+                // Third: correct count (most)
+                return b.correctCount - a.correctCount;
+            });
+            
+            return finished[0];
+        }
+
+        function showWinnerPopup(winner) {
+            const popup = document.getElementById('winnerPopup');
+            const winnerName = document.getElementById('winnerName');
+            const winnerStats = document.getElementById('winnerStats');
+            
+            const playerNames = {
+                player1: '🔴 Pemain 1',
+                player2: '🔵 Pemain 2',
+                player3: '🟠 Pemain 3',
+                player4: '🟣 Pemain 4'
+            };
+            
+            winnerName.textContent = playerNames[winner.playerKey];
+            winnerStats.innerHTML = `
+                Skor: ${winner.score} poin<br>
+                Jawaban Benar: ${winner.correctCount} soal
+            `;
+            
+            popup.classList.add('show');
+            
+            // Don't auto-hide popup, let user click restart button
+        }
+
+        function resetGame() {
+            // Hide winner popup
+            const popup = document.getElementById('winnerPopup');
+            popup.classList.remove('show');
+            
+            // Reset all game data
+            playerAnswers = { player1: '', player2: '', player3: '', player4: '' };
+            scores = { player1: 0, player2: 0, player3: 0, player4: 0 };
+            correctCounts = { player1: 0, player2: 0, player3: 0, player4: 0 };
+            finishedPlayers = { player1: false, player2: false, player3: false, player4: false };
+            witchPositions = { player1: 20, player2: 20, player3: 20, player4: 20 };
+            usedQuestions = { player1: [], player2: [], player3: [], player4: [] };
+            gameActive = true;
+            
+            // Reset all displays
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`display${i}`).textContent = '0';
+                const feedback = document.getElementById(`feedback${i}`);
+                feedback.style.display = 'none';
+                
+                // Reset witch position
+                const witch = document.getElementById(`witch${i}`);
+                witch.style.left = '20px';
+            }
+            
+            // Generate new questions
+            generateQuestions();
+            
+            // Update score display
+            updateScoreDisplay();
+        }
+
+        function moveWitch(player) {
+            const playerKey = `player${player}`;
+            const witch = document.getElementById(`witch${player}`);
+            
+            // Calculate movement based on 20 questions to reach finish line
+            const playAreaWidth = document.querySelector('.play-area').offsetWidth;
+            const moveDistance = (playAreaWidth - 200) / 20; // 200px buffer for witch size and finish area
+            
+            witchPositions[playerKey] += moveDistance;
+            
+            // Maximum position (near finish line after 20 questions)
+            const maxPosition = playAreaWidth - 120;
+            if (witchPositions[playerKey] >= maxPosition) {
+                witchPositions[playerKey] = maxPosition;
+                
+                // Mark player as finished
+                if (!finishedPlayers[playerKey]) {
+                    finishedPlayers[playerKey] = true;
+                    
+                    // Show finish message
+                    setTimeout(() => {
+                        const feedback = document.getElementById(`feedback${player}`);
+                        feedback.textContent = `🏆 Menang! Sampai finish!`;
+                        feedback.className = 'feedback correct';
+                        feedback.style.display = 'block';
+                        
+                        setTimeout(() => {
+                            feedback.style.display = 'none';
+                            
+                            // Determine and show winner
+                            const winner = determineWinner();
+                            if (winner) {
+                                showWinnerPopup(winner);
+                            }
+                        }, 2000);
+                    }, 500);
+                }
+            }
+            
+            witch.style.left = witchPositions[playerKey] + 'px';
+        }
+
+        function resetWitchPositions() {
+            for (let i = 1; i <= 4; i++) {
+                const playerKey = `player${i}`;
+                witchPositions[playerKey] = 20;
+                document.getElementById(`witch${i}`).style.left = '20px';
+            }
+        }
+
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 8; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.textContent = '✨';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 80 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                star.style.fontSize = (Math.random() * 12 + 8) + 'px';
+                star.style.opacity = Math.random() * 0.5 + 0.5;
+                star.style.filter = 'drop-shadow(0 0 5px rgba(255, 215, 0, 0.8))';
+                starsContainer.appendChild(star);
+                
+                setTimeout(() => {
+                    star.remove();
+                }, 4000);
+            }
+        }
+
+        async function onConfigChange(config) {
+            const gameTitle = config.game_title || defaultConfig.game_title;
+            const instructionText = config.instruction_text || defaultConfig.instruction_text;
+            
+            document.getElementById('gameTitle').textContent = gameTitle;
+            document.getElementById('instructionText').textContent = instructionText;
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [
+                    {
+                        get: () => config.primary_color || "#4a148c",
+                        set: (value) => {
+                            config.primary_color = value;
+                            window.elementSdk.setConfig({ primary_color: value });
+                        }
+                    }
+                ],
+                borderables: [],
+                fontEditable: {
+                    get: () => config.font_family || "Comic Sans MS",
+                    set: (value) => {
+                        config.font_family = value;
+                        window.elementSdk.setConfig({ font_family: value });
+                    }
+                },
+                fontSizeable: undefined
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["game_title", config.game_title || defaultConfig.game_title],
+                ["instruction_text", config.instruction_text || defaultConfig.instruction_text]
+            ]);
+        }
+
+        // Initialize the game
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set default difficulty to easy
+            setDifficulty('easy');
+            
+            updateScoreDisplay();
+            
+            if (window.elementSdk) {
+                window.elementSdk.init({
+                    defaultConfig,
+                    onConfigChange,
+                    mapToCapabilities,
+                    mapToEditPanelValues
+                });
+            }
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99ebab4d369d176d',t:'MTc2MzE3NzQxNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

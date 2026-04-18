@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!DOCTYPE html>
+
+<html class="light" lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<title>Selamat Datang di Media Pembelajaran IFP</title>
+<script src="/_sdk/element_sdk.js"></script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet"/>
+<script src="https://cdn.lordicon.com/lordicon.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        @keyframes move-bubble {
+            0% { transform: translateY(0) scale(1); opacity: 0.2; }
+            50% { transform: translateY(-50vh) scale(1.1); opacity: 0.4; }
+            100% { transform: translateY(-100vh) scale(1); opacity: 0; }
+        }
+        .bubble {
+            position: absolute; bottom: -150px; border-radius: 50%;
+            animation: move-bubble linear infinite; filter: blur(2px);
+        }
+        .bubble:nth-child(1) { width: 80px; height: 80px; left: 10%; animation-duration: 15s; background-color: #fca5a5; }
+        .bubble:nth-child(2) { width: 30px; height: 30px; left: 20%; animation-duration: 12s; animation-delay: 2s; background-color: #818cf8; }
+        .bubble:nth-child(3) { width: 50px; height: 50px; left: 35%; animation-duration: 20s; animation-delay: 4s; background-color: #fcd34d; }
+        .bubble:nth-child(4) { width: 100px; height: 100px; left: 50%; animation-duration: 18s; animation-delay: 1s; background-color: #fca5a5; }
+        .bubble:nth-child(5) { width: 40px; height: 40px; left: 65%; animation-duration: 14s; animation-delay: 3s; background-color: #818cf8; }
+        .bubble:nth-child(6) { width: 70px; height: 70px; left: 80%; animation-duration: 22s; animation-delay: 5s; background-color: #fcd34d; }
+        .bubble:nth-child(7) { width: 25px; height: 25px; left: 90%; animation-duration: 17s; animation-delay: 1s; background-color: #fca5a5; }
+        .dark .bubble { opacity: 0.3; }
+        /* =============================================
+           APP CARD — Gaya baru UI Mockup
+           ============================================= */
+        .app-card {
+            display: flex;
+            gap: 14px;
+            border-radius: 24px;
+            border: 4px solid rgba(255,255,255,0.35);
+            padding: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            min-height: 180px;
+        }
+        .app-card::after {
+            content: ''; position: absolute; top: 0; left: -150%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.45) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg); z-index: 10;
+        }
+        .app-card:hover::after { animation: cardShimmer 1s cubic-bezier(0.4,0,0.2,1); }
+        .app-card:hover { transform: translateY(-7px) scale(1.02); z-index: 20; }
+        .app-card:active { transform: translateY(2px) scale(0.98); }
+
+        .app-card-left {
+            flex: 1;
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 12px;
+            position: relative;
+            z-index: 2;
+        }
+        .app-card-preview {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .app-card-bottom {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .app-card-name {
+            flex: 1;
+            background: rgba(255,255,255,0.9);
+            border: none;
+            border-radius: 12px;
+            padding: 8px 12px;
+            font-family: 'Orbitron', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            color: #1a3a5c;
+            letter-spacing: 0.05em;
+            pointer-events: none;
+            line-height: 1.2;
+            text-align: center;
+        }
+        .app-card-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            border: 3px solid rgba(255,255,255,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.2s;
+        }
+        .app-card:hover .app-card-btn { transform: scale(1.15); }
+        .app-card-btn-inner {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2.5px solid rgba(255,255,255,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .app-card-btn-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.9);
+        }
+        .app-card-right {
+            width: 120px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 2;
+            position: relative;
+        }
+        .app-badge {
+            background: rgba(0,0,0,0.25);
+            border-radius: 999px;
+            padding: 6px 12px;
+            text-align: center;
+            border: 1.5px solid rgba(255,255,255,0.3);
+        }
+        .app-badge span {
+            font-family: 'Orbitron', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.08em;
+        }
+        .app-desc-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 4px;
+        }
+        .app-desc-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .app-desc-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+            flex-shrink: 0;
+        }
+        .app-desc-label {
+            font-family: 'Orbitron', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.9);
+            letter-spacing: 0.04em;
+        }
+
+        /* =============================================
+           EFEK HOVER ANIMASI NEON KELILING
+           ============================================= */
+        @property --animate-angle {
+            syntax: "<angle>";
+            inherits: false;
+            initial-value: 0deg;
+        }
+
+        .app-card {
+            border: 4px solid transparent !important;
+            animation: rotateNeon 3s linear infinite;
+        }
+        
+        .app-card:hover {
+            animation: rotateNeon 3s linear infinite, glowPulse 1.5s ease-in-out infinite alternate;
+            z-index: 20;
+        }
+        
+        @keyframes rotateNeon {
+            to { --animate-angle: 360deg; }
+        }
+        
+        @keyframes glowPulse {
+            0% { box-shadow: 0 0 10px var(--neon-glow); }
+            100% { box-shadow: 0 0 25px var(--neon-glow), 0 0 45px var(--neon-glow); }
+        }
+
+        /* Warna tema per kartu (Unik dan Profesional) */
+        
+        .app-card.theme-green  { 
+            --theme-color-1: #00b894; --theme-color-2: #00cec9; --neon-glow: #00ffcc;
+            background: linear-gradient(135deg, var(--theme-color-1), var(--theme-color-2)) padding-box,
+                        conic-gradient(from var(--animate-angle), var(--theme-color-1) 0%, transparent 20%, transparent 80%, var(--neon-glow) 100%) border-box;
+        }
+        .app-card.theme-green  .app-card-left { background: rgba(255,255,255,0.15); }
+
+        .app-card.theme-red    { 
+            --theme-color-1: #e74c3c; --theme-color-2: #c0392b; --neon-glow: #ff7675;
+            background: linear-gradient(135deg, var(--theme-color-1), var(--theme-color-2)) padding-box,
+                        conic-gradient(from var(--animate-angle), var(--theme-color-1) 0%, transparent 20%, transparent 80%, var(--neon-glow) 100%) border-box;
+        }
+        .app-card.theme-red    .app-card-left { background: rgba(255,255,255,0.15); }
+
+        .app-card.theme-blue   { 
+            --theme-color-1: #0984e3; --theme-color-2: #74b9ff; --neon-glow: #81ecec;
+            background: linear-gradient(135deg, var(--theme-color-1), var(--theme-color-2)) padding-box,
+                        conic-gradient(from var(--animate-angle), var(--theme-color-1) 0%, transparent 20%, transparent 80%, var(--neon-glow) 100%) border-box;
+        }
+        .app-card.theme-blue   .app-card-left { background: rgba(255,255,255,0.15); }
+
+        .app-card.theme-yellow   { 
+            --theme-color-1: #f39c12; --theme-color-2: #f1c40f; --neon-glow: #ffeaa7;
+            background: linear-gradient(135deg, var(--theme-color-1), var(--theme-color-2)) padding-box,
+                        conic-gradient(from var(--animate-angle), var(--theme-color-1) 0%, transparent 20%, transparent 80%, var(--neon-glow) 100%) border-box;
+        }
+        .app-card.theme-yellow   .app-card-left { background: rgba(255,255,255,0.15); }
+
+        .app-card.theme-purple   { 
+            --theme-color-1: #8e44ad; --theme-color-2: #9b59b6; --neon-glow: #e056fd;
+            background: linear-gradient(135deg, var(--theme-color-1), var(--theme-color-2)) padding-box,
+                        conic-gradient(from var(--animate-angle), var(--theme-color-1) 0%, transparent 20%, transparent 80%, var(--neon-glow) 100%) border-box;
+        }
+        .app-card.theme-purple   .app-card-left { background: rgba(255,255,255,0.15); }
+
+        .app-card.theme-pink   { 
+            --theme-color-1: #fd79a8; --theme-color-2: #e84393; --neon-glow: #ff9ff3;
+            background: linear-gradient(135deg, var(--theme-color-1), var(--theme-color-2)) padding-box,
+                        conic-gradient(from var(--animate-angle), var(--theme-color-1) 0%, transparent 20%, transparent 80%, var(--neon-glow) 100%) border-box;
+        }
+        .app-card.theme-pink   .app-card-left { background: rgba(255,255,255,0.15); }
+
+        .app-card.theme-orange { 
+            --theme-color-1: #e67e22; --theme-color-2: #d35400; --neon-glow: #ffbe76;
+            background: linear-gradient(135deg, var(--theme-color-1), var(--theme-color-2)) padding-box,
+                        conic-gradient(from var(--animate-angle), var(--theme-color-1) 0%, transparent 20%, transparent 80%, var(--neon-glow) 100%) border-box;
+        }
+        .app-card.theme-orange .app-card-left { background: rgba(255,255,255,0.15); }
+
+        .app-card.theme-cyan { 
+            --theme-color-1: #0abde3; --theme-color-2: #48dbfb; --neon-glow: #c8d6e5;
+            background: linear-gradient(135deg, var(--theme-color-1), var(--theme-color-2)) padding-box,
+                        conic-gradient(from var(--animate-angle), var(--theme-color-1) 0%, transparent 20%, transparent 80%, var(--neon-glow) 100%) border-box;
+        }
+        .app-card.theme-cyan .app-card-left { background: rgba(255,255,255,0.15); }
+
+        .app-card.theme-teal { 
+            --theme-color-1: #16a085; --theme-color-2: #1abc9c; --neon-glow: #55efc4;
+            background: linear-gradient(135deg, var(--theme-color-1), var(--theme-color-2)) padding-box,
+                        conic-gradient(from var(--animate-angle), var(--theme-color-1) 0%, transparent 20%, transparent 80%, var(--neon-glow) 100%) border-box;
+        }
+        .app-card.theme-teal .app-card-left { background: rgba(255,255,255,0.15); }
+
+        /* =============================================
+           RESPONSIF — Menyesuaikan semua ukuran layar
+           ============================================= */
+
+        /* Desktop besar (>1200px): tampilan penuh */
+        @media (min-width: 1200px) {
+            .app-card { min-height: 200px; padding: 16px; gap: 16px; }
+            .app-card-right { width: 140px; }
+            .app-card-name { font-size: 13px; padding: 9px 18px; }
+            .app-badge span { font-size: 12px; }
+            .app-desc-label { font-size: 11px; }
+        }
+
+        /* Tablet landscape / desktop kecil (768px - 1199px): sedikit dikecilkan */
+        @media (max-width: 1199px) and (min-width: 768px) {
+            .app-card { min-height: 170px; padding: 12px; gap: 12px; }
+            .app-card-right { width: 100px; }
+            .app-card-left { padding: 10px; }
+            .app-card-name { font-size: 10px; padding: 7px 12px; }
+            .app-badge span { font-size: 10px; }
+            .app-desc-label { font-size: 9px; }
+            .app-desc-dot { width: 14px; height: 14px; }
+            .app-card-btn { width: 32px; height: 32px; }
+            .app-card-btn-inner { width: 14px; height: 14px; }
+        }
+
+        /* Tablet portrait (480px - 767px): sembunyikan panel kanan, kartu lebih kompak */
+        @media (max-width: 767px) and (min-width: 480px) {
+            .app-card { min-height: 110px; padding: 10px; gap: 10px; flex-direction: row; }
+            .app-card-right { width: 85px; }
+            .app-card-left { padding: 6px; }
+            .app-card-preview div[style] { transform: scale(0.75); }
+            .app-card-name { font-size: 9px; padding: 5px 10px; }
+            .app-badge span { font-size: 9px; }
+            .app-desc-label { font-size: 8px; }
+            .app-desc-dot { width: 11px; height: 11px; }
+            .app-card-btn { width: 28px; height: 28px; }
+        }
+
+        /* Mobile kecil (<480px): panel kanan disembunyikan, layout penuh */
+        @media (max-width: 479px) {
+            .app-card { min-height: 90px; padding: 8px; gap: 0; }
+            .app-card-right { display: none; }
+            .app-card-left { padding: 8px; border-radius: 12px; }
+            .app-card-preview { min-height: 0; padding: 4px 0; }
+            .app-card-name { font-size: 11px; padding: 7px 14px; }
+            .app-card-btn { width: 30px; height: 30px; }
+            .app-card-btn-inner { width: 14px; height: 14px; }
+            /* Kecilkan ikon/lingkaran di preview agar proporsional */
+            .app-card-preview div { transform: scale(0.72); transform-origin: center; }
+            .app-card:hover { transform: translateY(-3px) scale(1.01); }
+        }
+
+        /* Mencegah hover lift terlalu besar di touch device */
+        @media (hover: none) {
+            .app-card:hover { transform: none; }
+            .app-card:active { transform: scale(0.97); }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f59e0b",
+                        "background-light": "#fef3c7",
+                        "background-dark": "#1e293b",
+                        "google-blue": "#4285F4",
+                        "google-red": "#EA4335",
+                        "google-yellow": "#FBBC05",
+                        "google-green": "#34A853",
+                        "text-light": "#78350f",
+                        "text-dark": "#f1f5f9"
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        @view-transition {
+            navigation: auto;
+        }
+    </style>
+<script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+<script src="loading-overlay.js"></script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<div class="absolute inset-0 z-0 overflow-hidden">
+<div class="bubble"></div>
+<div class="bubble"></div>
+<div class="bubble"></div>
+<div class="bubble"></div>
+<div class="bubble"></div>
+<div class="bubble"></div>
+<div class="bubble"></div>
+</div>
+<header class="absolute top-0 left-0 right-0 z-[9999] p-6 md:p-8">
+<div class="container mx-auto flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-3xl text-primary">auto_awesome</span>
+<span class="text-xl font-bold">IFP Learning</span>
+</div>
+<div class="flex flex-1 justify-end" style="z-index: 10000; position: relative;">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 bg-white dark:bg-gray-800/50 dark:hover:bg-gray-800/80 shadow-md text-gray-700 dark:text-gray-200 gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 hover:bg-gray-50 transition-colors px-4" id="backButton" onclick="goBack()" style="z-index: 10000; position: relative;" type="button">
+<span class="material-symbols-outlined text-xl">arrow_back</span>
+<span>Kembali</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex h-full grow flex-col items-center justify-start px-4 pt-32 pb-20 md:pt-40 md:pb-24 z-10">
+<div class="container mx-auto flex max-w-4xl flex-col items-center gap-8 text-center">
+<div class="flex flex-col items-center gap-2">
+<h1 class="text-4xl font-black leading-tight tracking-tighter md:text-6xl" id="main-title">Silahkan
+                        Mulai Petualanganmu Bersama SiLebah EDU</h1>
+<h2 class="text-base font-normal md:text-lg" id="subtitle">Siap bermain sambil belajar? Ayo mulai
+                        petualanganmu!</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-3xl">
+
+    <a aria-label="Buka Fitur" class="app-card theme-orange h-full" onclick="selectApp('robot'); return false;" role="button" tabindex="0">
+        <div class="app-card-left">
+            <div class="app-card-preview">
+                <div style="width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:center;">
+                    <img src="https://images2.imgbox.com/ce/14/7F5W6jBO_o.png" alt="Robot Pintar Icon" style="width:55px;height:55px;object-fit:contain;">
+                </div>
+            </div>
+            <div class="app-card-bottom">
+                <div class="app-card-name" id="robot-title">ROBOT PINTAR</div>
+                <div class="app-card-btn"><div class="app-card-btn-inner"><div class="app-card-btn-dot"></div></div></div>
+            </div>
+        </div>
+        <div class="app-card-right">
+            <div class="app-badge"><span>GAME</span></div>
+            <div class="app-desc-list">
+                <div class="app-desc-item"><div class="app-desc-dot"></div><span class="app-desc-label">ROBOT PINTAR</span></div>
+                <div class="app-desc-item"><div class="app-desc-dot"></div><span class="app-desc-label">LEVEL 2</span></div>
+                <div class="app-desc-item"><div class="app-desc-dot"></div><span class="app-desc-label">MENGHITUNG</span></div>
+            </div>
+        </div>
+    </a>
+
+    <a aria-label="Buka Fitur" class="app-card theme-teal h-full" onclick="selectApp('witch'); return false;" role="button" tabindex="0">
+        <div class="app-card-left">
+            <div class="app-card-preview">
+                <div style="width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:center;">
+                    <img src="https://images2.imgbox.com/08/22/clnoPCLv_o.png" alt="Nenek Sihir Icon" style="width:55px;height:55px;object-fit:contain;">
+                </div>
+            </div>
+            <div class="app-card-bottom">
+                <div class="app-card-name" id="witch-title">NENEK SIHIR</div>
+                <div class="app-card-btn"><div class="app-card-btn-inner"><div class="app-card-btn-dot"></div></div></div>
+            </div>
+        </div>
+        <div class="app-card-right">
+            <div class="app-badge"><span>GAME</span></div>
+            <div class="app-desc-list">
+                <div class="app-desc-item"><div class="app-desc-dot"></div><span class="app-desc-label">IPAS</span></div>
+                <div class="app-desc-item"><div class="app-desc-dot"></div><span class="app-desc-label">PPKN</span></div>
+                <div class="app-desc-item"><div class="app-desc-dot"></div><span class="app-desc-label">BAHASA</span></div>
+            </div>
+        </div>
+    </a>
+
+</div>
+</div>
+</main>
+<footer class="w-full py-6 px-4 z-10">
+<div class="container mx-auto text-center">
+<p class="text-sm">© 2025 Media Pembelajaran IFP<br/>Created By Fudak Winduko</p>
+</div>
+</footer>
+</div>
+<!-- Selection Feedback -->
+<div class="fixed top-4 right-4 bg-white rounded-2xl p-4 shadow-lg transform translate-x-full transition-transform duration-500 z-50" id="selection-feedback">
+<p class="text-lg font-semibold text-gray-800" id="feedback-text"></p>
+</div>
+<script>
+        // Default configuration
+        const defaultConfig = {
+            main_title: "Silahkan Mulai Petualanganmu Bersama SiLebah EDU",
+            subtitle: "Siap bermain sambil belajar? Ayo mulai petualanganmu!",
+            robot_title: "Robot Pintar",
+            witch_title: "Nenek Sihir",
+            background_color: "#fef3c7",
+            card_color: "#ffffff",
+            robot_color: "#4facfe",
+            witch_color: "#fa709a",
+            text_color: "#78350f"
+        };
+
+        // Back navigation using stack
+        function navBack() {
+            let stack = JSON.parse(sessionStorage.getItem('navStack') || '[]');
+            const currentPage = window.location.pathname.split('/').pop();
+
+            // Clean stack if current page is at top to prevent loops
+            while (stack.length > 0 && stack[stack.length - 1] === currentPage) {
+                stack.pop();
+            }
+
+            if (stack.length > 0) {
+                const prevPage = stack.pop();
+                sessionStorage.setItem('navStack', JSON.stringify(stack));
+                window.location.href = prevPage;
+            } else {
+                window.location.href = 'index.html';
+            }
+        }
+
+        window.goBack = navBack;
+
+        // Ensure back button works with event listener
+        function initBackButton() {
+            const backButton = document.getElementById('backButton');
+            if (backButton) {
+                // Remove any existing listeners and add new one
+                backButton.onclick = function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    navBack();
+                };
+
+                // Also add event listener as backup
+                backButton.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    navBack();
+                }, true);
+            }
+        }
+
+        // Initialize when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initBackButton);
+        } else {
+            // DOM is already loaded
+            initBackButton();
+        }
+
+        // App selection function
+        function selectApp(appType) {
+            // Helper to push to stack
+            const pushToStack = () => {
+                let stack = JSON.parse(sessionStorage.getItem('navStack') || '[]');
+                stack.push('Karturobotnenek5.html');
+                sessionStorage.setItem('navStack', JSON.stringify(stack));
+            };
+
+            if (appType === 'robot') {
+                pushToStack();
+                sessionStorage.setItem('returnPage', 'Karturobotnenek5.html');
+                window.location.href = 'Matematika.html';
+                return;
+            }
+
+            if (appType === 'witch') {
+                pushToStack();
+                sessionStorage.setItem('returnPage', 'Karturobotnenek5.html');
+                window.location.href = 'Nenek.html';
+                return;
+            }
+
+            const feedback = document.getElementById('selection-feedback');
+            const feedbackText = document.getElementById('feedback-text');
+
+            feedbackText.style.color = 'white';
+
+            // Show feedback
+            feedback.style.transform = 'translateX(0)';
+
+            // Hide feedback after 3 seconds
+            setTimeout(() => {
+                feedback.style.transform = 'translateX(100%)';
+            }, 3000);
+
+            // Add click effect
+            const clickedCard = event.currentTarget;
+            clickedCard.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                clickedCard.style.transform = 'scale(1)';
+            }, 150);
+        }
+
+        // Element SDK configuration
+        async function onConfigChange(config) {
+            const mainTitle = document.getElementById('main-title');
+            const subtitle = document.getElementById('subtitle');
+            const robotTitle = document.getElementById('robot-title');
+            const witchTitle = document.getElementById('witch-title');
+
+            if (mainTitle) mainTitle.textContent = config.main_title || defaultConfig.main_title;
+            if (subtitle) subtitle.textContent = config.subtitle || defaultConfig.subtitle;
+            if (robotTitle) robotTitle.textContent = config.robot_title || defaultConfig.robot_title;
+            if (witchTitle) witchTitle.textContent = config.witch_title || defaultConfig.witch_title;
+
+            // Apply colors - apply to body for Element SDK compatibility
+            const bodyElement = document.body;
+            if (config.background_color && config.background_color !== defaultConfig.background_color) {
+                bodyElement.style.background = config.background_color;
+            }
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [
+                    {
+                        get: () => config.background_color || defaultConfig.background_color,
+                        set: (value) => {
+                            config.background_color = value;
+                            window.elementSdk?.setConfig({ background_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.card_color || defaultConfig.card_color,
+                        set: (value) => {
+                            config.card_color = value;
+                            window.elementSdk?.setConfig({ card_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.robot_color || defaultConfig.robot_color,
+                        set: (value) => {
+                            config.robot_color = value;
+                            window.elementSdk?.setConfig({ robot_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.witch_color || defaultConfig.witch_color,
+                        set: (value) => {
+                            config.witch_color = value;
+                            window.elementSdk?.setConfig({ witch_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.text_color || defaultConfig.text_color,
+                        set: (value) => {
+                            config.text_color = value;
+                            window.elementSdk?.setConfig({ text_color: value });
+                        }
+                    }
+                ],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["main_title", config.main_title || defaultConfig.main_title],
+                ["subtitle", config.subtitle || defaultConfig.subtitle],
+                ["robot_title", config.robot_title || defaultConfig.robot_title],
+                ["witch_title", config.witch_title || defaultConfig.witch_title]
+            ]);
+        }
+
+        // Initialize Element SDK
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+    </script>
+<script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'99ee3d7340a29d72',t:'MTc2MzIwNDM3NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+</html>
