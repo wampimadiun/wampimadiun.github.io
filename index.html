@@ -487,11 +487,17 @@
 <div class="bubble"></div>
 <div class="bubble"></div>
 </div>
-<header class="absolute top-0 left-0 right-0 z-10 p-6 md:p-8">
+<header class="absolute top-0 left-0 right-0 z-[9999] p-6 md:p-8">
 <div class="container mx-auto flex items-center justify-between">
 <div class="flex items-center gap-2">
 <span class="material-symbols-outlined text-3xl text-primary">auto_awesome</span>
 <span class="text-xl font-bold">IFP Learning</span>
+</div>
+<div class="flex flex-1 justify-end" style="z-index: 10000; position: relative;">
+<a class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 bg-white dark:bg-gray-800/50 dark:hover:bg-gray-800/80 shadow-md text-gray-700 dark:text-gray-200 gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 hover:bg-gray-50 transition-colors px-4" href="https://rumahsilebahedu.netlify.app/" style="z-index: 10000; position: relative;">
+<span class="material-symbols-outlined text-xl">arrow_back</span>
+<span>SiLebah EDU</span>
+</a>
 </div>
 </div>
 </header>
@@ -701,6 +707,55 @@
 
         function openInclusionFeature() {
             window.location.href = 'rumahbahasa.html';
+        }
+
+        // Back navigation using stack
+        function navBack() {
+            let stack = JSON.parse(sessionStorage.getItem('navStack') || '[]');
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+
+            // Clean stack if current page is at top to prevent loops
+            while (stack.length > 0 && stack[stack.length - 1] === currentPage) {
+                stack.pop();
+            }
+
+            if (stack.length > 0) {
+                const prevPage = stack.pop();
+                sessionStorage.setItem('navStack', JSON.stringify(stack));
+                window.location.href = prevPage;
+            } else {
+                window.history.back();
+            }
+        }
+
+        window.goBack = navBack;
+
+        // Ensure back button works with event listener
+        function initBackButton() {
+            const backButton = document.getElementById('backButton');
+            if (backButton) {
+                // Remove any existing listeners and add new one
+                backButton.onclick = function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    navBack();
+                };
+
+                // Also add event listener as backup
+                backButton.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    navBack();
+                }, true);
+            }
+        }
+
+        // Initialize when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initBackButton);
+        } else {
+            // DOM is already loaded
+            initBackButton();
         }
 
         // Close modals when clicking outside
